@@ -34,7 +34,7 @@ El script `deploy_vps.ps1` prepara un paquete, comprueba que no incluya archivos
 
 El script se conecta como `ubuntu` y utiliza la carpeta `/home/ubuntu/sistemafacturacion/`. Ejecuta la publicación en segundo plano; revisa el registro remoto hasta encontrar `DEPLOY_OK`. No se confirmó una publicación correcta desde esta sesión.
 
-## Publicación automática de GitHub Actions
+## Publicación con GitHub Actions
 
 El flujo actual de `.github/workflows/deploy.yml` es distinto del script de Windows: copia el repositorio a `/var/www/factuflash` y después instala dependencias, ejecuta migraciones y compila la interfaz. Usa `VPS_HOST` y acepta `VPS_PASSWORD` o una clave privada mediante `VPS_SSH_KEY`; si la clave está protegida, admite `VPS_SSH_PASSPHRASE`. El usuario remoto sigue siendo `ubuntu`. Una validación previa detiene el flujo e indica qué dato de conexión falta, sin mostrar secretos. No llama a `deploy_release.sh` ni publica con Docker Compose.
 
