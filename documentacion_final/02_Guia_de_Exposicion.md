@@ -42,7 +42,7 @@ Muestra los módulos principales y cómo se conectan. Conviene explicar el lími
 5. Mostrar el PDF o la exportación disponibles en la aplicación web, si se puede ejecutar correctamente.
 6. Explicar que el panel obtiene sus indicadores desde la API.
 7. Mostrar configuración de empresa y explicar el envío del logo.
-8. Si se muestra Android, usar el APK del run 21 y una cuenta habilitada; recorrer el acceso, el panel, productos, clientes y facturas. Ese recorrido visual aún no está comprobado. El APK publicado en `main` es anterior al cambio de Turnstile; el actualizado se descarga desde [el run 21](https://github.com/roycttic-ux/FactuFlashMovil/actions/runs/47349464056). Android no emite, edita ni elimina facturas; el registro lleva al formulario web.
+8. Si se muestra Android, usar el APK del run 21 y una cuenta habilitada; recorrer el acceso, el panel, productos, clientes y facturas. Ese recorrido visual aún no está comprobado. El APK guardado en `releases/` es anterior al cambio de Turnstile; el actualizado se descarga desde [el run 21](https://github.com/roycttic-ux/FactuFlashMovil/actions/runs/47349464056). Android no emite, edita ni elimina facturas; el registro lleva al formulario web.
 
 La API también declara rutas de caja, cajeros, consultas de padrón, ARCA y dispositivos de cobro. Presentá solo los flujos que puedas ejecutar correctamente durante la defensa. La existencia de una ruta no demuestra que una integración externa esté configurada o aprobada.
 
