@@ -66,7 +66,9 @@ La aplicación Android no permite tomar, elegir ni subir fotos de productos. El 
 
 ## Aplicación móvil
 
-El [APK de evaluación de Android en español](https://raw.githubusercontent.com/roycttic-ux/FactuFlashMovil/main/releases/FactuFlash-Movil-debug-es-2026-12-04.apk) es una compilación de depuración para Android 7.0 o superior. Requiere Internet y una cuenta habilitada en el servidor. No es una publicación de tienda ni tiene firma de distribución. El APK publicado coincide con el archivo local: 7.287.440 bytes, SHA-256 `1bd8beb11c5eed1b1dd2120bf2b332028c8e6feaf420e3f837a152d215f71663`. No se registró una prueba visual en un dispositivo; la instalación en teléfono o emulador sigue pendiente.
+El [APK de evaluación publicado en main](https://raw.githubusercontent.com/roycttic-ux/FactuFlashMovil/main/releases/FactuFlash-Movil-debug-es-2026-12-04.apk) es una compilación de depuración para Android 7.0 o superior. Requiere Internet y una cuenta habilitada en el servidor. SHA-256: `1bd8beb11c5eed1b1dd2120bf2b332028c8e6feaf420e3f837a152d215f71663`. Es anterior al cambio de compatibilidad con Turnstile.
+
+La rama móvil `fix/android-turnstile-login` agrega el token de Turnstile al acceso. [El CI compiló la app, ejecutó pruebas unitarias y lint y comprobó el login y las rutas de la API con una base temporal](https://github.com/roycttic-ux/FactuFlashMovil/actions/runs/47349464056). En ese run se puede descargar el APK actualizado. La rama aún no está integrada en `main`; la prueba del WebView en un teléfono y el acceso con una cuenta real siguen pendientes.
 
 ## Alcance y estado
 
