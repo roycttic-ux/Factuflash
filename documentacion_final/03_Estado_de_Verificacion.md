@@ -31,7 +31,7 @@
 
 ## Despliegue
 
-La dirección `https://factuflash.com.ar` está declarada en el proyecto, pero su disponibilidad no se confirmó desde una sesión limpia. La configuración de Android contiene una dirección de API; eso por sí solo no demuestra que el servicio esté disponible. No se afirma que el sistema esté desplegado ni que funcione en producción.
+La portada de `https://factuflash.com.ar` respondió HTTP 200 el 4 de diciembre de 2026 y mostró el título “FactuFlash · Tu negocio, en orden”. Esa comprobación confirma que carga la página pública; no prueba el inicio de sesión, las operaciones internas ni la emisión fiscal. La configuración de Android contiene una dirección de API; eso por sí solo no demuestra que el servicio esté disponible. No se afirma que el sistema funcione en producción.
 
 ## Historia de GitHub
 
@@ -44,7 +44,7 @@ El repositorio web nuevo muestra dos ejecuciones de Actions con fallas; esas eje
 - **Cuenta de evaluación:** probar el recorrido de acceso y consultas con cuentas temporales por rol; no publicar credenciales privadas.
 - **Prueba integral:** recorrer en una misma instalación web y Android las operaciones que se vayan a mostrar en la defensa.
 - **ARCA:** probar la emisión real solo si se cuenta con credenciales, certificados y punto de venta autorizados; hasta entonces, se describe como pendiente de validación.
-- **Despliegue web:** verificar acceso y funcionamiento de la demo pública.
+- **Flujos web:** probar inicio de sesión y operaciones con una cuenta temporal; la portada pública ya respondió HTTP 200.
 - **Documento final:** el borrador integral de 15 páginas incluye los anexos preparados y se revisó visualmente. Faltan completar pruebas con resultados observados, ajustar cualquier requisito específico que indique la institución y recibir revisión/aprobación del tutor.
 
 No se marca como cumplido ningún punto que todavía no tenga una comprobación directa.
