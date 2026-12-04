@@ -1,0 +1,67 @@
+name: Pruebas web y API
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'api/**'
+      - 'frontend/**'
+      - 'package-lock.json'
+      - '.github/workflows/pruebas-web.yml'
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'api/**'
+      - 'frontend/**'
+      - 'package-lock.json'
+      - '.github/workflows/pruebas-web.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  api:
+    name: Probar API Laravel
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Descargar el proyecto
+        uses: actions/checkout@v4
+      - name: Preparar PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: mbstring, sqlite3, pdo_sqlite, curl, xml, zip, bcmath
+          coverage: none
+      - name: Instalar dependencias PHP
+        working-directory: api
+        run: composer install --no-interaction --prefer-dist
+      - name: Preparar el entorno
+        working-directory: api
+        run: |
+          cp .env.example .env
+          php artisan key:generate --force
+      - name: Ejecutar pruebas de API
+        working-directory: api
+        run: php artisan test --no-ansi
+
+  web:
+    name: Compilar interfaz web
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Descargar el proyecto
+        uses: actions/checkout@v4
+      - name: Preparar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22.12'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Instalar dependencias web
+        working-directory: frontend
+        run: npm ci
+      - name: Compilar para producción
+        working-directory: frontend
+        run: npm run build
