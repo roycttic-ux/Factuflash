@@ -1,7 +1,6 @@
 # Guía de estudio y defensa oral — FactuFlash
 
 **Alumno:** Ulises Roig · **Integrante único**  
-**Correo institucional:** ulises.roig@davinci.edu.ar  
 **Carrera:** Analista de Sistemas · Escuela Da Vinci  
 **Proyecto:** sistema de facturación web con aplicación Android complementaria  
 **Actualización:** 4 de diciembre de 2026
