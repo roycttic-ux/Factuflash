@@ -1,8 +1,9 @@
 # Estado de verificación de FactuFlash
 
 **Revisión realizada:** 4 de diciembre de 2026  
-**Repositorio revisado:** https://github.com/roycttic-ux/Factuflash  
-**Alcance:** código web y registros de GitHub disponibles en esta revisión.
+**Repositorio web:** https://github.com/roycttic-ux/Factuflash  
+**Repositorio Android:** https://github.com/roycttic-ux/FactuFlashMovil  
+**Alcance:** código web y Android, repositorios y registros de GitHub disponibles en esta revisión.
 
 ## Confirmado en el repositorio web
 
@@ -12,35 +13,40 @@
 - El flujo de fotos de producto guarda archivos en `api/storage/app/public/products/`.
 - El flujo del logo de empresa guarda archivos en `api/storage/app/public/logos/`.
 - Docker Compose declara cuatro servicios: MySQL, API, Nginx y tareas programadas. Los volúmenes persistentes se llaman `db_data` y `api_storage`.
-- El servicio de tareas comparte la imagen de la API. Compose declara explícitamente el nombre de esa imagen.
-- Nginx publica los puertos 80 y 443. Para HTTPS espera certificados vigentes en `/etc/letsencrypt/live/factuflash.com.ar/`, montados desde el servidor. Los certificados no se incluyen en el repositorio ni en el paquete de publicación.
+- Nginx sirve la interfaz y recibe las solicitudes dirigidas a la API.
 - Los diagramas enlazados en el índice están en Lucid. El modelo ER y el de clases se describen como conceptuales.
-- Los README de la raíz, API y frontend, la propuesta técnica y las guías están redactados en español y describen el repositorio web. La documentación de Android debe permanecer en su propio repositorio.
+- La documentación web y móvil está redactada en español y describe ambos repositorios por separado.
 
-## Despliegue web
+## Confirmado en el repositorio Android
 
-Las ejecuciones de GitHub Actions n.º 7 a 12 y n.º 14 a 16 revisadas el 4 de diciembre de 2026 usaban la versión actual del flujo de publicación de ese momento. El flujo copiaba el repositorio a `/var/www/factuflash` con el secreto `VPS_PASSWORD`, y luego intentaba instalar dependencias, ejecutar migraciones y compilar la interfaz. Las ejecuciones n.º 12 y n.º 16 informaron: `can't connect without a private SSH key or password`. La instalación y compilación quedaron omitidas.
+- El cliente es una aplicación nativa Java y está en un repositorio independiente del web.
+- La versión revisada permite iniciar sesión y consultar panel, productos, clientes y facturas mediante la API REST. El registro deriva al formulario web.
+- Android no emite, edita ni elimina facturas en el código revisado.
+- La app no permite tomar, seleccionar, guardar ni subir fotos de productos. El logo es un recurso gráfico incluido en el APK.
+- El repositorio publicado tiene la rama `main`. Los commits de preparación y documentación son `79b6636` y `855ac79`.
+- La compilación local completó `assembleDebug`, `testDebugUnitTest` y `lintDebug`; algunas tareas de prueba estaban marcadas como `UP-TO-DATE`.
+- GitHub aloja el prelanzamiento [debug-2026-12-04](https://github.com/roycttic-ux/FactuFlashMovil/releases/tag/debug-2026-12-04) y el archivo [FactuFlash-Movil-debug.apk](https://github.com/roycttic-ux/FactuFlashMovil/releases/download/debug-2026-12-04/FactuFlash-Movil-debug.apk). GitHub informa un tamaño de 7.270.819 bytes y SHA-256 `33a1b691c8cae959f6d7af547d35194c6c9c02e6209fd19d1cb7cf6b977db90f`, coincidente con el archivo local revisado.
+- El APK es de depuración, requiere Android 7.0 o superior e Internet, y no está firmado con clave de distribución. No es una versión de tienda.
+- No había teléfono ni emulador conectado. La instalación y la prueba visual en un dispositivo no están verificadas.
 
-El archivo `.github/workflows/deploy.yml` no se cambió. Sigue usando ese procedimiento y no llama al script Docker `deploy_release.sh`. El procedimiento de Windows `deploy_vps.ps1` es independiente y publica en `/home/ubuntu/sistemafacturacion/`. Ninguno tiene una ejecución exitosa verificada en esta revisión.
+## Despliegue
 
-El script `deploy_release.sh` genera respaldos de la base, la configuración y las imágenes anteriores. Si falla una actualización, restaura la configuración y vuelve a levantar las imágenes previas, pero no restaura la base de datos automáticamente; el archivo SQL requiere recuperación manual si fuera necesaria.
+No hay una ejecución exitosa de despliegue web verificada en esta revisión. Los registros disponibles muestran intentos que no completaron la instalación y compilación. La API de GitHub no muestra despliegues registrados para el repositorio web. Puede existir un servidor configurado fuera de GitHub, pero su disponibilidad no se confirmó desde el material revisado.
 
-La API de GitHub no muestra despliegues registrados para este repositorio. Eso no descarta un servidor configurado fuera de GitHub, pero aquí no hay evidencia de producción verificable. No se afirma que el sistema esté desplegado ni que funcione en producción.
+La configuración de Android contiene una dirección de API, pero eso por sí solo no demuestra disponibilidad del servidor. No se afirma que el sistema esté desplegado ni que funcione en producción.
 
-## Repositorios separados
+## Historia de GitHub
 
-La cuenta nueva conectada muestra el repositorio web `roycttic-ux/Factuflash`. La aplicación Android debe mantenerse en otro repositorio. No se encontró una URL confirmada del repo móvil y no se incorporó código Android al repo web.
-
-También aparece públicamente `IIulixesII/Tp_Facturacion`. Su README describe otro sistema PHP de facturación de luz, con módulos de clientes, caja, soporte y turnos. No es el repo Android de FactuFlash y no se debe mezclar.
+El repositorio web nuevo muestra dos ejecuciones de Actions con fallas; esas ejecuciones no son commits. El historial visible en GitHub corresponde a los commits efectivamente subidos a cada repositorio. El repositorio Android se publicó aparte y no mezcla archivos ni historial con el web. No se reconstruyeron como hechos los commits que no pudieron recuperarse del usuario anterior.
 
 ## Pendiente de comprobar para cerrar la entrega
 
-- **Consigna oficial:** leer el PDF “Lista de entregables” y comparar cada punto con el contenido final. El archivo local no pudo abrirse desde esta sesión y la búsqueda pública por su nombre no encontró una copia.
-- **Proyecto Android:** revisar el código desde su carpeta o repositorio separado y registrar la URL correcta.
-- **APK:** no hay evidencia en esta revisión de compilación o instalación exitosa.
-- **Fotos en Android:** inspeccionar el código móvil para identificar los archivos temporales del teléfono y el envío al servidor.
-- **Cuentas de evaluación:** probar una cuenta en una instalación local. No publicar la contraseña de demostración.
-- **Despliegue:** configurar la autenticación, comprobar que el servidor cumple sus requisitos previos y revisar el registro hasta `DEPLOY_OK`.
-- **Documento final:** la fuente `04_PDF_FINAL_BORRADOR/main.tex` compiló correctamente en el editor de Codex el 4 de diciembre de 2026. Falta exportar y revisar visualmente el PDF definitivo.
+- **Consigna oficial:** comparar punto por punto el PDF “Lista de entregables” con la documentación final. No se pudo leer el archivo local desde esta sesión; no se da ningún requisito por cumplido solo por tener un título parecido.
+- **Instalación Android:** instalar el APK y registrar una prueba visual en teléfono o emulador.
+- **Cuenta de evaluación:** probar el recorrido de acceso y consultas con una cuenta disponible; no publicar credenciales privadas.
+- **Prueba integral:** recorrer en una misma instalación web y Android las operaciones que se vayan a mostrar en la defensa.
+- **ARCA:** probar la emisión real solo si se cuenta con credenciales, certificados y punto de venta autorizados; hasta entonces, se describe como pendiente de validación.
+- **Despliegue web:** verificar la configuración del entorno y obtener evidencia de una publicación exitosa.
+- **Documento final:** revisar cada entregable indicado en la consigna, compilar el PDF definitivo y comprobar su diseño en todas las páginas.
 
 No se marca como cumplido ningún punto que todavía no tenga una comprobación directa.
