@@ -33,7 +33,7 @@
 
 ## Despliegue
 
-La portada de `https://factuflash.com.ar` respondió HTTP 200 el 4 de diciembre de 2026 y mostró el título “FactuFlash · Tu negocio, en orden”. Esa comprobación confirma que carga la página pública; no prueba el inicio de sesión, las operaciones internas ni la emisión fiscal. La configuración de Android contiene una dirección de API; eso por sí solo no demuestra que el servicio esté disponible. El último flujo de GitHub Actions, en el commit `028e2de`, falló en el paso de subida SCP al servidor; la instalación y compilación remotas quedaron omitidas. La causa concreta no se pudo confirmar con la información pública del estado del job. No se afirma que el sistema funcione en producción.
+La portada de `https://factuflash.com.ar` respondió HTTP 200 el 4 de diciembre de 2026 y mostró el título “FactuFlash · Tu negocio, en orden”. Esa comprobación confirma que carga la página pública; no prueba el inicio de sesión, las operaciones internas ni la emisión fiscal. La configuración de Android contiene una dirección de API; eso por sí solo no demuestra que el servicio esté disponible. El último flujo de GitHub Actions, para el commit `028e2de`, falló durante la subida SCP. El registro informa que la acción no recibió una clave SSH privada ni una contraseña, por lo que no copió archivos y omitió la instalación y compilación remotas. Para reintentar el despliegue, revisar `VPS_HOST` y configurar `VPS_PASSWORD` en los secretos de Actions; no incluir sus valores en documentación. No se afirma que el sistema funcione en producción.
 
 ## Historia de GitHub
 
