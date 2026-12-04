@@ -18,7 +18,7 @@ El APK se obtiene desde la ejecución 24 de GitHub Actions (artefacto 1585265810
 ## Documentos del final
 
 - [Paquete final unificado](00_Paquete_Final_Unificado.md)
-- [Índice de diagramas Lucid y su estado](Indice_Lucid_y_estado.md)
+- [Índice de diagramas Lucid y su estado](03_DIAGRAMAS/README_Lucid.md)
 - [Guía de estudio y defensa](Guia_Estudio_y_Defensa_FactuFlash.md)
 - [Matriz de trazabilidad de entregables](02_CORREGIDOS/Matriz_Trazabilidad_Entregables.md)
 - [Checklist Word anterior (2025.05)](02_CORREGIDOS/Checklist_Entregables_DaVinci.docx). Para el cotejo vigente, usar la matriz actualizada con la lista 2026-02.
