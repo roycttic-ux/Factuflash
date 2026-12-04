@@ -4,7 +4,7 @@ Este directorio contiene la interfaz de usuario. Está construida con Vue 3, Typ
 
 ## Requisitos
 
-- Node.js 20.19 o superior, o 22.12 o superior.
+- Node.js 20.19.x en la rama 20, o 22.12 o superior.
 - npm.
 - La API de Laravel funcionando en `http://localhost:8000`.
 
