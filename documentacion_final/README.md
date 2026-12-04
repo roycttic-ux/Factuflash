@@ -1,15 +1,24 @@
 # Documentación de FactuFlash
 
-Índice de la documentación del proyecto web. El proyecto Android se mantiene en un repositorio aparte.
+Índice de la documentación del sistema web y móvil. Los dos proyectos se mantienen en repositorios separados.
 
 ## Documentos técnicos
 
 - [Informe técnico actualizado](../Propuesta_Sistema_Facturacion.md): funciones y límites contrastados con el código.
 - [Guía de despliegue web](../GUIA_DESPLIEGUE.md): servicios Docker y puesta en marcha.
-- [README del proyecto](../README.md): instalación local y preparación para la evaluación.
+- [README del proyecto web](../README.md): instalación local y preparación para la evaluación.
 - [Arquitectura web, almacenamiento e infraestructura](./01_Arquitectura_Web.md).
 - [Guía para la exposición](./02_Guia_de_Exposicion.md).
 - [Estado de verificación y pendientes](./03_Estado_de_Verificacion.md).
+- [README técnico de Android](https://github.com/roycttic-ux/FactuFlashMovil/blob/main/README.md).
+
+## Repositorios y APK
+
+- **Web y API:** [roycttic-ux/Factuflash](https://github.com/roycttic-ux/Factuflash).
+- **Android:** [roycttic-ux/FactuFlashMovil](https://github.com/roycttic-ux/FactuFlashMovil).
+- **APK de evaluación:** [descargar FactuFlash-Movil-debug.apk](https://github.com/roycttic-ux/FactuFlashMovil/releases/download/debug-2026-12-04/FactuFlash-Movil-debug.apk) · [versión y notas](https://github.com/roycttic-ux/FactuFlashMovil/releases/tag/debug-2026-12-04).
+
+El APK es una compilación debug para evaluación, no una versión de tienda ni una distribución firmada. La compilación se verificó con Gradle; la instalación y prueba visual en un teléfono o emulador siguen pendientes.
 
 ## Diagramas editables
 
@@ -21,13 +30,6 @@
 
 Los modelos entidad-relación y de clases son conceptuales. Para describir las tablas instaladas se consultan las migraciones de Laravel.
 
-## Separación de repositorios
-
-- **Web y API:** este repositorio.
-- **Android:** proyecto independiente. La URL y su documentación técnica se agregarán cuando se confirme el repositorio correcto.
-
-No se atribuyen funciones ni rutas de almacenamiento al móvil hasta revisar su código.
-
 ## Revisión de la consigna
 
-La lista oficial de entregables debe compararse punto por punto con el informe final antes de cerrar la entrega. La revisión de esa lista sigue pendiente; no se da un requisito por cumplido solo porque exista un diagrama o una sección con un título parecido.
+La lista oficial de entregables debe compararse punto por punto con el informe final. No se da un requisito por cumplido solo porque exista un diagrama o una sección con un título parecido. El estado de esa comparación y los puntos que todavía requieren una comprobación están en [Estado de verificación y pendientes](./03_Estado_de_Verificacion.md).
