@@ -1,7 +1,6 @@
 # Documentación técnica de FactuFlash
 
 **Autor:** Ulises Roig  
-**Correo institucional:** ulises.roig@davinci.edu.ar  
 **Repositorio web:** https://github.com/roycttic-ux/Factuflash  
 **Repositorio Android:** https://github.com/roycttic-ux/FactuFlashMovil  
 **Alcance:** aplicación web y aplicación Android, descritas por separado.
