@@ -17,9 +17,9 @@
 
 - **Web y API:** [roycttic-ux/Factuflash](https://github.com/roycttic-ux/Factuflash).
 - **Android:** [roycttic-ux/FactuFlashMovil](https://github.com/roycttic-ux/FactuFlashMovil).
-- **APK de evaluación:** [descarga directa de FactuFlash-Movil-debug.apk](https://github.com/roycttic-ux/FactuFlashMovil/releases/download/debug-2026-12-04/FactuFlash-Movil-debug.apk) · [versión y notas](https://github.com/roycttic-ux/FactuFlashMovil/releases/tag/debug-2026-12-04).
+- **APK de evaluación en español:** [descarga directa]( https://raw.githubusercontent.com/roycttic-ux/FactuFlashMovil/main/releases/FactuFlash-Movil-debug-es-2026-12-04.apk ) · [commit que la publica](https://github.com/roycttic-ux/FactuFlashMovil/commit/c691558). SHA-256: `1bd8beb11c5eed1b1dd2120bf2b332028c8e6feaf420e3f837a152d215f71663`.
 
-El APK es una compilación de depuración para evaluación, no una versión de tienda ni una distribución firmada. La compilación se verificó con Gradle; la instalación y prueba visual en un teléfono o emulador siguen pendientes.
+El APK es una compilación de depuración para evaluación, no una versión de tienda ni una distribución firmada. Gradle completó compilación, pruebas unitarias y lint. La descarga coincide con la copia local; falta instalarla y probarla en un teléfono o emulador.
 
 ## Diagramas editables en Lucid
 
