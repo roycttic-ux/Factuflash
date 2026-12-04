@@ -17,7 +17,7 @@
 - La documentación enlaza diagramas editables en Lucid. Los modelos ER y de clases se describen como conceptuales.
 - La documentación web y móvil está redactada en español y describe ambos repositorios por separado.
 - `npm run build` terminó correctamente en el proyecto local con TypeScript/Vite.
-- La [ejecución 1 de GitHub Actions para web y API](https://github.com/roycttic-ux/Factuflash/actions/runs/47354622980) pasó las 108 pruebas de Laravel (430 aserciones) y compiló la interfaz Vue para producción. Estas comprobaciones no sustituyen los recorridos manuales de aceptación.
+- La [ejecución 2 de GitHub Actions para web y API](https://github.com/roycttic-ux/Factuflash/actions/runs/47355406721) pasó las 108 pruebas de Laravel (430 aserciones), compiló la interfaz Vue para producción y ejecutó las migraciones y el seeder de demostración local. Estas comprobaciones no sustituyen los recorridos manuales de aceptación.
 
 ## Confirmado en el repositorio Android
 
