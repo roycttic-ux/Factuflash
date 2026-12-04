@@ -130,7 +130,7 @@ async function handleRegister() {
           </div>
 
           <div class="form-group">
-            <label class="form-label">Email</label>
+            <label class="form-label">Correo electrónico</label>
             <input v-model="form.email" type="email" class="form-input" placeholder="tu@email.com" autocomplete="email" />
           </div>
 

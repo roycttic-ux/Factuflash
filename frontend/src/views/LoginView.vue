@@ -80,7 +80,7 @@ async function handleLogin() {
 
         <form @submit.prevent="handleLogin" class="login-form">
           <div class="form-group">
-            <label class="form-label" for="email">Email</label>
+            <label class="form-label" for="email">Correo electrónico</label>
             <input id="email" v-model="email" type="email" class="form-input" placeholder="tu@empresa.com" autocomplete="email" />
           </div>
 

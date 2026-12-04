@@ -188,7 +188,7 @@ function initials(name: string) {
             <tr>
               <th>Cliente</th>
               <th>CUIT</th>
-              <th>Email</th>
+              <th>Correo electrónico</th>
               <th>Teléfono</th>
               <th>Dirección</th>
               <th>Acciones</th>
@@ -281,7 +281,7 @@ function initials(name: string) {
               <div class="form-group">
                 <label class="form-label">Condición frente al IVA</label>
               <select v-model="form.iva_condition_id" class="form-select" required><option value="" disabled>Seleccionar condición</option><option value="5">Consumidor Final</option><option value="1">Responsable Inscripto</option><option value="6">Monotributista</option><option value="4">Exento</option></select>
-              <label class="form-label">Email</label>
+              <label class="form-label">Correo electrónico</label>
                 <input v-model="form.email" class="form-input" type="email" placeholder="contacto@empresa.com" />
               </div>
               <div class="form-group">

@@ -370,7 +370,7 @@ const window = (globalThis as any).window
             </div>
             <div class="grid-2">
               <div class="form-group">
-                <label class="form-label">Email de contacto</label>
+                <label class="form-label">Correo electrónico de contacto</label>
                 <input v-model="form.company_email" class="form-input" type="email" placeholder="contacto@empresa.com" />
               </div>
               <div class="form-group">
@@ -685,7 +685,7 @@ const window = (globalThis as any).window
               <span class="font-bold text-sm">{{ auth.user?.name }}</span>
             </div>
             <div class="account-row">
-              <span class="text-muted text-sm">Email</span>
+              <span class="text-muted text-sm">Correo electrónico</span>
               <span class="font-bold text-sm">{{ auth.user?.email }}</span>
             </div>
           </div>

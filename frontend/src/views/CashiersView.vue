@@ -109,11 +109,11 @@ function relativeTime(dateStr: string) {
             <input v-model="newCashier.cash_register_name" class="form-input" placeholder="Ej: Mostrador 1" />
           </div>
           <div class="form-group">
-            <label class="form-label">Email (Usuario)</label>
+            <label class="form-label">Correo electrónico (usuario)</label>
             <input v-model="newCashier.email" type="email" class="form-input" placeholder="empleado@comercio.com" />
           </div>
           <div class="form-group">
-            <label class="form-label">Contraseña Clave</label>
+            <label class="form-label">Contraseña</label>
             <input v-model="newCashier.password" type="password" class="form-input" placeholder="Min. 6 caracteres" />
           </div>
        </div>
