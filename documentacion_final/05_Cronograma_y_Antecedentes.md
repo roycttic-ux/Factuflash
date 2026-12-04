@@ -20,6 +20,16 @@ Está disponible públicamente el repositorio [IIulixesII/Tp_Facturacion](https:
 
 Ese repositorio es un antecedente del trabajo de facturación, pero su dominio y tecnología no coinciden con la versión actual de FactuFlash (gestión comercial con Vue, Laravel y una app Android independiente). Se conserva como referencia histórica y no se presenta como la misma versión ni se copian sus commits al historial nuevo.
 
+Algunos hitos que aparecen en ese historial:
+
+| Fecha | Commit documentado |
+|---|---|
+| 13 de mayo de 2025 | [Módulos, vistas, controladores e informe de errores](https://github.com/IIulixesII/Tp_Facturacion/commit/66326d25caa9b02e2256c3bf9d3e8f640386682c). |
+| 24–25 de mayo de 2025 | [Prueba de turnos con Ajax y JavaScript](https://github.com/IIulixesII/Tp_Facturacion/commit/ca63d9d8e02d965d9c8529911ee904f7c7f7d042) y [persistencia de turnos en la base](https://github.com/IIulixesII/Tp_Facturacion/commit/7e53f2f083788f695f64a9b9b6b6946cbd1b61ab). |
+| 18 de junio de 2025 | [Registro e inicio de sesión con roles](https://github.com/IIulixesII/Tp_Facturacion/commit/b3d62e95ec200564d7009368e38645fbb7d7b772). |
+| 23 de junio de 2025 | [Actualización del esquema SQL](https://github.com/IIulixesII/Tp_Facturacion/commit/b1d9229b00bff8c857e6e50494c3ef5e1c3c05b1) y [ajuste del inicio de sesión](https://github.com/IIulixesII/Tp_Facturacion/commit/28ba921c1835f44ca6b35196b477e539bf8a4a33). |
+| 25 de junio de 2025 | [Cambios en registro, controlador de usuario y encabezado](https://github.com/IIulixesII/Tp_Facturacion/commit/6de76b1592ff9647e28091573005a34c3bc6c8c3). |
+
 ## Qué falta para reconstruir el período sin evidencia
 
 Si existe una bitácora, entrega de cursada, captura o fecha de avance entre junio y octubre de 2026, se puede agregar como fuente identificada. Hasta entonces, el cronograma deja ese período sin adjudicar tareas.
