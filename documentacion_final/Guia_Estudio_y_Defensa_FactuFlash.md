@@ -167,18 +167,25 @@ En la web, el controlador de productos guarda archivos en el disco público de L
 6. Distinguir claramente funciones probadas, integraciones mock y pendientes productivos.
 7. Cerrar con limitaciones actuales, pruebas pendientes y próximos pasos.
 
-## Datos aún necesarios para completar el paquete de entrega
+## Estado para cerrar la entrega
 
-- Probar inicio de sesión y operaciones de la demo con una cuenta autorizada. La portada respondió HTTP 200 el 4 de diciembre de 2026; los flujos internos siguen pendientes.
-- Instalar el APK de evaluación en un teléfono físico y registrar compatibilidad, pasos, resultado y capturas; CI ya comprobó una prueba automatizada de interfaz en emulador.
-- Repositorios separados: web/API https://github.com/roycttic-ux/Factuflash y Android https://github.com/roycttic-ux/FactuFlashMovil.
-- Descarga pública de evaluación: https://github.com/roycttic-ux/FactuFlashMovil/actions/runs/47356934406.
-- Cuentas temporales por rol para la mesa, sin usar credenciales de producción.
-- Confirmación final del modelo ER con las migraciones; las rutas de imágenes ya fueron verificadas en el código.
-- Ejecutar los recorridos manuales, guardar evidencia y recibir la revisión del tutor. El PDF integral ya se exportó y revisó visualmente, pero sigue identificado como borrador.
-- Revisar la paginación de los Word al abrirlos en Word; el entorno de trabajo no tiene un renderizador DOCX disponible.
+**Confirmado**
 
-**Actualización sobre la aplicación móvil**
+- El sistema web/API y la aplicación Android tienen repositorios separados: https://github.com/roycttic-ux/Factuflash y https://github.com/roycttic-ux/FactuFlashMovil.
+- El APK de evaluación y los informes están en la [ejecución 24 de Android CI](https://github.com/roycttic-ux/FactuFlashMovil/actions/runs/47356934406). Es una compilación de depuración; el artefacto vence el 3 de enero de 2027.
+- CI compiló Android y completó una prueba automatizada de interfaz en emulador con API local y datos ficticios. Esto no prueba la demo pública ni un teléfono físico.
+- La app Android permite consultar panel, productos, clientes y facturas. No emite ni modifica facturas y no guarda fotos.
 
-La web y Android están en repositorios distintos: https://github.com/roycttic-ux/Factuflash y https://github.com/roycttic-ux/FactuFlashMovil. Android permite iniciar sesión y consultar panel, productos, clientes y facturas de una cuenta existente; en el código revisado no emite ni modifica facturas y no sube fotos. El logo móvil viene incluido dentro del APK. La versión actual en español se descarga desde https://github.com/roycttic-ux/FactuFlashMovil/actions/runs/47356934406. GitHub Actions comprobó compilación y una prueba automatizada de interfaz en emulador con API local; falta instalarla en un teléfono físico y probar con un servidor real.
+**Pendiente**
+
+- Corregir el despliegue de la demo pública y probar el acceso y las operaciones con una cuenta autorizada. El último intento de despliegue falló en SCP; no se han probado operaciones públicas.
+- Instalar el APK en un teléfono físico y guardar evidencia de la prueba.
+- Ejecutar los casos manuales de aceptación web y móvil, registrar entorno, fecha y resultados, y agregar evidencia.
+- Preparar cuentas temporales para la mesa en el entorno que se vaya a usar. Las cuentas locales de prueba no sirven para ingresar a la demo pública.
+- Contrastar el modelo ER y el diagrama de clases con migraciones y modelos antes de presentarlos como exactos.
+- Confirmar con el tutor los prototipos, la propuesta y el material final; cotejar fechas del cronograma con registros reales.
+- Agregar los registros del primer parcial, segundo parcial y simulacro si existen. No reconstruirlos de memoria.
+- Grabar los videos demo y comercial. El [guion de ambos](Guion_Videos_Demo_y_Comercial.md) es material de preparación, no evidencia de grabación.
+- Validar la integración fiscal en homologación y producción solo con autorización, certificados y credenciales válidos. La validación productiva sigue pendiente.
+- Revisar la versión final del PDF y la paginación de los DOCX antes de enviarlos al tutor.
 
