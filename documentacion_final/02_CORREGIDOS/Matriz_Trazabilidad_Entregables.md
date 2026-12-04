@@ -63,10 +63,10 @@
 
 | Entregable | Evidencia | Estado y acción |
 |---|---|---|
-| Demo/video de funcionalidad | No se encontró video final. | **Pendiente:** grabar con recorrido y cuenta ya verificados. |
+| Demo/video de funcionalidad | `Guion_Videos_Demo_y_Comercial.md`; no se encontró video final. | **Pendiente:** grabar con recorrido y cuenta ya verificados. |
 | Presentación de exposición | `02_CORREGIDOS/FactuFlash_Presentacion_Corregida.pptx` | **Parcial:** revisar datos, diagramas y tiempos con tutor. |
 | Imagen representativa de portada | `04_PDF_FINAL_BORRADOR/assets/captura_landing_web_2026-12-04.png` | **Incluida con aclaración:** captura real de la landing local; el panel ilustrado contiene datos de ejemplo y no es una pantalla autenticada. |
-| Video comercial | No se encontró uno. | **Pendiente** si corresponde como pieza separada. |
+| Video comercial | Guion en `Guion_Videos_Demo_y_Comercial.md`; no se encontró video grabado. | **Pendiente** si corresponde como pieza separada. |
 | Seguimiento del primer parcial | No se encontró evidencia identificable en el paquete final. | **Pendiente:** recuperar el registro institucional si existe. |
 | Seguimiento del segundo parcial | No se encontró evidencia identificable. | **Pendiente:** recuperar el registro si existe. |
 | Simulacro de tesis/exposición | No se encontró acta o registro. | **Pendiente:** adjuntar evidencia si se realizó. |
