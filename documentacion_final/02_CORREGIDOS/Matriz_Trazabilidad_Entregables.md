@@ -74,7 +74,7 @@
 
 ## Documento único
 
-La fuente es `04_PDF_FINAL_BORRADOR/main.tex`. El PDF publicado integra los anexos preparados, pero su DER precede al cotejo reciente con migraciones; debe regenerarse y revisarse antes de enviarlo. Sigue como borrador porque faltan pruebas de aceptación ejecutadas, validar la demo y las cuentas de evaluación, completar evidencia institucional y recibir revisión/aprobación del tutor. La web y Android tienen repositorios distintos; el APK de depuración y la documentación pública están enlazados en las filas anteriores. No enviar esta copia como versión final.
+El PDF publicado (`FactuFlash_Proyecto_Final.pdf`) se generó desde varias fuentes Markdown mediante GitHub Actions; no se produce desde `04_PDF_FINAL_BORRADOR/main.tex`, que es una fuente LaTeX alternativa compilable en Codex. El PDF no incluye las imágenes de los diagramas Lucid recién actualizados y necesita regenerarse y revisarse visualmente antes de entregarlo. Sigue como borrador porque faltan pruebas de aceptación, validar la demo y las cuentas de evaluación, completar evidencia institucional y recibir la revisión del tutor. La web y Android están en repositorios distintos; el APK y la documentación están enlazados arriba. No enviar esta copia como versión final.
 
 ## Cotejo adicional con la lista de relevamiento 2026-02
 
