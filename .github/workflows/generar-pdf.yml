@@ -7,8 +7,6 @@ on:
       - "Propuesta_Sistema_Facturacion.md"
       - "documentacion_final/*.md"
   workflow_dispatch:
-  schedule:
-    - cron: "*/5 * * * *"
 
 permissions:
   contents: write
@@ -55,16 +53,14 @@ jobs:
             documentacion_final/03_Estado_de_Verificacion.md \
             documentacion_final/04_Estado_Tecnico_Android.md
 
-      - name: Guardar el PDF y desactivar el horario temporal
+      - name: Guardar el PDF
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add documentacion_final/FactuFlash_Proyecto_Final.pdf
-          sed -i '/^  schedule:/,+1d' .github/workflows/generar-pdf.yml
-          git add .github/workflows/generar-pdf.yml
           if git diff --cached --quiet; then
             echo "El PDF ya estaba actualizado."
           else
-            git commit -m "Guardar PDF y desactivar generación temporal"
+            git commit -m "Guardar PDF actualizado"
             git push origin HEAD:main
           fi
