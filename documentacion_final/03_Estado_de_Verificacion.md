@@ -19,19 +19,17 @@
 
 ## Despliegue web
 
-Las ejecuciones de GitHub Actions n.º 7 a 12 y n.º 14 a 16 revisadas el 4 de diciembre de 2026 usaban una versión anterior del flujo, que intentaba transferir el proyecto a `/var/www/factuflash` con la contraseña `VPS_PASSWORD`. Las ejecuciones n.º 12 y n.º 16 informaron: `can't connect without a private SSH key or password`. No llegaron a instalar dependencias ni a compilar la interfaz.
+Las ejecuciones de GitHub Actions n.º 7 a 12 y n.º 14 a 16 revisadas el 4 de diciembre de 2026 usaban la versión actual del flujo de publicación de ese momento. El flujo copiaba el repositorio a `/var/www/factuflash` con el secreto `VPS_PASSWORD`, y luego intentaba instalar dependencias, ejecutar migraciones y compilar la interfaz. Las ejecuciones n.º 12 y n.º 16 informaron: `can't connect without a private SSH key or password`. La instalación y compilación quedaron omitidas.
 
-El flujo actual se modificó para usar el mismo paquete y el mismo script remoto que `deploy_vps.ps1`. Ahora requiere que se configuren en GitHub los secretos `VPS_HOST`, `VPS_SSH_KEY` y `VPS_SSH_FINGERPRINT`; la clave debe tener acceso SSH para `ubuntu`. Si la clave tiene contraseña, también se configura `VPS_SSH_PASSPHRASE`.
+El archivo `.github/workflows/deploy.yml` no se cambió. Sigue usando ese procedimiento y no llama al script Docker `deploy_release.sh`. El procedimiento de Windows `deploy_vps.ps1` es independiente y publica en `/home/ubuntu/sistemafacturacion/`. Ninguno tiene una ejecución exitosa verificada en esta revisión.
 
-El procedimiento remoto actual actualiza una instalación Docker que ya exista; no hace la instalación inicial. También requiere el archivo privado `.env` y certificados vigentes en el servidor. La nueva configuración aún no tuvo una ejecución exitosa, porque depende de esos datos externos.
-
-La API de GitHub no muestra despliegues registrados para este repositorio. Eso no descarta un servidor configurado fuera de GitHub, pero no hay evidencia de producción verificable aquí. Por eso, el código está en GitHub, pero esta revisión no confirma que el sistema esté desplegado ni que funcione en producción.
+La API de GitHub no muestra despliegues registrados para este repositorio. Eso no descarta un servidor configurado fuera de GitHub, pero aquí no hay evidencia de producción verificable. No se afirma que el sistema esté desplegado ni que funcione en producción.
 
 ## Repositorios separados
 
-La cuenta nueva conectada muestra el repositorio web `roycttic-ux/Factuflash`. La aplicación Android debe mantenerse en otro repositorio. No se encontró una URL confirmada del repositorio móvil y no se incorporó código Android al repositorio web.
+La cuenta nueva conectada muestra el repositorio web `roycttic-ux/Factuflash`. La aplicación Android debe mantenerse en otro repositorio. No se encontró una URL confirmada del repo móvil y no se incorporó código Android al repo web.
 
-También aparece públicamente `IIulixesII/Tp_Facturacion`. Su README describe otro sistema PHP de facturación de luz, con módulos de clientes, caja, soporte y turnos. No es el repositorio Android de FactuFlash y no se debe mezclar.
+También aparece públicamente `IIulixesII/Tp_Facturacion`. Su README describe otro sistema PHP de facturación de luz, con módulos de clientes, caja, soporte y turnos. No es el repo Android de FactuFlash y no se debe mezclar.
 
 ## Pendiente de comprobar para cerrar la entrega
 
@@ -40,7 +38,7 @@ También aparece públicamente `IIulixesII/Tp_Facturacion`. Su README describe o
 - **APK:** no hay evidencia en esta revisión de compilación o instalación exitosa.
 - **Fotos en Android:** inspeccionar el código móvil para identificar los archivos temporales del teléfono y el envío al servidor.
 - **Cuentas de evaluación:** probar una cuenta en una instalación local. No publicar la contraseña de demostración.
-- **Despliegue:** configurar los secretos, comprobar que el servidor cumple los requisitos previos y revisar el registro hasta `DEPLOY_OK`.
+- **Despliegue:** configurar la autenticación, comprobar que el servidor cumple sus requisitos previos y revisar el registro hasta `DEPLOY_OK`.
 - **Documento final:** la fuente `04_PDF_FINAL_BORRADOR/main.tex` compiló correctamente en el editor de Codex el 4 de diciembre de 2026. Falta exportar y revisar visualmente el PDF definitivo.
 
 No se marca como cumplido ningún punto que todavía no tenga una comprobación directa.
