@@ -13,7 +13,7 @@ Los repositorios son independientes. La app móvil nativa en Java consume la API
 
 ## Funciones revisadas
 
-Android permite iniciar sesión y consultar el panel, los productos, los clientes y las facturas de una cuenta existente. El registro lleva al formulario web. En el código revisado, Android no crea, edita ni elimina facturas.
+El código incluye pantallas para iniciar sesión y consultar el panel, productos, clientes y facturas. El registro lleva al formulario web. Android no crea, edita ni elimina facturas. La prueba en CI cubrió el modelo de datos del login y el contrato de la API por separado; no recorrió la interfaz móvil.
 
 La app no permite tomar, elegir, subir ni guardar fotos de productos. El logo de `app/src/main/res/drawable/logo.png` es un recurso gráfico empaquetado dentro del APK, no una foto de usuario.
 
