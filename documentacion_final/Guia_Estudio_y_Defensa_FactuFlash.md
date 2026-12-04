@@ -59,11 +59,11 @@ Muestra los actores externos y los servicios con los que interactúa el sistema.
 
 ### Modelo entidad–relación (ER)
 
-Explica la estructura de información principal y las relaciones: un usuario puede emitir varias facturas; una factura se vincula con un cliente; una factura contiene renglones de detalle; y cada renglón refiere a un producto.
+Explica el núcleo del esquema y sus relaciones: un titular puede tener productos, destinatarios y facturas; el destinatario de una factura es opcional (`recipient_id` admite `NULL`); cada factura tiene renglones en `invoice_items` y cada renglón referencia un producto. Los cajeros son usuarios con `role=cashier` vinculados al titular por `owner_id`; no existe una tabla `cashiers`.
 
 **Para defenderlo:** “El detalle de factura separa el encabezado del comprobante de sus productos. Así se representa una factura con varios ítems y se conserva el precio/cantidad usados en cada renglón.”
 
-**Alcance:** el ER de Lucid es conceptual y cubre el núcleo. Antes de presentarlo como diseño físico, cotejar nombres, tipos, columnas y claves con las migraciones actuales de `api/database/migrations`. No todas las tablas de Laravel o de sus paquetes aparecen en este modelo.
+**Alcance:** el archivo `.drawio` muestra un modelo lógico parcial del núcleo. Sus tablas y relaciones principales se cotejaron con las migraciones. Omite tablas como `user_settings`, `invoice_payments` y `pos_devices`, además de tablas del framework, por lo que no es un esquema físico completo. El diagrama de Lucid sigue siendo conceptual y debe sincronizarse con esta versión antes de presentarlo como el modelo vigente.
 
 ### Diagrama de clases
 
@@ -98,6 +98,7 @@ En la **web**, el controlador de productos recibe imágenes JPG, PNG, WebP o GIF
 En **Android**, no hay una función para elegir desde galería, sacar con cámara o subir fotos de productos. El logo de la app es un recurso incluido en el APK (`app/src/main/res/drawable/logo.png`). La app no guarda fotos del negocio en el teléfono.
 
 Las copias de MySQL no incluyen por sí mismas las imágenes que están en `api_storage`; para una recuperación completa también debe respaldarse ese volumen. No se afirma que una restauración haya sido probada.
+
 ## 6. Seguridad y datos
 
 - La autenticación de la API usa tokens de Sanctum; las contraseñas no deberían guardarse en texto claro.
