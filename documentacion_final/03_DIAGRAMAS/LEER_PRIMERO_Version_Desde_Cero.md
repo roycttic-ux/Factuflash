@@ -5,7 +5,7 @@ La lista de entregables pide casos de uso, DER, clases, arquitectura, componente
 ## Archivos locales para continuar editando
 
 1. `01_Casos_de_Uso_Desde_Cero.drawio` — casos de uso de web y móvil.
-2. `02_Entidad_Relacion_Desde_Cero_Verificado.drawio` — núcleo ER parcial alineado con migraciones principales; no incluye tablas accesorias y no es el esquema físico completo.
+2. `02_Entidad_Relacion_Desde_Cero_Verificado.drawio` — modelo ER parcial editable local. Para la vista Lucid actual, usar [ER de facturación](https://lucid.app/lucidchart/c6c3d0ab-9474-4246-b540-90dbf4d6fac5/edit?referringApp=chatgpt) y [ER de configuración y envíos](https://lucid.app/lucidchart/a201228c-ff6d-46c7-a182-af5c6f005b00/edit?referringApp=chatgpt), creados desde las migraciones revisadas.
 3. `03_Clases_Desde_Cero_Verificado.drawio` — clases conceptuales del dominio.
 4. `04_Arquitectura_Corregida.drawio` — web, Android, API, terceros y persistencia; revisar TLS antes de presentarlo como producción.
 5. `05_Componentes_Corregido.drawio` — módulos principales.
@@ -14,7 +14,7 @@ La lista de entregables pide casos de uso, DER, clases, arquitectura, componente
 8. `Cronograma_Historico_Estimado_Junio_Diciembre_2026.drawio` — reconstrucción aproximada de seis meses, no historial certificado.
 9. `06_Cronograma_15_dias.drawio` — planificación relativa de cierre.
 
-Los `.drawio` se abren en diagrams.net y se pueden importar a Lucidchart. Los cinco enlaces de documentos Lucid existentes están en `README_Lucid.md`; son archivos independientes y deben revisarse contra las variantes locales antes de tratarlos como la misma versión.
+Los `.drawio` se abren en diagrams.net y se pueden importar a Lucidchart. Los documentos Lucid son archivos independientes; el índice en `README_Lucid.md` separa los ER actuales de la versión conceptual histórica y de los demás diagramas que aún requieren cotejo.
 
 ## Hechos usados
 
