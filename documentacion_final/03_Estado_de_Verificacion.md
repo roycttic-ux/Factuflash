@@ -29,7 +29,7 @@
 - La [ejecución 22 de GitHub Actions](https://github.com/roycttic-ux/FactuFlashMovil/actions/runs/47352403559) completó `assembleDebug`, `testDebugUnitTest` y `lintDebug`. La prueba unitaria comprobó el campo `captcha_token`.
 - Una prueba de integración separada envió a Laravel el pedido de acceso con el token oficial de prueba de Turnstile y una base SQLite temporal; consultó sesión, panel, productos, clientes y facturas, y comprobó el cierre de sesión. No ejecutó la interfaz Android. En la página del run está el [APK actualizado y los informes](https://github.com/roycttic-ux/FactuFlashMovil/actions/runs/47352403559).
 - El APK es de depuración, requiere Android 7.0 o superior e Internet, y no está firmado con clave de distribución. No es una versión de tienda.
-- El cambio ya integrado en `main` no se probó visualmente en un teléfono. Los intentos instrumentados en GitHub Actions fallaron durante el arranque del emulador, antes de ejecutar las pruebas de interfaz. El APK actualizado no está instalado en un dispositivo.
+- El cambio ya integrado en `main` no se probó visualmente en un teléfono. El repositorio conserva una salida sin datos de dispositivo ni APK que informa tres pruebas instrumentadas aprobadas, pero no cubre el acceso actual con Turnstile. Otros intentos posteriores de GitHub Actions fallaron antes de ejecutar las pruebas de interfaz. La ejecución 22 comprobó compilación y API, no la interfaz Android. El APK actualizado no está instalado en un dispositivo.
 
 ## Despliegue
 
