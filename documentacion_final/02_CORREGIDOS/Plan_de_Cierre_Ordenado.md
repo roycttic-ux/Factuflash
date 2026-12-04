@@ -46,7 +46,7 @@ Compilar no demuestra que todos los flujos estén probados.
 
 ## 6. Cierre institucional
 
-El PDF único con anexos está compilado y revisado visualmente. Hacer la revisión final, enviarlo al tutor y seguir el procedimiento institucional para coordinar la defensa.
+El PDF único con anexos ya tiene una compilación revisada, pero esa copia precede al DER actualizado. Regenerarlo, revisar paginación y contenido, y recién entonces enviarlo al tutor y seguir el procedimiento institucional para coordinar la defensa.
 
 La matriz coteja tanto la consigna Da Vinci 2025.05 como la lista de relevamiento 2026-02. El guion para los videos está preparado, pero faltan las grabaciones; tampoco se localizaron registros de los dos parciales ni del simulacro.
 
