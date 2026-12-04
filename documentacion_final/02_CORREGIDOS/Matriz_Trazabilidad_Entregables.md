@@ -32,7 +32,7 @@
 | Entregable | Evidencia | Estado y acción |
 |---|---|---|
 | Diagrama de clases | `03_DIAGRAMAS/03_Clases_Desde_Cero_Verificado.drawio` | **Parcial:** conceptual; confirmar relaciones con modelos Laravel. |
-| Diagrama entidad-relación | `03_DIAGRAMAS/02_Entidad_Relacion_Desde_Cero_Verificado.drawio` | **Parcial:** conceptual; cotejar con migraciones antes de llamarlo físico. |
+| Diagrama entidad-relación | `03_DIAGRAMAS/02_Entidad_Relacion_Desde_Cero_Verificado.drawio`; [Lucid conceptual](https://lucid.app/lucidchart/c5b78f5f-0a4f-44fa-abd3-2ac1d89fb2e3/edit?referringApp=chatgpt) | **Parcial:** el `.drawio` alinea las tablas y claves principales con migraciones (`recipients`, `invoice_items`, `subscriptions`, cajeros en `users` y destinatario opcional). Omite tablas accesorias; no es el esquema físico completo. La versión Lucid debe sincronizarse. |
 | Prototipo móvil | `03_DIAGRAMAS/Prototipo_Interfaz_Android.drawio` | **Disponible como wireframe:** boceto basado en el alcance observado; no es captura ni prueba de aceptación. |
 | Prototipo web | `03_DIAGRAMAS/Prototipo_Interfaz_Web.drawio` | **Disponible como wireframe:** organiza módulos existentes; no es captura real ni aprobación de diseño. |
 | Interfaces entre sistemas | `03_DIAGRAMAS/Interfaces_Entre_Sistemas_FactuFlash.md` | **Disponible como inventario de rutas:** payloads y códigos de respuesta deben cotejarse por operación. |
