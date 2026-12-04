@@ -40,6 +40,8 @@ El flujo actual de `.github/workflows/deploy.yml` es distinto del script de Wind
 
 La ejecución [run 32](https://github.com/roycttic-ux/Factuflash/actions/runs/47355698311) falló durante la transferencia SCP porque GitHub Actions no recibió una clave SSH ni una contraseña. El paso de instalación no llegó a ejecutarse. El flujo ahora acepta contraseña o clave privada y valida que haya datos de conexión antes de transferir. Aún no confirma una publicación: falta configurar los secretos en Settings → Secrets and variables → Actions y repetir la ejecución. Este flujo tampoco está unificado con el procedimiento de Docker usado por el script local.
 
+Para habilitar este flujo, en el repositorio abrí **Settings → Secrets and variables → Actions → New repository secret** y cargá `VPS_HOST` con la dirección del servidor y una de estas opciones: `VPS_PASSWORD` con la contraseña SSH del usuario `ubuntu`, o `VPS_SSH_KEY` con el contenido completo de una clave privada autorizada en el servidor. Si la clave tiene frase de paso, agregá `VPS_SSH_PASSPHRASE`. No guardes la clave en Git ni la pegues en el chat. Después, un push de código que no esté incluido en `paths-ignore` dispara el flujo; los cambios solo en documentación o en `.github/` no lo ejecutan.
+
 Cambiar ese flujo para que ejecute el despliegue Docker tendría efectos en el servidor cada vez que se publique código: construiría imágenes y ejecutaría migraciones. Antes de activarlo hay que confirmar los datos de conexión y que el servidor ya tenga la instalación, variables y certificados necesarios.
 
 ## Datos que hay que respaldar
