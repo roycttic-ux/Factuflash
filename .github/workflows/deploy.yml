@@ -1,4 +1,4 @@
-name: Deploy FactuFlash
+name: Despliegue de FactuFlash
 
 on:
   push:
@@ -21,27 +21,46 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: 📥 Descargar código de GitHub
+      - name: Descargar código de GitHub
         uses: actions/checkout@v4
 
-      - name: 🚀 Subir archivos al servidor
+      - name: Validar datos de conexión
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_PASSWORD: ${{ secrets.VPS_PASSWORD }}
+          VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+        run: |
+          if [ -z "$VPS_HOST" ]; then
+            echo "::error::Configura el secreto VPS_HOST en GitHub Actions."
+            exit 1
+          fi
+          if [ -z "$VPS_PASSWORD" ] && [ -z "$VPS_SSH_KEY" ]; then
+            echo "::error::Configura VPS_PASSWORD o VPS_SSH_KEY en GitHub Actions."
+            exit 1
+          fi
+
+      - name: Subir archivos al servidor
         uses: appleboy/scp-action@v0.1.7
         with:
           host: ${{ secrets.VPS_HOST }}
           username: ubuntu
           password: ${{ secrets.VPS_PASSWORD }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          passphrase: ${{ secrets.VPS_SSH_PASSPHRASE }}
           source: "."
           target: "/var/www/factuflash"
           overwrite: true
 
-      - name: ⚙️ Compilar e instalar dependencias
+      - name: Instalar dependencias y compilar
         uses: appleboy/ssh-action@v1.0.3
         with:
           host: ${{ secrets.VPS_HOST }}
           username: ubuntu
           password: ${{ secrets.VPS_PASSWORD }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          passphrase: ${{ secrets.VPS_SSH_PASSPHRASE }}
           script: |
-            # 1. Instalar Backend
+            # Instalar Backend
             cd /var/www/factuflash/api
             export COMPOSER_ALLOW_SUPERUSER=1
             composer install --no-dev --optimize-autoloader
@@ -50,8 +69,8 @@ jobs:
             php artisan route:cache
             sudo chown -R $USER:www-data storage bootstrap/cache
             sudo chmod -R 775 storage bootstrap/cache
-            
-            # 2. Compilar Frontend
+
+            # Compilar Frontend
             cd /var/www/factuflash/frontend
             npm ci
             npm run build
