@@ -19,7 +19,7 @@ Browser → Nginx (puerto 80)
 | Contenedor | Imagen | Rol |
 |---|---|---|
 | `factuflash_nginx` | `Dockerfile.nginx` | Sirve Landing + App compilados, proxea `/api/*` a PHP-FPM |
-| `factuflash_api` | `api/Dockerfile` | PHP-FPM 8.2, Laravel 11 |
+| `factuflash_api` | `api/Dockerfile` | PHP-FPM 8.2, Laravel 12 |
 | `factuflash_mysql` | `mysql:8.0` | Base de datos |
 
 ### Archivos clave
@@ -131,7 +131,7 @@ El archivo `docker/nginx/conf.d/default.conf` usa esta lógica:
 - Requests a `/app` → sirve el SPA Vue desde `/var/www/html/app`  
 - Requests a `/api/*` → **FastCGI proxy** al contenedor `api:9000`
   - `SCRIPT_FILENAME` apunta a `/var/www/html/public/index.php` (dentro del contenedor `api`)
-  - `REQUEST_URI` pasa la URL completa para que Laravel 11 la resuelva con su router
+  - `REQUEST_URI` pasa la URL completa para que Laravel 12 la resuelva con su router
   - Laravel recibe `/api/v1/...` y lo matchea con `Route::prefix('v1')` en `routes/api.php`
 
 > **Por qué no hay volumen API en Nginx**: Nginx no ejecuta PHP. Solo hace proxy a `api:9000`
