@@ -1,14 +1,15 @@
-# Documentación técnica de FactuFlash Web
+# Documentación técnica de FactuFlash
 
 **Autor:** Ulises Roig  
 **Repositorio web:** https://github.com/roycttic-ux/Factuflash  
-**Alcance:** aplicación web y servicios de este repositorio. Android se documenta en su propio repositorio.
+**Repositorio Android:** https://github.com/roycttic-ux/FactuFlashMovil  
+**Alcance:** aplicación web y aplicación Android, descritas por separado.
 
-## Web y móvil son proyectos separados
+## Cómo se organizan los dos proyectos
 
-FactuFlash tiene una aplicación web y una aplicación Android, con repositorios distintos. En esta revisión pude consultar el repositorio web. No tengo confirmada la URL del repositorio Android, así que sus rutas, funciones, fotos locales y resultado del APK quedan pendientes de revisar. No agregué código móvil a este repositorio.
+FactuFlash tiene una aplicación web y una aplicación Android en repositorios distintos. El código web y su API están en `roycttic-ux/Factuflash`; el cliente Android está en `roycttic-ux/FactuFlashMovil`. La app móvil consume la API web por Internet; no contiene una copia del backend.
 
-## Cómo se organiza la versión web
+## Web y API
 
 El navegador muestra la interfaz Vue y envía solicitudes a la API. Laravel valida cada operación, aplica las reglas del sistema y lee o escribe los datos en MySQL.
 
@@ -23,6 +24,16 @@ Tecnologías verificadas en el código:
 El prefijo de las tablas MySQL está configurado como `fy_` en `api/config/database.php`. La estructura vigente se define en las migraciones de `api/database/migrations`. El archivo `base_de_datos.sql` es anterior y no contiene todas las migraciones que están hoy en el proyecto; para preparar esta versión hay que ejecutar las migraciones vigentes.
 
 Las rutas principales están en `api/routes/api.php`: inicio de sesión, productos, clientes, facturas, reportes, configuración, caja, ARCA y dispositivos de cobro. Las operaciones privadas requieren autenticación.
+
+## Aplicación Android
+
+La app es nativa y está desarrollada en Java. Permite iniciar sesión y consultar el panel, los productos, los clientes y las facturas de una cuenta existente a través de la API REST. El registro de usuarios deriva al formulario web. En el código revisado, Android no emite, edita ni elimina facturas.
+
+La app no permite tomar, seleccionar, subir ni guardar fotos de productos. El logo ubicado en `app/src/main/res/drawable/logo.png` es un recurso gráfico empaquetado dentro de la aplicación. No es una foto subida por el usuario ni se almacena en una carpeta de imágenes del teléfono.
+
+El APK de evaluación es una compilación debug para Android 7.0 o superior. Requiere Internet y un usuario habilitado en el servidor. La descarga está en [GitHub Releases](https://github.com/roycttic-ux/FactuFlashMovil/releases/tag/debug-2026-12-04). Gradle completó `assembleDebug`, `testDebugUnitTest` y `lintDebug`; algunas tareas de prueba estaban `UP-TO-DATE`. No había teléfono ni emulador conectado, por lo que no hay una prueba visual o instalación en dispositivo registrada. No es una versión de tienda ni tiene firma de distribución.
+
+El cliente móvil usa por defecto `https://factuflash.com.ar/api/v1/`. La existencia de esa URL en la configuración de la app no demuestra que la API esté disponible ni que el sistema esté desplegado correctamente.
 
 ## Dónde se guardan las imágenes web
 
@@ -39,7 +50,7 @@ En una instalación local, las carpetas son:
 
 En Docker, el volumen `api_storage` conserva los archivos en `/var/www/html/storage`. Nginx monta ese volumen en modo lectura y los sirve por las rutas `/api/storage/` y `/storage/`. Por ejemplo, la base guarda una ruta como `products/...` para ubicar el archivo correspondiente.
 
-Una foto seleccionada desde Android no llega al servidor hasta que la app la envía a la API. Para explicar dónde se conserva antes de ese envío hay que revisar el código móvil.
+La aplicación Android revisada no sube fotos; por eso, no hay un flujo móvil de fotos que describir para esta versión.
 
 ## Qué ejecuta Docker Compose
 
@@ -62,11 +73,13 @@ También existe `api/seed_test_user.php`, que apunta a una base diferente de la 
 
 ## Para explicarlo en la defensa
 
-- La interfaz y la API se comunican por solicitudes HTTP; Laravel valida y procesa cada operación.
+- La interfaz web y la API se comunican mediante solicitudes HTTP; Laravel valida y procesa cada operación.
 - Los datos de clientes, productos y facturas se almacenan en MySQL.
-- Las fotos y los logos se guardan como archivos. La base de datos conserva sus rutas.
+- Las fotos web son archivos. La base de datos conserva sus rutas.
+- Android es otro cliente: consulta información mediante la API, pero no emite ni modifica facturas en la versión revisada.
+- El logo de Android está incluido en el APK; la app no guarda fotos de usuario.
 - Nginx sirve la web y deriva las solicitudes de API a Laravel/PHP-FPM.
-- Hay que respaldar la base y los archivos subidos.
-- La web y Android tienen repositorios separados. La explicación de Android se completa al revisar su código y su APK.
+- Hay que respaldar tanto la base de datos como los archivos subidos.
+- La compilación Android pasó los pasos registrados, pero falta una prueba visual en un dispositivo.
 
-Esta guía describe lo que pude comprobar en el repositorio web. No reemplaza la lista oficial de entregables ni confirma funciones del móvil o un despliegue en producción.
+Esta guía describe los repositorios y el código revisados. No confirma que el servidor público esté disponible ni que la emisión ante ARCA esté habilitada en producción.
