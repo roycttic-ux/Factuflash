@@ -24,7 +24,7 @@
 | Requisitos no funcionales web | Mismo archivo, sección web | **Parcial:** criterios definidos; varias propiedades requieren prueba. |
 | Requisitos no funcionales Android | Mismo archivo, sección Android | **Parcial:** configuración revisada; falta validación dinámica. |
 | Casos de uso y especificación | `02_CORREGIDOS/Casos_de_Uso_y_Especificaciones_FactuFlash.md` | **Disponible:** confirmar nombres de roles/pantallas en la demo. |
-| Diagrama de casos de uso | `03_DIAGRAMAS/01_Casos_de_Uso_Desde_Cero.drawio`; [modelo Lucid actualizado](https://lucid.app/lucidchart/8685ba31-2985-4b88-a1c6-2944802aba16/edit?referringApp=chatgpt) | **Disponible como modelo:** revisar roles y alcance con tutor; Android es de consulta. |
+| Diagrama de casos de uso | `03_DIAGRAMAS/01_Casos_de_Uso_Desde_Cero.drawio`; [modelo Lucid actualizado](https://lucid.app/lucidchart/8685ba31-2985-4b88-a1c6-2944802aba16/edit?referringApp=chatgpt) | **Disponible en Lucid y cotejado con el código:** Android inicia sesión y consulta; el dibujo local es una variante aparte. Falta la revisión del tutor. |
 | Casos de prueba | `03_DIAGRAMAS/Casos_de_Prueba_FactuFlash.md`, suite Laravel y [ejecución Android 24](https://github.com/roycttic-ux/FactuFlashMovil/actions/runs/47356934406) | **Parcial:** Laravel aprobó 109 pruebas y 432 aserciones localmente; Android completó consultas automatizadas en emulador contra API/SQLite de prueba. Faltan aceptación manual web, teléfono físico y evidencia del entorno real. |
 
 ## Diseño y arquitectura
