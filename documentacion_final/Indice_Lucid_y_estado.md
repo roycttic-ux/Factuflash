@@ -15,12 +15,12 @@ La lista de entregables de Da Vinci se conserva en `00_CONSIGNAS`. El estado com
 ## Diagramas editables en Lucid
 
 - [Casos de uso](https://lucid.app/lucidchart/e96eefb3-3802-4acd-b6ef-fa5ca604a23b/edit?referringApp=chatgpt)
-- [Modelo entidad-relación conceptual](https://lucid.app/lucidchart/c5b78f5f-0a4f-44fa-abd3-2ac1d89fb2e3/edit?referringApp=chatgpt)
+- [Modelo entidad-relación conceptual en Lucid — versión pendiente de sincronizar](https://lucid.app/lucidchart/c5b78f5f-0a4f-44fa-abd3-2ac1d89fb2e3/edit?referringApp=chatgpt)
 - [Modelo de clases conceptual](https://lucid.app/lucidchart/e12f5028-52ec-46f9-a5e0-e7c092377dfb/edit?referringApp=chatgpt)
 - [Arquitectura](https://lucid.app/lucidchart/e95391ca-51bd-4768-853c-1e1026999949/edit?referringApp=chatgpt)
 - [Componentes](https://lucid.app/lucidchart/f18479e3-031a-4ec1-bc26-46be0a0a425c/edit?referringApp=chatgpt)
 
-Los archivos `.drawio` están en `03_DIAGRAMAS`. Para arquitectura y componentes, usar las versiones corregidas enlazadas arriba; las versiones anteriores son material de trabajo. Los modelos ER y de clases son conceptuales, salvo cotejo explícito con migraciones y modelos.
+Los archivos `.drawio` están en `03_DIAGRAMAS`. Para arquitectura y componentes, usar las versiones corregidas enlazadas arriba; las versiones anteriores son material de trabajo. El DER parcial en `.drawio` ya refleja las tablas y relaciones principales cotejadas con migraciones. El documento ER enlazado en Lucid conserva la versión conceptual anterior y falta sincronizarlo; el modelo de clases también es conceptual.
 
 ## Cronograma
 
