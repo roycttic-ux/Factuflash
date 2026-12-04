@@ -7,7 +7,7 @@
 
 - Sistema web y API: https://github.com/roycttic-ux/Factuflash
 - Aplicación móvil Android: https://github.com/roycttic-ux/FactuFlashMovil
-- APK anterior guardado en `releases/`: [descarga directa](https://raw.githubusercontent.com/roycttic-ux/FactuFlashMovil/main/releases/FactuFlash-Movil-debug-es-2026-12-04.apk). El [run 21](https://github.com/roycttic-ux/FactuFlashMovil/actions/runs/47349464056) contiene el APK actualizado del código ya integrado en `main`.
+- APK anterior guardado en `releases/`: [descarga directa](https://raw.githubusercontent.com/roycttic-ux/FactuFlashMovil/main/releases/FactuFlash-Movil-debug-es-2026-12-04.apk). El [run 22](https://github.com/roycttic-ux/FactuFlashMovil/actions/runs/47352403559) contiene el APK actualizado del código ya integrado en `main`.
 
 Los repositorios son independientes. La app móvil nativa en Java consume la API REST del backend web.
 
@@ -21,7 +21,7 @@ La app no permite tomar, elegir, subir ni guardar fotos de productos. El logo de
 
 El archivo publicado es `FactuFlash-Movil-debug-es-2026-12-04.apk`. Es una compilación de depuración, compatible con Android 7.0 o posterior y requiere Internet. No es una versión de tienda y no está firmada para distribución.
 
-El run 21 de GitHub Actions completó `assembleDebug`, `testDebugUnitTest` y `lintDebug`. También comprobó el login y las consultas a la API con una cuenta ficticia, el token de prueba de Turnstile y una SQLite temporal. El APK producido se compila con la URL y la clave pública predeterminadas del servicio.
+El run 22 de GitHub Actions completó `assembleDebug`, `testDebugUnitTest` y `lintDebug`. También comprobó el login y las consultas a la API con una cuenta ficticia, el token de prueba de Turnstile y una SQLite temporal. El APK producido se compila con la URL y la clave pública predeterminadas del servicio.
 
 No se completó una prueba visual en un teléfono o emulador. Los intentos instrumentados de GitHub Actions fallaron durante el arranque del emulador, antes de llegar a la interfaz. La prueba automatizada de la API no valida el WebView Turnstile, una cuenta real ni el servicio de producción.
 
