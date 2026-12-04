@@ -40,7 +40,7 @@ Compilar no demuestra que todos los flujos estén probados.
 ## 5. Publicación e integraciones
 
 - Repositorio Android separado publicado en GitHub (https://github.com/roycttic-ux/FactuFlashMovil); `origin/main` incluye las traducciones, el APK de evaluación en español y su informe; commits recientes ejecución de CI 24 (`47356934406`).
-- El último despliegue de GitHub Actions falló en SCP con `can't connect without a private SSH key or password`; el paso de instalación se omitió. Para volver a intentarlo, configurar en GitHub → Settings → Secrets and variables → Actions los secretos `VPS_HOST` y `VPS_PASSWORD` requeridos por `.github/workflows/deploy.yml`, o cambiar el flujo para usar una clave privada. No enviar contraseñas por el chat. Después, volver a ejecutar el despliegue y comprobar la web antes de presentarla como actualizada.
+- El último despliegue de GitHub Actions falló en SCP con `can't connect without a private SSH key or password`; el paso de instalación se omitió. El flujo se actualizó para admitir `VPS_PASSWORD` o una clave privada `VPS_SSH_KEY`, junto con `VPS_HOST`; `VPS_SSH_PASSPHRASE` es opcional. Configurar los secretos en GitHub → Settings → Secrets and variables → Actions y volver a ejecutar el despliegue. No enviar contraseñas por el chat. Después, volver a ejecutar el despliegue y comprobar la web antes de presentarla como actualizada.
 - Diferenciar simulaciones, homologación y emisión real de ARCA.
 - Probar respaldo y restauración de MySQL (`db_data`) y archivos (`api_storage`).
 - Crear y probar cuentas temporales en el entorno que se vaya a usar para la mesa; compartirlas solo por el canal institucional.
