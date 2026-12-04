@@ -41,7 +41,7 @@ El repositorio web nuevo muestra dos ejecuciones de Actions con fallas; esas eje
 
 ## Pendiente de comprobar para cerrar la entrega
 
-- **Consigna oficial:** se leyó la lista institucional local y se armó una matriz punto por punto. La matriz identifica documentos disponibles, verificaciones realizadas y pendientes; todavía hace falta la revisión del tutor.
+- **Consigna oficial:** la lista institucional se cotejó con la documentación del proyecto. Este archivo resume qué tiene evidencia y qué sigue pendiente; falta la revisión del tutor.
 - **Instalación Android:** descargar el APK del run 22, instalarlo en teléfono o emulador y registrar una prueba visual del WebView Turnstile y del acceso.
 - **Cuenta de evaluación:** probar el recorrido de acceso y consultas con cuentas temporales por rol; no publicar credenciales privadas.
 - **Prueba integral:** recorrer en una misma instalación web y Android las operaciones que se vayan a mostrar en la defensa.
