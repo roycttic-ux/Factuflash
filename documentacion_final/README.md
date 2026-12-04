@@ -17,7 +17,7 @@ El APK se obtiene desde la ejecución 24 de GitHub Actions (artefacto 1585265810
 
 ## Documentos del final
 
-- `00_Paquete_Final_Unificado.md` es un paquete anterior y mantiene estados que ya cambiaron; usá la matriz y el plan actuales como referencia.
+- [Guía del paquete final](00_Paquete_Final_Unificado.md) — orden de lectura y estado general; la matriz y el plan llevan el detalle vigente.
 - [Índice de diagramas Lucid y su estado](03_DIAGRAMAS/README_Lucid.md)
 - [Guía de estudio y exposición](02_Guia_de_Exposicion.md) — sistema web y móvil, diagramas, guardado de imágenes e infraestructura.
 - [Matriz de trazabilidad de entregables](02_CORREGIDOS/Matriz_Trazabilidad_Entregables.md)
