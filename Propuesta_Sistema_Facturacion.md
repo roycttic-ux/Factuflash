@@ -35,7 +35,7 @@ La aplicación está desarrollada en Java. Permite iniciar sesión y consultar e
 
 El cliente Android no permite tomar, seleccionar, guardar ni subir fotos de productos. El logo ubicado en `app/src/main/res/drawable/logo.png` es un recurso gráfico incluido dentro del APK, no una foto de usuario.
 
-La compilación local completó `assembleDebug`, `testDebugUnitTest` y `lintDebug`; algunas tareas de prueba estaban marcadas como `UP-TO-DATE`. El APK publicado es una compilación debug para Android 7.0 o superior, requiere Internet y no está firmado para distribución. No había teléfono ni emulador conectado, así que no hay una instalación ni prueba visual en dispositivo registrada. No es una versión de tienda.
+La ejecución 22 de GitHub Actions en `main` completó `assembleDebug`, `testDebugUnitTest` y `lintDebug`, además de probar el login y las consultas de la API con datos ficticios. No recorrió la interfaz Android. El APK generado es una compilación de depuración para Android 7.0 o superior, requiere Internet y no está firmado para distribución. Falta instalarlo en un teléfono o emulador y registrar una prueba visual; no es una versión de tienda.
 
 ## 4. Precios y control de stock
 
