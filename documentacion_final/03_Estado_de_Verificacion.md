@@ -25,11 +25,11 @@
 - El código incluye pantallas de acceso y consulta del panel, productos, clientes y facturas mediante la API REST. El registro deriva al formulario web. La interfaz móvil no se ha probado visualmente desde el cambio de Turnstile.
 - Android no emite, edita ni elimina facturas en el código revisado.
 - La app no permite tomar, seleccionar, guardar ni subir fotos de productos. El logo es un recurso gráfico incluido en el APK.
-- La rama `main` conserva el APK anterior al cambio de acceso. La rama `fix/android-turnstile-login` agrega el paso de Turnstile y el envío de `captcha_token`; todavía no está integrada en `main`.
+- El cambio de acceso con Turnstile y el envío de `captcha_token` se integró en `main` mediante el commit `941ab22`. El APK guardado en `releases/` sigue siendo anterior; el actualizado está disponible como artefacto de GitHub Actions.
 - La [ejecución 21 de GitHub Actions](https://github.com/roycttic-ux/FactuFlashMovil/actions/runs/47349464056) completó `assembleDebug`, `testDebugUnitTest` y `lintDebug`. La prueba unitaria comprobó el campo `captcha_token`.
 - Una prueba de integración separada envió a Laravel el pedido de acceso con el token oficial de prueba de Turnstile y una base SQLite temporal; consultó sesión, panel, productos, clientes y facturas, y comprobó el cierre de sesión. No ejecutó la interfaz Android. En la página del run está el [APK actualizado y los informes](https://github.com/roycttic-ux/FactuFlashMovil/actions/runs/47349464056).
 - El APK es de depuración, requiere Android 7.0 o superior e Internet, y no está firmado con clave de distribución. No es una versión de tienda.
-- La rama de compatibilidad no se probó visualmente en un teléfono. Los intentos instrumentados en GitHub Actions fallaron durante el arranque del emulador, antes de ejecutar las pruebas de interfaz. El APK actualizado no está instalado en un dispositivo.
+- El cambio ya integrado en `main` no se probó visualmente en un teléfono. Los intentos instrumentados en GitHub Actions fallaron durante el arranque del emulador, antes de ejecutar las pruebas de interfaz. El APK actualizado no está instalado en un dispositivo.
 
 ## Despliegue
 
