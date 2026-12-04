@@ -48,6 +48,8 @@ Cambiar ese flujo para que ejecute el despliegue Docker tendría efectos en el s
 - Laravel guarda fotos y logos en `api_storage`.
 - El script de actualización guarda una copia de la base, los archivos de configuración y las imágenes Docker anteriores en `~/factuflash-backups/`.
 
+Si una actualización falla después de ejecutar migraciones, el script vuelve a colocar la configuración y las imágenes anteriores, pero **no restaura la base automáticamente**. El archivo `database.sql.gz` queda como respaldo para una recuperación manual; antes de restaurarlo hay que evaluar los cambios posteriores para no perder datos.
+
 El repositorio no contiene una copia de los datos del servidor. Para recuperar el sistema se necesitan tanto la base MySQL como los archivos almacenados por Laravel.
 
 ## Comprobación de la publicación
