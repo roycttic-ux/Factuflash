@@ -12,7 +12,7 @@
 
 ## Compilación y prueba automatizada
 
-La ejecución [24 de GitHub Actions](https://github.com/roycttic-ux/FactuFlashMovil/actions/runs/47356934406) finalizó correctamente con compilación, pruebas y validaciones Android, incluida una prueba de interfaz en emulador. La prueba usa la API local con SQLite y Turnstile simulado; no comprueba el servidor de producción, la integración externa real ni el inicio de sesión con una cuenta evaluadora real.
+La ejecución [24 de GitHub Actions](https://github.com/roycttic-ux/FactuFlashMovil/actions/runs/47356934406) finalizó correctamente con compilación, pruebas y validaciones Android, incluida una prueba de interfaz en emulador. La prueba usa la API local con SQLite del backend de evaluación y Turnstile simulado. Esa base contiene usuarios ficticios por rol, pero pertenece al entorno de desarrollo; no comprueba el servidor de producción, la integración externa real ni cuentas de evaluación del sitio público.
 
 El APK se obtiene como artefacto de esa ejecución con ID `15852658103`. GitHub conserva el artefacto hasta el 3 de enero de 2027. Es una compilación de evaluación/depuración, no una versión de tienda. Tras su vencimiento se puede volver a generar desde el repositorio y descargar desde Actions.
 
@@ -29,3 +29,4 @@ Android no selecciona, captura, sube ni guarda fotos comerciales. El logo de la 
 La web API tiene una ejecución de CI con 108 pruebas y 430 aserciones ([ejecución 3](https://github.com/roycttic-ux/Factuflash/actions/runs/47355698323)). La portada y acceso público respondieron HTTP 200 en la revisión registrada, pero no se probaron credenciales ni operaciones de la demo. El último despliegue falló antes de copiar los archivos al servidor por falta de credenciales SSH configuradas.
 
 La integración fiscal se ha probado con respuestas simuladas según la suite; no se afirma una autorización de comprobante en ARCA producción. Tampoco se considera probado el cobro real de Mercado Pago. Las credenciales de evaluación por rol siguen pendientes de creación y validación.
+

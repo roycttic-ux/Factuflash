@@ -9,7 +9,7 @@
 - [Estado técnico verificado de Android](Android_Estado_Verificado.md)
 - [APK de evaluación y notas de la versión](https://github.com/roycttic-ux/FactuFlashMovil/actions/runs/47356934406)
 
-El APK se obtiene desde la ejecución 24 de GitHub Actions (artefacto 15852658103, hasta el 3/1/2027). CI aprobó compilación y prueba de interfaz en emulador contra API local/SQLite; queda probarlo en teléfono físico y contra un servidor real.
+El APK se obtiene desde la ejecución 24 de GitHub Actions (artefacto 15852658103, hasta el 3/1/2027). CI aprobó compilación y prueba de interfaz en emulador contra una API local con base SQLite de evaluación; queda probarlo en teléfono físico y contra un servidor real.
 
 ## Documento único
 
@@ -37,4 +37,5 @@ No se considera completo un requisito solo porque exista un título o un diagram
 ## Verificación del 4 de diciembre de 2026
 
 El frontend web compiló con `npm run build`. La suite existente de Laravel terminó con 108 pruebas aprobadas y 430 aserciones. En Android finalizaron `assembleDebug`, `testDebugUnitTest` y `lintDebug`; el APK publicado coincide con el archivo local. La portada y la pantalla pública de acceso respondieron HTTP 200. El acceso todavía muestra «EMAIL» en inglés, aunque el código fuente está en español; no se probaron credenciales ni operaciones. El último despliegue falló en SCP porque no recibió clave SSH ni contraseña, así que no copió los archivos ni ejecutó la instalación remota. Revisar los secretos `VPS_HOST` y `VPS_PASSWORD` de GitHub Actions. La prueba móvil, las cuentas de evaluación y la validación real ante ARCA siguen pendientes.
+
 
