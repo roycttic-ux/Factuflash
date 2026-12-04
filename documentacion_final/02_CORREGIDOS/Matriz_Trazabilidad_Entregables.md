@@ -96,7 +96,7 @@ La lista institucional agrupa los puntos en diez categorías. Esta tabla los con
 | 3. Análisis — diagrama de casos de uso | `03_DIAGRAMAS/01_Casos_de_Uso_Desde_Cero.drawio` | Modelo disponible; revisión de alcance con tutor pendiente. |
 | 3. Análisis — casos de prueba | `03_DIAGRAMAS/Casos_de_Prueba_FactuFlash.md`; suite Laravel | Parcial; 109 pruebas y 432 aserciones pasaron localmente con PHP 8.2 y SQLite en memoria; faltan recorridos manuales con evidencia. |
 | 4. Diseño — diagrama de clases | `03_DIAGRAMAS/03_Clases_Desde_Cero_Verificado.drawio` | Conceptual; contrastar relaciones con modelos Laravel. |
-| 4. Diseño — DER | `03_DIAGRAMAS/02_Entidad_Relacion_Desde_Cero_Verificado.drawio` | Conceptual; cotejar con migraciones antes de llamarlo modelo físico. |
+| 4. Diseño — DER | [Lucid: facturación](https://lucid.app/lucidchart/c6c3d0ab-9474-4246-b540-90dbf4d6fac5/edit?referringApp=chatgpt); [Lucid: configuración y envíos](https://lucid.app/lucidchart/a201228c-ff6d-46c7-a182-af5c6f005b00/edit?referringApp=chatgpt); `.drawio` local parcial | Disponible en dos vistas de negocio contrastadas con migraciones; no incluye todas las tablas del framework.
 | 4. Diseño — prototipo de interfaz Mobile y Web | `03_DIAGRAMAS/Prototipo_Interfaz_Android.drawio`; `Prototipo_Interfaz_Web.drawio` | Wireframes; son bocetos, no capturas ni pruebas de aceptación. |
 | 4. Diseño — interfaces entre sistemas | `03_DIAGRAMAS/Interfaces_Entre_Sistemas_FactuFlash.md` | Inventario disponible; payloads y respuestas requieren cotejo por operación. |
 | 4. Diseño — diagrama de clases de diseño | `03_DIAGRAMAS/06_Diagrama_Clases_Diseno_API.drawio` | Borrador técnico; cotejar firmas y asociaciones con el código. |
