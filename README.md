@@ -56,7 +56,7 @@ npm run build
 
 ### Validación automática
 
-La [ejecución 1 de GitHub Actions](https://github.com/roycttic-ux/Factuflash/actions/runs/47354622980) pasó las 108 pruebas de la API (430 aserciones) y compiló la interfaz web para producción.
+La [ejecución 2 de GitHub Actions](https://github.com/roycttic-ux/Factuflash/actions/runs/47355406721) pasó las 108 pruebas de la API (430 aserciones), compiló la interfaz web y ejecutó las migraciones y el seeder de demostración local.
 
 ### Docker
 
