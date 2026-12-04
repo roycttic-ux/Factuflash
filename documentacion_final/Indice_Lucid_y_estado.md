@@ -1,6 +1,6 @@
 # FactuFlash — índice de diagramas y estado del final
 
-**Revisión:** 4 de diciembre de 2026. **Alumno:** Ulises Roig. **Equipo:** proyecto individual. **Correo institucional:** ulises.roig@davinci.edu.ar.
+**Revisión:** 4 de diciembre de 2026. **Alumno:** Ulises Roig. **Equipo:** proyecto individual.
 
 La lista de entregables de Da Vinci se conserva en `00_CONSIGNAS`. El estado completo, con evidencia y pendientes, está en `02_CORREGIDOS/Matriz_Trazabilidad_Entregables.md`.
 
