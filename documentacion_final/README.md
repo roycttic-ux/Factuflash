@@ -25,6 +25,7 @@ El APK se obtiene desde la ejecución 24 de GitHub Actions (artefacto 1585265810
 - La copia de la consigna Da Vinci 2025.05 se conserva localmente y se excluye del repositorio público.
 - La lista de relevamiento institucional 2026-02 también se conserva localmente y no se publica.
 - [Plan de cierre](02_CORREGIDOS/Plan_de_Cierre_Ordenado.md)
+- [Guion de los videos demo y comercial](Guion_Videos_Demo_y_Comercial.md) — texto de apoyo; los videos siguen pendientes.
 - [Análisis FODA](02_CORREGIDOS/Analisis_FODA_FactuFlash.md)
 - [Manual de instalación](02_CORREGIDOS/Manual_de_Instalacion_FactuFlash.md)
 - [Estado de la documentación y diagramas](03_DIAGRAMAS/Estado_Documentacion_Diagramas.md)
