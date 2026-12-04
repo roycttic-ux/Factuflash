@@ -1,120 +1,71 @@
-# FactuFlash - Proyecto Final de Carrera
+# FactuFlash
 
-Sistema profesional de facturación y control de stock con actualización automática por dólar.
+Proyecto final de Analista de Sistemas para gestionar productos, clientes, facturas y stock. El repositorio contiene la aplicación web y su API. La aplicación Android se mantiene en otro proyecto y no está incluida aquí.
 
-> [!IMPORTANT]  
-> **Aviso de separación de repositorios:** El frontend y el backend de este proyecto han sido separados para mejorar la escalabilidad y facilitar los despliegues. Para correr el proyecto completo de manera local, debes clonar y configurar tanto el backend como el frontend por separado, tal como se explica a continuación.
+## Componentes
 
-## Repositorios del Proyecto
+- **Web:** Vue 3, TypeScript y Vite, dentro de `frontend/`.
+- **API:** Laravel 12, PHP 8.2 y Sanctum, dentro de `api/`.
+- **Datos:** MySQL 8 en Docker; el entorno de desarrollo también puede configurarse con SQLite.
+- **Servidor web:** Nginx y PHP-FPM en la configuración Docker.
 
-- **Backend (API):** Laravel 12 (PHP 8.2) + MySQL
-- **Frontend (Web App):** Vue 3 + TypeScript + Vite
-- **Aplicación móvil:** Android/Java en un repositorio independiente
+El precio de los productos admite costo en USD y ajustes por porcentaje. No se presenta como actualización automática de una cotización externa sin comprobar ese recorrido en la versión que se exponga.
 
----
+## Ejecución local
 
-## Cómo instalar y correr en local
+Se necesitan PHP 8.2 o superior, Composer y Node.js 20.19 o superior (o 22.12 o superior). Abrí una terminal para cada proceso.
 
-> [!WARNING]
-> **Importante sobre XAMPP/Apache:** No intentes acceder al sistema entrando a `http://localhost/sistemafacturacion/` en tu navegador. Esto solo mostrará las carpetas del proyecto. Debes levantar un servidor local para la API y otro para el Frontend usando las consolas, y acceder a las URLs que estas te proporcionan (ver pasos a continuación).
+### 1. API
 
-Para poder probar el proyecto en tu máquina local, debes seguir estos pasos para iniciar primero la API (Backend) y luego la Web App (Frontend).
+Desde la raíz del repositorio:
 
-> [!IMPORTANT]
-> **Ambos servidores deben correr al mismo tiempo:** Necesitas abrir **dos ventanas de terminal diferentes**. En una dejarás corriendo el backend (`php artisan serve`) y en la otra dejarás corriendo el frontend (`npm run dev`). Si falta alguno de los dos, la aplicación no funcionará (arrojará error de conexión al loguearse o registrarse).
-
-### 1. Backend (Laravel API - Servidor Invisible)
-
-El backend requiere PHP 8.2 o superior, Composer y un servidor MySQL en el puerto 3306 (por ejemplo, XAMPP, Laragon, o Docker).
-
-1. **Clona/Descarga el código del backend** y abre una terminal en esa carpeta.
-2. Instala las dependencias de PHP:
-   ```bash
-   composer install
-   ```
-3. Configura el entorno local:
-   ```bash
-   cp .env.example .env
-   ```
-   *Abre el archivo `.env` y asegúrate de que los datos de `DB_DATABASE`, `DB_USERNAME`, etc., coincidan con tu servidor MySQL local.*
-4. Genera la clave de la aplicación y corre las migraciones con datos de prueba (Seeders):
-   ```bash
-   php artisan key:generate
-   php artisan migrate --seed
-   ```
-5. Inicia el servidor de desarrollo local:
-   ```bash
-   php artisan serve
-   ```
-   *El backend quedará corriendo en **`http://localhost:8000`**.*
-   *(Nota: No necesitas entrar a esta URL en tu navegador, solo debe estar corriendo en la consola para que el frontend pueda conectarse).*
-
-> [!TIP]  
-> **¿Prefieres usar Docker para local?**  
-> Si tienes Docker instalado y no quieres instalar PHP/MySQL en tu máquina, puedes usar Laravel Sail (si está configurado) o el archivo `docker-compose.local.yml` que se encuentra en la carpeta del backend:
-> ```bash
-> docker-compose -f docker-compose.local.yml up -d
-> ```
-
----
-
-### 2. Frontend (Vue.js - Lo que usa el usuario)
-
-El frontend requiere Node.js 18+ y npm.
-
-1. **Clona/Descarga el código del frontend** en una carpeta diferente y abre una terminal en ella.
-2. Instala las dependencias de Node:
-   ```bash
-   npm install
-   ```
-3. Configura el entorno local:
-   Crea un archivo `.env` (si no existe, usa `.env.example`) y asegúrate de que apunte a tu backend local:
-   ```env
-   VITE_API_URL=http://localhost:8000/api
-   ```
-4. Inicia el entorno de desarrollo:
-   ```bash
-   npm run dev
-   ```
-   *Esto levantará el entorno de desarrollo de Vue. **Aquí es donde debes entrar en tu navegador: `http://localhost:5173`***.
-
----
-
-## Preparación de una cuenta para la evaluación
-
-El archivo `base_de_datos.sql` es una copia de datos de prueba tomada en junio de 2026. No contiene todas las migraciones agregadas después, por lo que no representa por sí solo la estructura completa de la versión actual.
-
-Para preparar la versión vigente, configura la base de datos local indicada en `.env` y ejecuta las migraciones de Laravel desde la carpeta `api`:
-
-```bash
-php artisan migrate --seed
+```powershell
+cd api
+composer install
+Copy-Item .env.example .env
+php artisan key:generate
 ```
 
-Después, inicia la aplicación y crea una cuenta de prueba desde el formulario de registro. Usa únicamente datos ficticios para la evaluación. No uses una cuenta de demostración compartida como acceso de producción.
+El archivo `.env.example` viene configurado con SQLite. Si vas a usar MySQL, cambia `DB_CONNECTION`, `DB_HOST`, `DB_DATABASE`, `DB_USERNAME` y `DB_PASSWORD` en `.env` antes de migrar.
 
-La carpeta `documentacion_final` reúne la arquitectura web y los diagramas del sistema. La documentación de Android debe mantenerse en el repositorio móvil independiente.
+```powershell
+php artisan migrate --seed
+php artisan serve
+```
+
+Laravel queda disponible en `http://localhost:8000`. El seeder crea un usuario local para desarrollo; las credenciales están en la guía local de evaluación y no se deben usar en producción.
+
+### 2. Web
+
+En otra terminal, desde la raíz:
+
+```powershell
+cd frontend
+npm ci
+npm run dev
+```
+
+Abrí `http://localhost:5173`. Vite reenvía las solicitudes `/api` a `http://localhost:8000`, según `frontend/vite.config.ts`; no se configura `VITE_API_URL`.
+
+Para generar los archivos web de producción:
+
+```powershell
+npm run build
+```
+
+### Docker
+
+La raíz del repositorio incluye `docker-compose.yml`, `Dockerfile.nginx` y la configuración de la API. Esa configuración prepara Nginx, PHP-FPM, MySQL y los volúmenes persistentes. La existencia de esos archivos no demuestra por sí sola que el despliegue en un servidor esté activo.
+
+## Imágenes y documentos
+
+Laravel guarda logos en `api/storage/app/public/logos/` e imágenes de productos en `api/storage/app/public/products/`. En Docker, el almacenamiento se conserva en el volumen `api_storage`; la base de datos usa el volumen `db_data`.
+
+## Alcance y estado
+
+La emisión real de comprobantes ante ARCA permanece pendiente de validación con credenciales y punto de venta autorizados. El estado del despliegue y los pendientes se detallan en [documentacion_final](./documentacion_final/).
+
+El repositorio Android es independiente; su URL y su documentación deben agregarse cuando se confirme cuál es el repo correcto.
 
 ---
-
-## Despliegue a Producción
-
-El proyecto utiliza Docker para los despliegues en producción sobre un servidor VPS. 
-
-Para desplegar, configura el host y las credenciales en tu entorno local. No publiques direcciones ni claves de acceso al servidor.
-
-### Scripts de Despliegue
-Puedes ejecutar los siguientes scripts desde PowerShell en Windows:
-
-- **Despliegue Rápido (Actualización):**
-  ```powershell
-  .\deploy_vps.ps1
-  ```
-- **Reconstrucción Completa (Lento, sin caché):**
-  ```powershell
-  .\deploy_vps.ps1 --no-cache
-  ```
-
----
-
-**Desarrollado por Ulises Roig Bonavitta**  
-Analista de Sistemas - Escuela Da Vinci
+Desarrollado por Ulises Roig Bonavitta · Analista de Sistemas · Escuela Da Vinci
