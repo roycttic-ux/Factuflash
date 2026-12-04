@@ -26,8 +26,8 @@
 - Android no emite, edita ni elimina facturas en el código revisado.
 - La app no permite tomar, seleccionar, guardar ni subir fotos de productos. El logo es un recurso gráfico incluido en el APK.
 - El cambio de acceso con Turnstile y el envío de `captcha_token` se integró en `main` mediante el commit `941ab22`. El APK guardado en `releases/` sigue siendo anterior; el actualizado está disponible como artefacto de GitHub Actions.
-- La [ejecución 21 de GitHub Actions](https://github.com/roycttic-ux/FactuFlashMovil/actions/runs/47349464056) completó `assembleDebug`, `testDebugUnitTest` y `lintDebug`. La prueba unitaria comprobó el campo `captcha_token`.
-- Una prueba de integración separada envió a Laravel el pedido de acceso con el token oficial de prueba de Turnstile y una base SQLite temporal; consultó sesión, panel, productos, clientes y facturas, y comprobó el cierre de sesión. No ejecutó la interfaz Android. En la página del run está el [APK actualizado y los informes](https://github.com/roycttic-ux/FactuFlashMovil/actions/runs/47349464056).
+- La [ejecución 22 de GitHub Actions](https://github.com/roycttic-ux/FactuFlashMovil/actions/runs/47352403559) completó `assembleDebug`, `testDebugUnitTest` y `lintDebug`. La prueba unitaria comprobó el campo `captcha_token`.
+- Una prueba de integración separada envió a Laravel el pedido de acceso con el token oficial de prueba de Turnstile y una base SQLite temporal; consultó sesión, panel, productos, clientes y facturas, y comprobó el cierre de sesión. No ejecutó la interfaz Android. En la página del run está el [APK actualizado y los informes](https://github.com/roycttic-ux/FactuFlashMovil/actions/runs/47352403559).
 - El APK es de depuración, requiere Android 7.0 o superior e Internet, y no está firmado con clave de distribución. No es una versión de tienda.
 - El cambio ya integrado en `main` no se probó visualmente en un teléfono. Los intentos instrumentados en GitHub Actions fallaron durante el arranque del emulador, antes de ejecutar las pruebas de interfaz. El APK actualizado no está instalado en un dispositivo.
 
@@ -42,7 +42,7 @@ El repositorio web nuevo muestra dos ejecuciones de Actions con fallas; esas eje
 ## Pendiente de comprobar para cerrar la entrega
 
 - **Consigna oficial:** se leyó la lista institucional local y se armó una matriz punto por punto. La matriz identifica documentos disponibles, verificaciones realizadas y pendientes; todavía hace falta la revisión del tutor.
-- **Instalación Android:** descargar el APK del run 21, instalarlo en teléfono o emulador y registrar una prueba visual del WebView Turnstile y del acceso.
+- **Instalación Android:** descargar el APK del run 22, instalarlo en teléfono o emulador y registrar una prueba visual del WebView Turnstile y del acceso.
 - **Cuenta de evaluación:** probar el recorrido de acceso y consultas con cuentas temporales por rol; no publicar credenciales privadas.
 - **Prueba integral:** recorrer en una misma instalación web y Android las operaciones que se vayan a mostrar en la defensa.
 - **ARCA:** probar la emisión real solo si se cuenta con credenciales, certificados y punto de venta autorizados; hasta entonces, se describe como pendiente de validación.
