@@ -13,7 +13,7 @@ El APK se obtiene desde la ejecución 24 de GitHub Actions (artefacto 1585265810
 
 ## Documento único
 
-- [FactuFlash_Proyecto_Final.pdf](FactuFlash_Proyecto_Final.pdf) — borrador integral de 16 páginas, con consigna, entregables, diagramas y estado de verificación. Los puntos pendientes y las pruebas no ejecutadas aparecen identificados.
+- [FactuFlash_Proyecto_Final.pdf](FactuFlash_Proyecto_Final.pdf) — borrador integral con consigna, entregables, diagramas y estado de verificación. Los puntos pendientes y las pruebas no ejecutadas aparecen identificados. Hay que regenerarlo con el DER actualizado y revisar la copia resultante antes de enviarla.
 
 ## Documentos del final
 
