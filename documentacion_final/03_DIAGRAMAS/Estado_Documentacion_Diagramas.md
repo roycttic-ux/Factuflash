@@ -19,8 +19,8 @@ La consigna incluye modelos y documentación de prueba. Las fuentes editables se
 1. Ejecutar los escenarios manuales y completar fecha, entorno, versión, resultado real y evidencia.
 2. Confirmar con el tutor el formato y nivel de detalle de modelos y prototipos.
 3. Sustituir fechas estimadas del Gantt solo si hay registros confiables; si no, conservar la aclaración de que es una reconstrucción.
-4. Validar URL de demo y preparar un enlace de descarga del APK. El repositorio Android ya está publicado.
-5. Incorporar imágenes/exportaciones de diagramas al PDF único final y revisar todas las páginas.
+4. Completar el acceso y las operaciones de la demo pública; el despliegue actual sigue desactualizado. El APK está publicado para evaluación, pero falta probarlo en teléfono.
+5. Regenerar el PDF con las exportaciones vigentes, incluido el DER corregido, y revisar índice, paginación y todas las páginas.
 
 No se declara validada la emisión fiscal productiva ante ARCA.
 **Repositorios y APK a la fecha de revisión**
