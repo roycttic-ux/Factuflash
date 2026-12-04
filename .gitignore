@@ -37,3 +37,6 @@ Thumbs.db
 /documentacion_final/04_PDF_FINAL_BORRADOR/build/
 /documentacion_final/04_PDF_FINAL_BORRADOR/main.pdf
 /documentacion_final/04_PDF_FINAL_BORRADOR/FactuFlash_Borrador_Integral_04-12-2026.pdf
+
+# Directorio local de desarrollo
+/.codex/
