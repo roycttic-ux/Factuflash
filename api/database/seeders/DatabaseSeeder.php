@@ -21,6 +21,15 @@ class DatabaseSeeder extends Seeder
             return;
         }
 
+        if ($environment === 'local' && config('database.default') === 'mysql') {
+            $host = (string) config('database.connections.mysql.host');
+            if (! in_array($host, ['localhost', '127.0.0.1', '::1', 'mysql'], true)) {
+                throw new RuntimeException(
+                    'Las cuentas ficticias solo se pueden crear en una base local; revisá DB_HOST.'
+                );
+            }
+        }
+
         $password = env('FACTUFLASH_DEMO_PASSWORD');
         if ($environment === 'local' && (! is_string($password) || $password === '')) {
             throw new RuntimeException(
