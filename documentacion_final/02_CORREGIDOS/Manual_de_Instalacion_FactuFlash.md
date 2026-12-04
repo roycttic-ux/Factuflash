@@ -14,6 +14,8 @@
 
 La composición actual declara MySQL 8.0, PHP-FPM 8.2 para Laravel, Nginx y una interfaz Vue compilada. Revisar los README y la configuración del repositorio porque el entorno público puede diferir.
 
+Para preparar usuarios ficticios en desarrollo, seguí [`05_Cuentas_Prueba_Locales.md`](../05_Cuentas_Prueba_Locales.md). El seeder se limita a `local` y `testing`; no lo ejecutes contra una instalación productiva.
+
 ### Android
 
 - Android Studio o JDK 21 con Android SDK 36.1.
