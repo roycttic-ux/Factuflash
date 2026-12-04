@@ -23,7 +23,7 @@ La API se inicia en `http://localhost:8000`; las rutas están bajo `/api/v1`. Pa
 
 ## Cuenta administradora
 
-La migración `2026_04_25_000000_make_ulises_admin.php` no incluye un correo fijo. Si una instalación necesita promover una cuenta, configura `FACTUFLASH_ADMIN_EMAIL` en el `.env` privado antes de ejecutar las migraciones; la cuenta indicada debe existir en la base. Si se deja vacío, la migración no cambia roles. No publiques ese `.env` ni uses esta variable como sustituto de contraseñas seguras.
+La migración `2026_12_04_000001_promote_configured_admin.php` usa `FACTUFLASH_ADMIN_EMAIL`, sin incluir una dirección fija. Si una instalación necesita promover una cuenta, configura esa variable en el `.env` privado antes de migrar; la cuenta debe existir en la base. Si está vacía, la migración no cambia roles. La migración anterior se conserva para respetar el historial. No publiques el `.env` ni uses esta variable como sustituto de contraseñas seguras.
 
 ## Archivos
 
