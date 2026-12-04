@@ -46,6 +46,12 @@ jobs:
       - name: Ejecutar pruebas de API
         working-directory: api
         run: php artisan test --no-ansi
+      - name: Comprobar el seeder de demostración local
+        working-directory: api
+        run: |
+          touch database/database.sqlite
+          php artisan migrate --force
+          php artisan db:seed --force
 
   web:
     name: Compilar interfaz web
