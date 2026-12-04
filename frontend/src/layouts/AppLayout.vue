@@ -38,7 +38,7 @@ function closeSidebarOnMobile() {
 
 const navItems = computed(() => {
   const items = [
-    { to: '/dashboard',     label: 'Dashboard',     icon: 'grid' },
+    { to: '/dashboard',     label: 'Panel',     icon: 'grid' },
     { to: '/facturas',      label: 'Facturas',      icon: 'file-text' },
     { to: '/productos',     label: 'Productos',     icon: 'package' },
     { to: '/clientes',      label: 'Clientes',      icon: 'users' },
@@ -53,8 +53,7 @@ const navItems = computed(() => {
   return items.filter(item => {
     if (auth.user?.role === 'cashier' && item.hideForCashier) return false
     if (item.adminOnly) {
-      const isOwnerEmail = auth.user?.email === 'admin@factuflash.com'
-      if (!isOwnerEmail) return false
+      if (auth.user?.role !== 'admin') return false
     }
     return true
   })
