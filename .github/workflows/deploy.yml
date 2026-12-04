@@ -10,6 +10,7 @@ on:
       - '**.md'
       - 'documentacion_final/**'
       - '.github/**'
+      - '.gitignore'
 
 jobs:
   deploy:
