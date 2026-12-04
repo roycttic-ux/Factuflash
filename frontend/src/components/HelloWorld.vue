@@ -11,14 +11,14 @@ const count = ref(0)
   <section id="center">
     <div class="hero">
       <img :src="heroImg" class="base" width="170" height="179" alt="" />
-      <img :src="vueLogo" class="framework" alt="Vue logo" />
-      <img :src="viteLogo" class="vite" alt="Vite logo" />
+      <img :src="vueLogo" class="framework" alt="Logotipo de Vue" />
+      <img :src="viteLogo" class="vite" alt="Logotipo de Vite" />
     </div>
     <div>
-      <h1>Get started</h1>
+      <h1>Comenzá</h1>
       <p>Editá <code>src/App.vue</code> y guardá los cambios para probar la recarga en caliente.</p>
     </div>
-    <button class="counter" @click="count++">Count is {{ count }}</button>
+    <button class="counter" @click="count++">Contador: {{ count }}</button>
   </section>
 
   <div class="ticks"></div>
@@ -28,19 +28,19 @@ const count = ref(0)
       <svg class="icon" role="presentation" aria-hidden="true">
         <use href="/icons.svg#documentation-icon"></use>
       </svg>
-      <h2>Documentation</h2>
-      <p>Your questions, answered</p>
+      <h2>Documentación</h2>
+      <p>Respuestas a tus preguntas</p>
       <ul>
         <li>
           <a href="https://vite.dev/" target="_blank">
             <img class="logo" :src="viteLogo" alt="" />
-            Explore Vite
+            Explorar Vite
           </a>
         </li>
         <li>
           <a href="https://vuejs.org/" target="_blank">
             <img class="button-icon" :src="vueLogo" alt="" />
-            Learn more
+            Conocer Vue
           </a>
         </li>
       </ul>
@@ -49,8 +49,8 @@ const count = ref(0)
       <svg class="icon" role="presentation" aria-hidden="true">
         <use href="/icons.svg#social-icon"></use>
       </svg>
-      <h2>Connect with us</h2>
-      <p>Join the Vite community</p>
+      <h2>Comunidad</h2>
+      <p>Sumate a la comunidad de Vite</p>
       <ul>
         <li>
           <a href="https://github.com/vitejs/vite" target="_blank">

@@ -248,7 +248,7 @@ async function finishOnboarding() {
               <input v-model="empresa.company_phone" class="form-input" placeholder="Ej: 011-4567-8901" />
             </div>
             <div class="form-group">
-              <label class="form-label">Email de contacto</label>
+              <label class="form-label">Correo electrónico de contacto</label>
               <input v-model="empresa.company_email" type="email" class="form-input" placeholder="ventas@tuempresa.com" />
             </div>
           </div>
