@@ -13,7 +13,7 @@ El precio de los productos admite costo en USD y ajustes por porcentaje. No se p
 
 ## Ejecución local
 
-Se necesitan PHP 8.2 o superior, Composer y Node.js 20.19 o superior (o 22.12 o superior). Abrí una terminal para cada proceso.
+Se necesitan PHP 8.2 o superior, Composer y Node.js 20.19.x en la rama 20, o 22.12 o superior. Abrí una terminal para cada proceso.
 
 ### 1. API
 
