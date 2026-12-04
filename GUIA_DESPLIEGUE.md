@@ -1,160 +1,57 @@
-# 🚀 Guía de Despliegue FactuFlash (VPS)
+# Guía de despliegue de FactuFlash
 
-Documentación actualizada del sistema de despliegue containerizado.
+Esta guía describe lo que está configurado en el repositorio. Un archivo de despliegue no demuestra por sí solo que el sistema esté publicado o funcionando en un servidor.
 
----
+## Servicios de Docker
 
-## 🏗 Arquitectura
+Desde la raíz del repositorio, Docker Compose coordina cuatro servicios:
 
-```
-Browser → Nginx (puerto 80)
-  /          → Landing HTML estática  (compilada en Dockerfile.nginx)
-  /app/*     → Vue App (SPA compilada en Dockerfile.nginx)
-  /api/*     → FastCGI proxy → api:9000 (PHP-FPM Laravel)
-                          ↓
-                    MySQL container
-```
-
-### Contenedores Docker
-| Contenedor | Imagen | Rol |
-|---|---|---|
-| `factuflash_nginx` | `Dockerfile.nginx` | Sirve Landing + App compilados, proxea `/api/*` a PHP-FPM |
-| `factuflash_api` | `api/Dockerfile` | PHP-FPM 8.2, Laravel 12 |
-| `factuflash_mysql` | `mysql:8.0` | Base de datos |
-
-### Archivos clave
-| Archivo | Propósito |
+| Servicio | Función |
 |---|---|
-| `docker-compose.yml` | Orquesta los 3 contenedores |
-| `Dockerfile.nginx` | Multi-stage: compila Vue → copia a Nginx |
-| `api/Dockerfile` | Imagen PHP-FPM con extensiones necesarias |
-| `docker/nginx/conf.d/default.conf` | Routing Nginx (Landing / App / API) |
-| `api/.env.production` | Variables de entorno para producción |
-| `deploy_vps.ps1` | Script de deploy automático desde PC local |
+| `mysql` | Base de datos MySQL 8; conserva sus datos en `db_data`. |
+| `api` | Aplicación Laravel 12 ejecutada con PHP-FPM 8.2. |
+| `scheduler` | Ejecuta las tareas programadas de Laravel cada minuto; usa la misma imagen que la API. |
+| `nginx` | Sirve la web compilada y deriva las solicitudes de API a PHP-FPM. |
 
----
+La interfaz se compila dentro de la construcción de Nginx. Los archivos subidos por Laravel persisten en el volumen `api_storage`. La configuración publica el servicio web por el puerto 80. No incluye certificados para terminar TLS dentro del contenedor; si se necesita HTTPS, debe configurarse un certificado válido en la infraestructura que recibe el tráfico.
 
-## 🏁 Deploy desde PC Local
+## Arranque local con Docker
 
-Cada vez que hagas un cambio y quieras subirlo al VPS:
+Docker Compose necesita un archivo `.env` en la raíz con, al menos, las variables que consume `docker-compose.yml`: `MYSQL_ROOT_PASSWORD`, `DB_DATABASE`, `DB_USERNAME` y `DB_PASSWORD`. La API también necesita las variables de Laravel, incluida una clave `APP_KEY`.
+
+Con esa configuración preparada:
 
 ```powershell
-# Desde la raíz del proyecto en PowerShell:
-.\deploy_vps.ps1
+docker compose up -d --build
+docker compose ps
 ```
 
-El script hace automáticamente:
-1. Copia `api/.env.production` → `api/.env` y `.env` (para Docker Compose)
-2. Empaqueta el proyecto en `project.tar.gz` (excluye `node_modules`, `vendor`, `.git`)
-3. Sube el tar al VPS vía `scp`
-4. Se conecta por SSH, extrae el tar y ejecuta `docker compose up -d --build`
-5. Restaura el `.env` local de desarrollo
+El primer comando construye y levanta los cuatro servicios. El segundo permite ver si están en ejecución. La web queda disponible en el puerto 80 de la máquina. No se anotan aquí contraseñas ni valores de producción.
 
-> **Nota**: Al subir el tar, `scp` puede tardar 1-3 minutos según el tamaño del proyecto.
+## Publicación desde una PC con Windows
 
----
+El script `deploy_vps.ps1` arma un paquete de publicación y excluye archivos de entorno, dependencias locales, archivos privados, bases SQLite y almacenamiento de la aplicación. Antes de subirlo, comprueba que el paquete no contenga archivos de entorno, claves, certificados ni almacenamiento.
 
-## 🌐 Direcciones (Producción)
+Para revisar solo el paquete, el script admite `-ValidateOnly`. Para iniciar una publicación requiere definir `VPS_HOST` y tener acceso SSH como `ubuntu` mediante una clave disponible para OpenSSH. Usa `scp` y `ssh` en modo no interactivo; no solicita la contraseña por pantalla. El servidor debe tener preparada la carpeta `/home/ubuntu/sistemafacturacion/` y la configuración privada necesaria.
 
-| Servicio | URL |
-|---|---|
- | Landing Page | http://TU_HOST_VPS/ |
- | Sistema (App) | http://TU_HOST_VPS/app/ |
- | API (base) | http://TU_HOST_VPS/api/v1/ |
- | Diagnósticos | http://TU_HOST_VPS/api/v1/diagnostics |
+El script inicia el despliegue en segundo plano y devuelve la ubicación de un registro remoto. La publicación solo debe darse por terminada al revisar ese registro y encontrar la confirmación `DEPLOY_OK`. Esta sesión no comprobó una publicación exitosa con ese script.
 
----
+## Flujo de GitHub Actions
 
-## 🔧 Comandos de Emergencia (SSH al VPS)
+También existe `.github/workflows/deploy.yml`. Es un flujo distinto: intenta copiar el repositorio a `/var/www/factuflash` y luego instala dependencias, migra la base y compila el frontend. Usa los secretos `VPS_HOST` y `VPS_PASSWORD`.
 
-```bash
-# Conectarse al VPS
-ssh ubuntu@TU_HOST_VPS
+En las últimas ejecuciones revisadas, la transferencia falló porque GitHub Actions no pudo autenticarse con el servidor; por eso el paso de instalación y compilación no llegó a ejecutarse. El flujo de GitHub Actions y el script `deploy_vps.ps1` usan rutas y métodos de conexión diferentes. No se debe asumir que uno reemplaza al otro ni que alguno haya publicado una versión correctamente.
 
-# Ver estado de los contenedores
-sudo docker compose ps
+## Archivos persistentes
 
-# Ver logs en tiempo real
-sudo docker logs -f factuflash_nginx
-sudo docker logs -f factuflash_api
-sudo docker logs -f factuflash_mysql
+- MySQL conserva sus datos en el volumen `db_data`.
+- Laravel guarda las imágenes y los logos en `api_storage`.
+- Para respaldar el sistema hay que considerar ambos volúmenes. El repositorio no contiene una copia de los datos de producción.
 
-# Reiniciar todo
-sudo docker compose down
-sudo docker compose up -d --build
+## Verificaciones pendientes
 
-# Solo reiniciar un contenedor
-sudo docker compose restart nginx
-sudo docker compose restart api
+- Configurar y probar el acceso al servidor sin publicar claves o contraseñas en GitHub.
+- Elegir un único procedimiento de publicación y comprobarlo de principio a fin.
+- Confirmar el HTTPS en el servidor o proxy que reciba el tráfico.
+- Revisar el resultado del proceso y la disponibilidad real de la web y la API.
 
-# Correr migraciones
-sudo docker exec -it factuflash_api php artisan migrate --force
-
-# Entrar a la consola del contenedor API
-sudo docker exec -it factuflash_api sh
-
-# Ver las rutas de Laravel
-sudo docker exec -it factuflash_api php artisan route:list
-
-# Limpiar caché de Laravel
-sudo docker exec -it factuflash_api php artisan config:clear
-sudo docker exec -it factuflash_api php artisan cache:clear
-```
-
----
-
-## ⚙️ Variables de Entorno
-
-El archivo `api/.env.production` contiene las credenciales de producción.
-**Nunca commitear este archivo con credenciales reales** (ya está en `.gitignore`).
-
-El `deploy_vps.ps1` lo copia automáticamente como `.env` antes de empaquetar.
-
-### Variables importantes
-```env
-APP_URL=http://TU_HOST_VPS
-DB_HOST=mysql         # Nombre del contenedor en la red Docker
-DB_DATABASE=fy_facturacion
-DB_USERNAME=factuuser
-DB_PASSWORD=CAMBIAR_EN_LOCAL
-```
-
-Reemplaza `TU_HOST_VPS` y `CAMBIAR_EN_LOCAL` por tus valores en la configuración privada del servidor. No publiques credenciales reales.
-
----
-
-## 🗺 Cómo Funciona el Routing (Nginx → Laravel)
-
-El archivo `docker/nginx/conf.d/default.conf` usa esta lógica:
-
-- Requests a `/` y rutas de la landing → sirve archivos estáticos desde `/var/www/html/landing`
-- Requests a `/app` → sirve el SPA Vue desde `/var/www/html/app`  
-- Requests a `/api/*` → **FastCGI proxy** al contenedor `api:9000`
-  - `SCRIPT_FILENAME` apunta a `/var/www/html/public/index.php` (dentro del contenedor `api`)
-  - `REQUEST_URI` pasa la URL completa para que Laravel 12 la resuelva con su router
-  - Laravel recibe `/api/v1/...` y lo matchea con `Route::prefix('v1')` en `routes/api.php`
-
-> **Por qué no hay volumen API en Nginx**: Nginx no ejecuta PHP. Solo hace proxy a `api:9000`
-> via la red Docker interna. Los archivos PHP solo están en el contenedor `factuflash_api`.
-
----
-
-## 🛑 Troubleshooting Común
-
-### API devuelve 404
-- Verificar que el contenedor `api` esté corriendo: `sudo docker compose ps`
-- Verificar logs: `sudo docker logs factuflash_api`
-- Correr migraciones si no se corrieron: `sudo docker exec -it factuflash_api php artisan migrate --force`
-- Ir a `/api/v1/diagnostics` para ver el estado de la DB
-
-### API devuelve 502 Bad Gateway
-- PHP-FPM no está listo todavía. Esperar 10-20 segundos y reintentar
-- O reiniciar: `sudo docker compose restart api`
-
-### Error de DB Connection
-- Verificar que el contenedor MySQL esté corriendo
-- El `DB_HOST` en `.env` debe ser `mysql` (nombre del contenedor), no `localhost`
-
-### Cambios no se reflejan
-- Rebuild necesario: `sudo docker compose up -d --build`
-- O limpiar caché: `sudo docker exec -it factuflash_api php artisan config:clear`
