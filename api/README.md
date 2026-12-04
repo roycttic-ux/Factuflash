@@ -21,6 +21,10 @@ php artisan serve
 
 La API se inicia en `http://localhost:8000`; las rutas están bajo `/api/v1`. Para desarrollar la interfaz también, inicia Vite desde `../frontend`; su proxy reenvía `/api` a este servidor.
 
+## Cuenta administradora
+
+La migración `2026_04_25_000000_make_ulises_admin.php` no incluye un correo fijo. Si una instalación necesita promover una cuenta, configura `FACTUFLASH_ADMIN_EMAIL` en el `.env` privado antes de ejecutar las migraciones; la cuenta indicada debe existir en la base. Si se deja vacío, la migración no cambia roles. No publiques ese `.env` ni uses esta variable como sustituto de contraseñas seguras.
+
 ## Archivos
 
 - Rutas: `routes/api.php`
