@@ -40,3 +40,8 @@ Thumbs.db
 
 # Directorio local de desarrollo
 /.codex/
+
+# Renders temporales de revisión documental
+/documentacion_final/.build/
+/documentacion_final/02_CORREGIDOS/build/
+/documentacion_final/04_PDF_FINAL_BORRADOR/.build/
