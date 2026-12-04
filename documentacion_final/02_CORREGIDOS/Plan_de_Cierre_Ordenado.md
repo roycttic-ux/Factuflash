@@ -9,7 +9,7 @@ Ordené las tareas por dependencia: primero lo que ya se puede cerrar con docume
 - Se agregaron manuales, seguridad, FODA, SCAMPER revisado, factibilidad preliminar y relevamiento de usuario.
 - Se actualizó la guía de exposición con el alcance real de web y Android, las relaciones del ER, infraestructura y rutas de imágenes.
 - El diagrama de casos de uso de Lucid incluye administración de usuarios, ajuste de precios por inflación y consulta móvil; se validó su distribución y conectores.
-- El frontend web compiló con Vite el 4 de diciembre de 2026.
+- La ejecución 9 de GitHub Actions pasó 109 pruebas de API (432 aserciones), compiló la interfaz web y verificó el seeder de los cuatro perfiles ficticios en CI. La clave usada fue efímera y no se publica.
 - Android completó el run 24 de GitHub Actions, con compilación y prueba automatizada de interfaz en emulador; el backend de la prueba es local.
 - El código Android tiene Git local separado del web, con commit inicial `79b6636`.
 
@@ -53,4 +53,4 @@ La matriz coteja tanto la consigna Da Vinci 2025.05 como la lista de relevamient
 
 ## Estado actual
 
-Hay una base documental amplia, el frontend y el APK compilan, ambos repositorios son independientes y el APK de evaluación está publicado. El seeder web quedó preparado para crear titular, administrador, cajero y usuario general solo en local/testing; requiere `FACTUFLASH_DEMO_PASSWORD` y todavía no se ejecutó contra la base local. El backend Android de prueba prepara un titular ficticio en SQLite aislada. Ninguna de estas cuentas está validada en la demo pública ni para la mesa. **La entrega todavía no está cerrada**: faltan pruebas de aceptación con evidencia, validar la demo pública, probar la app en dispositivo, preparar cuentas temporales para la mesa en el entorno que se use y obtener revisión del tutor.
+Hay una base documental amplia, el frontend y el APK compilan, ambos repositorios son independientes y el APK de evaluación está publicado. El seeder web quedó verificado en CI para titular, administrador, cajero y usuario general solo en local/testing; requiere `FACTUFLASH_DEMO_PASSWORD` y todavía no se ejecutó contra la base local del usuario. El backend Android de prueba prepara un titular ficticio en SQLite aislada. Ninguna de estas cuentas está validada en la demo pública ni para la mesa. **La entrega todavía no está cerrada**: faltan pruebas de aceptación con evidencia, validar la demo pública, probar la app en dispositivo, preparar cuentas temporales para la mesa en el entorno que se use y obtener revisión del tutor.
