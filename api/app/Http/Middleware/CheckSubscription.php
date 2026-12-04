@@ -27,7 +27,7 @@ class CheckSubscription
         }
 
         // 0. Si el usuario es el admin/dueño del sistema, pasa siempre
-        if ($owner->email === 'admin@factuflash.com' || $owner->role === 'admin') {
+        if ($owner->role === 'admin') {
             return $next($request);
         }
 
