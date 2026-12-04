@@ -1,7 +1,7 @@
 # Casos de uso — FactuFlash
 
 **Versión:** borrador funcional basado en las funciones identificadas en el sistema web/API y la app Android.  
-**Alcance:** describe el comportamiento disponible; la validación fiscal productiva de ARCA sigue pendiente.
+**Alcance:** describe el comportamiento disponible; la validación fiscal productiva de ARCA sigue pendiente. El [diagrama UML editable](https://lucid.app/lucidchart/8685ba31-2985-4b88-a1c6-2944802aba16/edit?referringApp=chatgpt) resume estos casos y los actores externos.
 
 ## Actores
 
@@ -27,6 +27,7 @@
 | CU-10 | Administrar caja/configuración | Usuario habilitado | Sesión iniciada y permisos correspondientes | Consulta o actualiza las opciones disponibles | Si carece de permisos, la operación se rechaza | Configuración guardada o error explicado |
 | CU-11 | Gestionar suscripción | Usuario o administrador según permisos | Cuenta y plan disponibles | Consulta el plan; inicia o revisa el flujo de suscripción/cobro | Mercado Pago puede rechazar o dejar pendiente el pago; el sistema debe reflejar el estado | Estado de suscripción visible |
 | CU-12 | Configurar integración fiscal | Administrador/usuario habilitado | Credenciales y permisos requeridos disponibles | Configura los datos de integración; ejecuta la validación disponible | Credenciales inválidas, servicio no disponible o rechazo fiscal se informan | Configuración/resultado registrados |
+| CU-13 | Administrar usuarios | Administrador (`role=admin`) | Sesión autenticada con rol administrador | Consulta la lista de usuarios; puede eliminar una cuenta que no sea la propia o activar una suscripción mensual/anual | El sistema rechaza a otros roles, una cuenta inexistente, la eliminación de la cuenta propia o un plan inválido | Lista actualizada, usuario eliminado o suscripción activada |
 
 ## Límites que deben conservarse en la defensa
 
@@ -39,4 +40,5 @@
 
 - Asociar los casos con los nombres exactos de pantallas, permisos y mensajes observados en la versión final.
 - Agregar capturas/evidencias por caso y resultados de ejecución en `03_DIAGRAMAS/Casos_de_Prueba_FactuFlash.md`.
+- Las rutas administrativas están en [`api/routes/api.php`](https://github.com/roycttic-ux/Factuflash/blob/main/api/routes/api.php) y la lógica en [`AdminController.php`](https://github.com/roycttic-ux/Factuflash/blob/main/api/app/Http/Controllers/Api/V1/AdminController.php); comprobar en una sesión qué opciones muestra la interfaz antes de exponerlas como pantallas.
 - Revisar con el tutor si pide formato UML extendido (incluyendo flujos alternativos completos).
