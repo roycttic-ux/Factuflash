@@ -45,6 +45,6 @@ El repositorio web nuevo muestra dos ejecuciones de Actions con fallas; esas eje
 - **Prueba integral:** recorrer en una misma instalación web y Android las operaciones que se vayan a mostrar en la defensa.
 - **ARCA:** probar la emisión real solo si se cuenta con credenciales, certificados y punto de venta autorizados; hasta entonces, se describe como pendiente de validación.
 - **Despliegue web:** verificar acceso y funcionamiento de la demo pública.
-- **Documento final:** incorporar anexos que exija la institución, completar pruebas con resultados observados, compilar un único PDF y comprobar su diseño en todas las páginas.
+- **Documento final:** el borrador integral de 15 páginas incluye los anexos preparados y se revisó visualmente. Faltan completar pruebas con resultados observados, ajustar cualquier requisito específico que indique la institución y recibir revisión/aprobación del tutor.
 
 No se marca como cumplido ningún punto que todavía no tenga una comprobación directa.
