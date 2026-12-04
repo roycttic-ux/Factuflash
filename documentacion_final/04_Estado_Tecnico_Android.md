@@ -7,7 +7,7 @@
 
 - Sistema web y API: https://github.com/roycttic-ux/Factuflash
 - Aplicación móvil Android: https://github.com/roycttic-ux/FactuFlashMovil
-- APK anterior publicado en `main`: [descarga directa](https://raw.githubusercontent.com/roycttic-ux/FactuFlashMovil/main/releases/FactuFlash-Movil-debug-es-2026-12-04.apk). El [run 21](https://github.com/roycttic-ux/FactuFlashMovil/actions/runs/47349464056) contiene el APK actualizado de la rama de acceso móvil.
+- APK anterior guardado en `releases/`: [descarga directa](https://raw.githubusercontent.com/roycttic-ux/FactuFlashMovil/main/releases/FactuFlash-Movil-debug-es-2026-12-04.apk). El [run 21](https://github.com/roycttic-ux/FactuFlashMovil/actions/runs/47349464056) contiene el APK actualizado del código ya integrado en `main`.
 
 Los repositorios son independientes. La app móvil nativa en Java consume la API REST del backend web.
 
@@ -29,7 +29,7 @@ No se completó una prueba visual en un teléfono o emulador. Los intentos instr
 
 En la web, los datos estructurados se guardan en MySQL. Laravel almacena las fotos de productos en `api/storage/app/public/products/` y los logos de empresa en `api/storage/app/public/logos/`; la base conserva las rutas. En Docker, MySQL persiste en `db_data` y el almacenamiento de Laravel en `api_storage`.
 
-Android no carga fotos ni tiene una carpeta de imágenes de usuario. Su logo está dentro de los recursos del APK. El cambio de Turnstile está en la rama `fix/android-turnstile-login`, separada del repositorio web y todavía no integrada en `main`.
+Android no carga fotos ni tiene una carpeta de imágenes de usuario. Su logo está dentro de los recursos del APK. El cambio de Turnstile se integró en `main` en el commit `941ab22`. El repositorio móvil sigue separado del web.
 
 La API y la web se componen con Docker, Laravel/PHP-FPM, MySQL, Nginx y un servicio de tareas programadas. La portada pública respondió HTTP 200; eso no prueba los flujos autenticados, la API ni la emisión fiscal en producción.
 
