@@ -18,14 +18,14 @@
 - **Web y API:** [roycttic-ux/Factuflash](https://github.com/roycttic-ux/Factuflash).
 - **Android:** [roycttic-ux/FactuFlashMovil](https://github.com/roycttic-ux/FactuFlashMovil).
 - **APK publicado en `main`:** [descarga](https://raw.githubusercontent.com/roycttic-ux/FactuFlashMovil/main/releases/FactuFlash-Movil-debug-es-2026-12-04.apk). Es anterior al cambio de acceso con Turnstile.
-- **APK actualizado:** [artefacto de la ejecución 22](https://github.com/roycttic-ux/FactuFlashMovil/actions/runs/47352403559). Ese artefacto corresponde al cambio integrado en `main` e incluye el APK y los informes de compilación; vence el 3 de enero de 2027.
+- **APK actualizado:** [artefacto de la ejecución 32](https://github.com/roycttic-ux/FactuFlashMovil/actions/runs/47352403559). Ese artefacto corresponde al cambio integrado en `main` e incluye el APK y los informes de compilación; vence el 3 de enero de 2027.
 
-La ejecución 22 de `main` compiló la app, pasó las pruebas unitarias y lint y comprobó el inicio de sesión y las consultas de la API con una cuenta ficticia y una base SQLite temporal. El APK aún no se instaló ni probó visualmente en un dispositivo.
+La ejecución 32 de `main` compiló la app, pasó las pruebas unitarias y lint y comprobó el inicio de sesión y las consultas de la API con una cuenta ficticia y una base SQLite temporal. El APK aún no se instaló ni probó visualmente en un dispositivo.
 
 ## Validación automática
 
-- **Web y API:** [ejecución 1](https://github.com/roycttic-ux/Factuflash/actions/runs/47355406721). Pasó 108 pruebas de Laravel, compiló la interfaz para producción y ejecutó el seeder de demostración local.
-- **Android:** [ejecución 22](https://github.com/roycttic-ux/FactuFlashMovil/actions/runs/47352403559). Compiló la app, pasó pruebas unitarias y lint, comprobó login/API y generó el APK actualizado. La interfaz móvil aún requiere una prueba manual.
+- **Web y API:** [ejecución 1](https://github.com/roycttic-ux/Factuflash/actions/runs/47355698323). Pasó 108 pruebas de Laravel, compiló la interfaz para producción y ejecutó el seeder de demostración local.
+- **Android:** [ejecución 32](https://github.com/roycttic-ux/FactuFlashMovil/actions/runs/47352403559). Compiló la app, pasó pruebas unitarias y lint, comprobó login/API y generó el APK actualizado. La interfaz móvil aún requiere una prueba manual.
 
 ## Diagramas editables en Lucid
 
