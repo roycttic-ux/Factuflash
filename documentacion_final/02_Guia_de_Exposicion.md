@@ -15,11 +15,11 @@ Los proyectos están en repositorios independientes:
 
 ### Casos de uso
 
-Este diagrama muestra tareas que pueden realizarse en el sistema: ingresar, administrar productos y clientes, registrar facturas y consultar información. Elegí un caso y contá el recorrido: quién lo inicia, qué datos necesita y qué resultado espera. Aclarà cuáles operaciones están disponibles en web y cuáles en Android.
+El [diagrama actualizado en Lucid](https://lucid.app/lucidchart/8685ba31-2985-4b88-a1c6-2944802aba16/edit?referringApp=chatgpt) muestra quién usa cada función: el usuario del comercio inicia sesión, consulta el panel y gestiona productos, clientes y facturas; el administrador tiene tareas de caja, configuración e integración; el usuario móvil inicia sesión y consulta. Mercado Pago y ARCA/WSFE aparecen como servicios externos. Si te preguntan por una operación, explicá quién la inicia, qué resultado espera y en qué aplicación está disponible. Android no crea ni modifica facturas.
 
 ### Modelo entidad-relación
 
-Sirve para explicar los datos y sus relaciones: usuarios y configuración, productos, clientes, facturas e ítems. El diagrama disponible es conceptual. El esquema que ejecuta la aplicación se define en las migraciones de `api/database/migrations`; para conocer las tablas instaladas, esa es la fuente que hay que revisar.
+Los dos [diagramas ER actuales en Lucid](https://github.com/roycttic-ux/Factuflash/blob/main/documentacion_final/03_DIAGRAMAS/README_Lucid.md) se cotejaron con las migraciones de `api/database/migrations`. Uno muestra usuarios, productos, destinatarios, facturas, renglones, pagos y terminales; el otro, configuración, suscripciones y envíos fiscales. Son vistas parciales del modelo de negocio: no incluyen todas las tablas del framework.
 
 ### Modelo de clases
 
@@ -27,7 +27,7 @@ Resume responsabilidades y relaciones del diseño orientado a objetos. Por ejemp
 
 ### Arquitectura
 
-Ubica las piezas: navegador, frontend Vue, API Laravel, MySQL y almacenamiento de archivos. En Docker, Nginx recibe el tráfico web y deriva las llamadas de API a Laravel. Android se conecta a la API como otro cliente.
+Ubica las piezas: navegador, frontend Vue, API Laravel, MySQL y almacenamiento de archivos. En Docker, Nginx recibe el tráfico web y deriva las llamadas de API a Laravel. Android se conecta a la API como otro cliente. Las imágenes web se guardan en `api/storage/app/public/products/` y los logos en `api/storage/app/public/logos/`; el volumen `api_storage` conserva esos archivos. MySQL guarda las rutas, no los archivos de imagen.
 
 ### Componentes
 
@@ -69,8 +69,8 @@ Los datos se guardan en MySQL. La aplicación genera un PDF a partir de esos dat
 **¿Qué diferencia hay entre el frontend y la API?**  
 El frontend presenta las pantallas y envía solicitudes. La API valida, aplica reglas, controla el acceso y se comunica con la base.
 
-**¿El diagrama ER es igual a la base real?**  
-No necesariamente. El diagrama disponible es conceptual. Para conocer el esquema instalado hay que revisar las migraciones vigentes.
+**¿El diagrama ER es igual a toda la base real?**  
+No. Los dos diagramas Lucid representan tablas de negocio cotejadas con las migraciones, pero dejan afuera tablas del framework y otras tablas que no hacen falta para explicar el flujo principal.
 
 **¿La emisión con ARCA funciona en producción?**  
 El repositorio incluye funciones de integración y configuración. La emisión real necesita credenciales, certificados y punto de venta autorizados, además de una prueba en el entorno correspondiente. No se debe afirmar que está habilitada sin comprobarlo.
@@ -85,6 +85,6 @@ Esta versión no tiene una función para cargar fotos. El logo está empaquetado
 
 - Prepará la base local y un usuario de prueba; no uses credenciales de producción.
 - Probá los recorridos que vas a mostrar y tené una alternativa si falla Internet o un servicio externo.
-- Tené a mano los dos repositorios y los diagramas editables.
+- Tené a mano los [dos repositorios](../README.md) y los [diagramas editables](03_DIAGRAMAS/README_Lucid.md).
 - Descargá el APK desde la [ejecución 24](https://github.com/roycttic-ux/FactuFlashMovil/actions/runs/47356934406). El artefacto vence el 3 de enero de 2027.
 - Diferenciá lo que está implementado de lo que depende de una configuración externa o sigue pendiente de validación.
