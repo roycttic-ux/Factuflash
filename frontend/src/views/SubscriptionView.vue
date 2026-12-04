@@ -180,8 +180,8 @@ async function checkout() {
             <li><div class="f-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div> Productos y Stock Pro</li>
             <li><div class="f-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div> Integración ARCA + CAE</li>
             <li><div class="f-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div> Sincronización INDEC</li>
-            <li><div class="f-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div> Mercado Pago Checkouts</li>
-            <li><div class="f-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div> Dashboard en tiempo real</li>
+            <li><div class="f-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div> Pagos con Mercado Pago</li>
+            <li><div class="f-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div> Panel en tiempo real</li>
             <li><div class="f-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div> Reportes y Exportación</li>
           </ul>
           <div class="plan-select-indicator">
@@ -214,8 +214,8 @@ async function checkout() {
             <li><div class="f-check gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div> Productos y Stock Pro</li>
             <li><div class="f-check gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div> Integración ARCA + CAE</li>
             <li><div class="f-check gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div> Sincronización INDEC</li>
-            <li><div class="f-check gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div> Mercado Pago Checkouts</li>
-            <li><div class="f-check gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div> Dashboard en tiempo real</li>
+            <li><div class="f-check gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div> Pagos con Mercado Pago</li>
+            <li><div class="f-check gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div> Panel en tiempo real</li>
             <li><div class="f-check gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div> Reportes y Exportación</li>
           </ul>
           <div class="plan-select-indicator gold">
