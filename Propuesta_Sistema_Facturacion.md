@@ -100,4 +100,4 @@ No se presenta una medición de latencia ni una prueba de concurrencia. Tampoco 
 
 ## 11. Cierre
 
-FactuFlash tiene una aplicación web con API y un cliente Android en repositorios diferentes. El web permite administrar productos, clientes, facturas y configuración; el Android revisado permite consultar información de la cuenta. Hay integraciones y despliegue que dependen de credenciales y validaciones externas. Esta descripción separa lo que está implementado en el código de lo que todavía no se comprobó en un entorno real.
+FactuFlash tiene una aplicación web con API y un cliente Android en repositorios diferentes. La web permite administrar productos, clientes, facturas y configuración; el Android revisado permite consultar información de la cuenta. Hay integraciones y despliegue que dependen de credenciales y validaciones externas. Esta descripción separa lo que está implementado en el código de lo que todavía no se comprobó en un entorno real.
