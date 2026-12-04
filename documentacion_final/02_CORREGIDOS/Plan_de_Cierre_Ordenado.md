@@ -18,7 +18,7 @@ Ordené las tareas por dependencia: primero lo que ya se puede cerrar con docume
 - La portada ya incluye los logos disponibles, los datos institucionales y una captura de la landing local. Completar la fecha real y aclarar al exponer que el panel de esa landing muestra datos de ejemplo.
 - Pedir al tutor que confirme el formato de FODA, SCAMPER, mapa de empatía y buyer persona.
 - Usar como referencia los dos ER de Lucid cotejados con migraciones y el nuevo diagrama de casos de uso. Las vistas locales `.drawio`, prototipos, interfaces y clases de diseño son artefactos aparte; clases, arquitectura y componentes conservan revisión pendiente del tutor.
-- Confirmar con la fuente la entrevista y consolidar las encuestas sin mezclar ambos instrumentos.
+- Completar el [informe de relevamiento](Informe_de_Relevamiento_FactuFlash.md): localizar la fuente primaria de la entrevista y el formulario/registros de encuesta. No usar la mención de cinco respuestas hasta verificarla; si los originales no existen, levantar respuestas nuevas y reportar la cantidad real, sin mezclarlas con la entrevista.
 
 ## 3. Prueba de aceptación
 
