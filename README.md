@@ -66,7 +66,7 @@ La aplicación Android no permite tomar, elegir ni subir fotos de productos. El 
 
 ## Aplicación móvil
 
-El [APK de evaluación de Android](https://github.com/roycttic-ux/FactuFlashMovil/releases/download/debug-2026-12-04/FactuFlash-Movil-debug.apk) es una compilación de depuración para Android 7.0 o superior. Requiere Internet y una cuenta habilitada en el servidor. No es una publicación de tienda ni tiene firma de distribución. No se registró una prueba visual en un dispositivo; la instalación en teléfono o emulador sigue pendiente.
+El [APK de evaluación de Android en español](https://raw.githubusercontent.com/roycttic-ux/FactuFlashMovil/main/releases/FactuFlash-Movil-debug-es-2026-12-04.apk) es una compilación de depuración para Android 7.0 o superior. Requiere Internet y una cuenta habilitada en el servidor. No es una publicación de tienda ni tiene firma de distribución. El APK publicado coincide con el archivo local: 7.287.440 bytes, SHA-256 `1bd8beb11c5eed1b1dd2120bf2b332028c8e6feaf420e3f837a152d215f71663`. No se registró una prueba visual en un dispositivo; la instalación en teléfono o emulador sigue pendiente.
 
 ## Alcance y estado
 
