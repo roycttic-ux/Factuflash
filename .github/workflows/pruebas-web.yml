@@ -48,6 +48,8 @@ jobs:
         run: php artisan test --no-ansi
       - name: Comprobar el seeder de demostración local
         working-directory: api
+        env:
+          FACTUFLASH_DEMO_PASSWORD: ${{ github.run_id }}
         run: |
           touch database/database.sqlite
           php artisan migrate --force
