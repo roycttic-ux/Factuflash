@@ -3,7 +3,6 @@
 **FactuFlash — sistema de facturación y gestión comercial**
 
 **Autor:** Ulises Roig  
-**Correo institucional:** ulises.roig@davinci.edu.ar  
 **Carrera:** Analista de Sistemas  
 **Institución:** Escuela Da Vinci  
 **Fecha de revisión:** 4 de diciembre de 2026
