@@ -74,7 +74,7 @@
 
 ## Documento único
 
-La fuente es `04_PDF_FINAL_BORRADOR/main.tex`. El PDF unificado integra los anexos preparados y fue revisado visualmente; sigue como borrador porque faltan pruebas de aceptación ejecutadas, validar la demo y cuentas de evaluación, completar la evidencia institucional y recibir revisión/aprobación del tutor. La web y Android tienen repositorios distintos; el APK de depuración y la documentación pública están enlazados en las filas anteriores. No enviar este borrador como versión final.
+La fuente es `04_PDF_FINAL_BORRADOR/main.tex`. El PDF publicado integra los anexos preparados, pero su DER precede al cotejo reciente con migraciones; debe regenerarse y revisarse antes de enviarlo. Sigue como borrador porque faltan pruebas de aceptación ejecutadas, validar la demo y las cuentas de evaluación, completar evidencia institucional y recibir revisión/aprobación del tutor. La web y Android tienen repositorios distintos; el APK de depuración y la documentación pública están enlazados en las filas anteriores. No enviar esta copia como versión final.
 
 ## Cotejo adicional con la lista de relevamiento 2026-02
 
