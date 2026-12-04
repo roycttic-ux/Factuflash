@@ -5,7 +5,7 @@ La lista de entregables pide casos de uso, DER, clases, arquitectura, componente
 ## Archivos locales para continuar editando
 
 1. `01_Casos_de_Uso_Desde_Cero.drawio` — casos de uso de web y móvil.
-2. `02_Entidad_Relacion_Desde_Cero_Verificado.drawio` — núcleo ER conceptual cotejado con modelos/migraciones; no es el esquema físico completo.
+2. `02_Entidad_Relacion_Desde_Cero_Verificado.drawio` — núcleo ER parcial alineado con migraciones principales; no incluye tablas accesorias y no es el esquema físico completo.
 3. `03_Clases_Desde_Cero_Verificado.drawio` — clases conceptuales del dominio.
 4. `04_Arquitectura_Corregida.drawio` — web, Android, API, terceros y persistencia; revisar TLS antes de presentarlo como producción.
 5. `05_Componentes_Corregido.drawio` — módulos principales.
