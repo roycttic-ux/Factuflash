@@ -54,6 +54,10 @@ Para generar los archivos web de producción:
 npm run build
 ```
 
+### Validación automática
+
+La [ejecución 1 de GitHub Actions](https://github.com/roycttic-ux/Factuflash/actions/runs/47354622980) pasó las 108 pruebas de la API (430 aserciones) y compiló la interfaz web para producción.
+
 ### Docker
 
 La raíz del repositorio incluye `docker-compose.yml`, `Dockerfile.nginx` y la configuración de la API. Esa configuración prepara Nginx, PHP-FPM, MySQL y los volúmenes persistentes. La existencia de esos archivos no demuestra por sí sola que el despliegue en un servidor esté activo.
