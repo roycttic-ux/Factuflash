@@ -5,6 +5,7 @@ Carpeta de documentación del repositorio web. La app Android se entrega en otro
 ## Documentos de esta carpeta
 
 - [Arquitectura del sistema web](./01_Arquitectura_Web.md): tecnologías verificadas, flujo entre navegador/API/base, almacenamiento de imágenes e infraestructura Docker.
+- [Guía para la exposición](./02_Guia_de_Exposicion.md): repaso de los diagramas, recorrido funcional y preguntas frecuentes.
 
 ## Diagramas editables
 
