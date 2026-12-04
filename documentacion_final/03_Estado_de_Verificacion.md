@@ -17,7 +17,7 @@
 - La documentación enlaza diagramas editables en Lucid. Los modelos ER y de clases se describen como conceptuales.
 - La documentación web y móvil está redactada en español y describe ambos repositorios por separado.
 - `npm run build` terminó correctamente en el proyecto local con TypeScript/Vite.
-- La [ejecución 2 de GitHub Actions para web y API](https://github.com/roycttic-ux/Factuflash/actions/runs/47355406721) pasó las 108 pruebas de Laravel (430 aserciones), compiló la interfaz Vue para producción y ejecutó las migraciones y el seeder de demostración local. Estas comprobaciones no sustituyen los recorridos manuales de aceptación.
+- La [ejecución 3 de GitHub Actions para web y API](https://github.com/roycttic-ux/Factuflash/actions/runs/47355698323) pasó las 108 pruebas de Laravel (430 aserciones), compiló la interfaz Vue para producción y ejecutó las migraciones y el seeder de demostración local. Estas comprobaciones no sustituyen los recorridos manuales de aceptación.
 
 ## Confirmado en el repositorio Android
 
@@ -33,7 +33,7 @@
 
 ## Despliegue
 
-La portada de `https://factuflash.com.ar` respondió HTTP 200 el 4 de diciembre de 2026 y mostró el título “FactuFlash · Tu negocio, en orden”. Esa comprobación confirma que carga la página pública; no prueba el inicio de sesión, las operaciones internas ni la emisión fiscal. La configuración de Android contiene una dirección de API; eso por sí solo no demuestra que el servicio esté disponible. El flujo más reciente de despliegue, la [ejecución 31](https://github.com/roycttic-ux/Factuflash/actions/runs/47354465616), falló al subir archivos por SCP: el registro informa que faltan una clave SSH privada o una contraseña. No se copiaron archivos y se omitieron la instalación y la compilación remotas. Para habilitar el despliegue hay que configurar `VPS_HOST` y una credencial SSH en los secretos de Actions, sin incluir sus valores en la documentación. No se afirma que el sistema funcione en producción.
+La portada de `https://factuflash.com.ar` respondió HTTP 200 el 4 de diciembre de 2026 y mostró el título “FactuFlash · Tu negocio, en orden”. Esa comprobación confirma que carga la página pública; no prueba el inicio de sesión, las operaciones internas ni la emisión fiscal. La configuración de Android contiene una dirección de API; eso por sí solo no demuestra que el servicio esté disponible. El flujo más reciente de despliegue, la [ejecución 32](https://github.com/roycttic-ux/Factuflash/actions/runs/47355698311), falló al subir archivos por SCP: el registro informa que faltan una clave SSH privada o una contraseña. No se copiaron archivos y se omitieron la instalación y la compilación remotas. Para habilitar el despliegue hay que configurar `VPS_HOST` y una credencial SSH en los secretos de Actions, sin incluir sus valores en la documentación. No se afirma que el sistema funcione en producción.
 
 ## Historia de GitHub
 
