@@ -23,6 +23,8 @@ Las ejecuciones de GitHub Actions n.º 7 a 12 y n.º 14 a 16 revisadas el 4 de d
 
 El archivo `.github/workflows/deploy.yml` no se cambió. Sigue usando ese procedimiento y no llama al script Docker `deploy_release.sh`. El procedimiento de Windows `deploy_vps.ps1` es independiente y publica en `/home/ubuntu/sistemafacturacion/`. Ninguno tiene una ejecución exitosa verificada en esta revisión.
 
+El script `deploy_release.sh` genera respaldos de la base, la configuración y las imágenes anteriores. Si falla una actualización, restaura la configuración y vuelve a levantar las imágenes previas, pero no restaura la base de datos automáticamente; el archivo SQL requiere recuperación manual si fuera necesaria.
+
 La API de GitHub no muestra despliegues registrados para este repositorio. Eso no descarta un servidor configurado fuera de GitHub, pero aquí no hay evidencia de producción verificable. No se afirma que el sistema esté desplegado ni que funcione en producción.
 
 ## Repositorios separados
