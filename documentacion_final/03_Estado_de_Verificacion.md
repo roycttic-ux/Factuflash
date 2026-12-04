@@ -36,7 +36,7 @@ El flujo más reciente de despliegue, la [ejecución 32](https://github.com/royc
 
 ## Historial de GitHub
 
-El historial visible en cada repositorio corresponde a los commits efectivamente subidos. Las ejecuciones de Actions no son commits. El repositorio Android se mantiene aparte y no mezcla archivos ni historial con el web. No se reconstruyeron como hechos commits que no se pudieron recuperar de la cuenta anterior.
+El repositorio público [IIulixesII/Tp_Facturacion](https://github.com/IIulixesII/Tp_Facturacion) conserva commits de un trabajo previo en PHP descrito como facturación de consumo eléctrico. Ese repositorio es un antecedente con otra tecnología y otro alcance; no es el historial Git de la versión actual y no se mezclaron sus commits con los repositorios nuevos. La versión web actual registra la importación del estado existente el 14 de noviembre de 2026 ([commit](https://github.com/roycttic-ux/Factuflash/commit/efe010d8caa0590c31086d87affcd0b81a9a1008)). El cronograma del proyecto separa esos antecedentes y deja sin adjudicar los meses para los que no hay evidencia.
 
 ## Pendientes para cerrar la entrega
 
@@ -46,6 +46,6 @@ El historial visible en cada repositorio corresponde a los commits efectivamente
 - Recorrer en una misma instalación web y Android las operaciones que se presentarán en la defensa.
 - Probar la emisión real ante ARCA solo si se cuenta con credenciales, certificados y punto de venta autorizados. Hasta entonces, describirla como pendiente.
 - Recorrer manualmente las operaciones web y el inicio de sesión local con la cuenta que crea el seeder. La página pública responde, pero no se ha confirmado el acceso de producción.
-- Guardar una exportación PDF final dentro de la carpeta de documentación y cotejarla visualmente con la lista oficial de entregables. En GitHub están las fuentes Markdown; el PDF final no está guardado en el repositorio.
+- Generar el PDF con el flujo `Generar informe PDF` y revisar visualmente su paginación, enlaces y diagramas antes de presentarlo. La lista oficial de entregables debe cotejarse contra el archivo generado.
 
 No se da por cumplido ningún punto que todavía no tenga evidencia directa.
