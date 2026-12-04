@@ -17,7 +17,7 @@
 - La documentación enlaza diagramas editables en Lucid. Los modelos ER y de clases se describen como conceptuales.
 - La documentación web y móvil está redactada en español y describe ambos repositorios por separado.
 - `npm run build` terminó correctamente en el proyecto local con TypeScript/Vite.
-- `php artisan test` terminó con 108 pruebas aprobadas y 430 aserciones. Estas pruebas automatizadas no sustituyen los recorridos manuales de aceptación.
+- La [ejecución 1 de GitHub Actions para web y API](https://github.com/roycttic-ux/Factuflash/actions/runs/47354622980) pasó las 108 pruebas de Laravel (430 aserciones) y compiló la interfaz Vue para producción. Estas comprobaciones no sustituyen los recorridos manuales de aceptación.
 
 ## Confirmado en el repositorio Android
 
@@ -33,7 +33,7 @@
 
 ## Despliegue
 
-La portada de `https://factuflash.com.ar` respondió HTTP 200 el 4 de diciembre de 2026 y mostró el título “FactuFlash · Tu negocio, en orden”. Esa comprobación confirma que carga la página pública; no prueba el inicio de sesión, las operaciones internas ni la emisión fiscal. La configuración de Android contiene una dirección de API; eso por sí solo no demuestra que el servicio esté disponible. El último flujo de GitHub Actions, para el commit `bc7f34e`, falló durante la subida SCP. El registro informa que la acción no recibió una clave SSH privada ni una contraseña, por lo que no copió archivos y omitió la instalación y compilación remotas. Para reintentar el despliegue, revisar `VPS_HOST` y configurar `VPS_PASSWORD` en los secretos de Actions; no incluir sus valores en documentación. No se afirma que el sistema funcione en producción.
+La portada de `https://factuflash.com.ar` respondió HTTP 200 el 4 de diciembre de 2026 y mostró el título “FactuFlash · Tu negocio, en orden”. Esa comprobación confirma que carga la página pública; no prueba el inicio de sesión, las operaciones internas ni la emisión fiscal. La configuración de Android contiene una dirección de API; eso por sí solo no demuestra que el servicio esté disponible. El flujo más reciente de despliegue, la [ejecución 31](https://github.com/roycttic-ux/Factuflash/actions/runs/47354465616), falló al subir archivos por SCP: el registro informa que faltan una clave SSH privada o una contraseña. No se copiaron archivos y se omitieron la instalación y la compilación remotas. Para habilitar el despliegue hay que configurar `VPS_HOST` y una credencial SSH en los secretos de Actions, sin incluir sus valores en la documentación. No se afirma que el sistema funcione en producción.
 
 ## Historia de GitHub
 
@@ -46,7 +46,7 @@ El repositorio web nuevo muestra dos ejecuciones de Actions con fallas; esas eje
 - **Cuenta de evaluación:** probar el recorrido de acceso y consultas con cuentas temporales por rol; no publicar credenciales privadas.
 - **Prueba integral:** recorrer en una misma instalación web y Android las operaciones que se vayan a mostrar en la defensa.
 - **ARCA:** probar la emisión real solo si se cuenta con credenciales, certificados y punto de venta autorizados; hasta entonces, se describe como pendiente de validación.
-- **Flujos web:** probar inicio de sesión y operaciones con una cuenta temporal; la portada pública ya respondió HTTP 200.
-- **Documento final:** el borrador integral de 15 páginas incluye los anexos preparados y se revisó visualmente. Faltan completar pruebas con resultados observados, ajustar cualquier requisito específico que indique la institución y recibir revisión/aprobación del tutor.
+- **Flujos web:** recorrer el inicio de sesión y las operaciones principales en la instalación local con la cuenta que crea el seeder. La portada pública respondió HTTP 200, pero el inicio de sesión de producción sigue sin probarse.
+- **Documento final:** el borrador integral de 15 páginas se revisó visualmente. Las fuentes técnicas están en Markdown dentro del repositorio; falta colocar aquí una exportación PDF final y recibir revisión/aprobación del tutor.
 
 No se marca como cumplido ningún punto que todavía no tenga una comprobación directa.
