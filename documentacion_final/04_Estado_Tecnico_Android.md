@@ -23,7 +23,7 @@ El archivo publicado es `FactuFlash-Movil-debug-es-2026-12-04.apk`. Es una compi
 
 El run 22 de GitHub Actions completó `assembleDebug`, `testDebugUnitTest` y `lintDebug`. También comprobó el login y las consultas a la API con una cuenta ficticia, el token de prueba de Turnstile y una SQLite temporal. El APK producido se compila con la URL y la clave pública predeterminadas del servicio.
 
-No se completó una prueba visual en un teléfono o emulador. Los intentos instrumentados de GitHub Actions fallaron durante el arranque del emulador, antes de llegar a la interfaz. La prueba automatizada de la API no valida el WebView Turnstile, una cuenta real ni el servicio de producción.
+No se completó una prueba visual en un teléfono o emulador con el APK actual. El repositorio conserva una salida antigua de tres pruebas instrumentadas aprobadas, pero no identifica el dispositivo ni el APK y no cubre el acceso actual con Turnstile. Otros intentos de GitHub Actions fallaron al iniciar el emulador. La ejecución 22 comprobó la compilación, las pruebas unitarias, lint y la API; no recorrió la interfaz Android. La prueba automatizada no valida el WebView Turnstile, una cuenta real ni el servicio de producción.
 
 ## Datos, fotos e infraestructura
 
