@@ -9,7 +9,7 @@
 - **Administrador:** administra usuarios, suscripciones y configuraciones de administración.
 - **ARCA/WSFE:** servicio externo para operaciones fiscales integradas.
 - **Mercado Pago:** servicio externo de cobro de suscripciones.
-- **Servicio de inflación:** fuente externa consultada desde el frontend web.
+- **ArgentinaDatos:** servicio externo consultado desde la interfaz web para obtener el índice de inflación; el usuario revisa y confirma el ajuste.
 
 ## Especificaciones
 
