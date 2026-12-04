@@ -24,7 +24,7 @@
 | Requisitos no funcionales web | Mismo archivo, sección web | **Parcial:** criterios definidos; varias propiedades requieren prueba. |
 | Requisitos no funcionales Android | Mismo archivo, sección Android | **Parcial:** configuración revisada; falta validación dinámica. |
 | Casos de uso y especificación | `02_CORREGIDOS/Casos_de_Uso_y_Especificaciones_FactuFlash.md` | **Disponible:** confirmar nombres de roles/pantallas en la demo. |
-| Diagrama de casos de uso | `03_DIAGRAMAS/01_Casos_de_Uso_Desde_Cero.drawio`; Lucid: `e96eefb3-3802-4acd-b6ef-fa5ca604a23b` | **Disponible como modelo:** revisar roles y alcance con tutor; Android es de consulta. |
+| Diagrama de casos de uso | `03_DIAGRAMAS/01_Casos_de_Uso_Desde_Cero.drawio`; [modelo Lucid actualizado](https://lucid.app/lucidchart/8685ba31-2985-4b88-a1c6-2944802aba16/edit?referringApp=chatgpt) | **Disponible como modelo:** revisar roles y alcance con tutor; Android es de consulta. |
 | Casos de prueba | `03_DIAGRAMAS/Casos_de_Prueba_FactuFlash.md`, suite Laravel y [ejecución Android 24](https://github.com/roycttic-ux/FactuFlashMovil/actions/runs/47356934406) | **Parcial:** Laravel aprobó 109 pruebas y 432 aserciones localmente; Android completó consultas automatizadas en emulador contra API/SQLite de prueba. Faltan aceptación manual web, teléfono físico y evidencia del entorno real. |
 
 ## Diseño y arquitectura
@@ -93,7 +93,7 @@ La lista institucional agrupa los puntos en diez categorías. Esta tabla los con
 | 2. Requisitos — funcionales Mobile y Web | `02_CORREGIDOS/Requisitos_Funcionales_y_No_Funcionales.md` | Borrador cotejado con código; falta aceptación funcional y prueba en dispositivo. |
 | 2. Requisitos — no funcionales Mobile y Web | Mismo documento | Parcial; criterios definidos, faltan comprobaciones dinámicas. |
 | 3. Análisis — especificación de casos de uso | `02_CORREGIDOS/Casos_de_Uso_y_Especificaciones_FactuFlash.md` | Borrador; cotejar roles y pantallas en un recorrido real. |
-| 3. Análisis — diagrama de casos de uso | `03_DIAGRAMAS/01_Casos_de_Uso_Desde_Cero.drawio` | Modelo disponible; revisión de alcance con tutor pendiente. |
+| 3. Análisis — diagrama de casos de uso | [Modelo Lucid de casos de uso](https://lucid.app/lucidchart/8685ba31-2985-4b88-a1c6-2944802aba16/edit?referringApp=chatgpt); `.drawio` local aparte | Disponible y cotejado con el alcance real; falta revisión del tutor. |
 | 3. Análisis — casos de prueba | `03_DIAGRAMAS/Casos_de_Prueba_FactuFlash.md`; suite Laravel | Parcial; 109 pruebas y 432 aserciones pasaron localmente con PHP 8.2 y SQLite en memoria; faltan recorridos manuales con evidencia. |
 | 4. Diseño — diagrama de clases | `03_DIAGRAMAS/03_Clases_Desde_Cero_Verificado.drawio` | Conceptual; contrastar relaciones con modelos Laravel. |
 | 4. Diseño — DER | [Lucid: facturación](https://lucid.app/lucidchart/c6c3d0ab-9474-4246-b540-90dbf4d6fac5/edit?referringApp=chatgpt); [Lucid: configuración y envíos](https://lucid.app/lucidchart/a201228c-ff6d-46c7-a182-af5c6f005b00/edit?referringApp=chatgpt); `.drawio` local parcial | Disponible en dos vistas de negocio contrastadas con migraciones; no incluye todas las tablas del framework.
