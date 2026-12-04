@@ -21,6 +21,7 @@ El APK se obtiene desde la ejecución 24 de GitHub Actions (artefacto 1585265810
 - [Índice de diagramas Lucid y su estado](03_DIAGRAMAS/README_Lucid.md)
 - [Guía de estudio y exposición](02_Guia_de_Exposicion.md) — sistema web y móvil, diagramas, guardado de imágenes e infraestructura.
 - [Matriz de trazabilidad de entregables](02_CORREGIDOS/Matriz_Trazabilidad_Entregables.md)
+- [Cuentas de prueba locales](05_Cuentas_Prueba_Locales.md) — solo para bases aisladas de desarrollo.
 - [Checklist Word anterior (2025.05)](02_CORREGIDOS/Checklist_Entregables_DaVinci.docx). Para el cotejo vigente, usar la matriz actualizada con la lista 2026-02.
 - La copia de la consigna Da Vinci 2025.05 se conserva localmente y se excluye del repositorio público.
 - La lista de relevamiento institucional 2026-02 también se conserva localmente y no se publica.
