@@ -79,7 +79,7 @@ En Docker, el almacenamiento se conserva en el volumen `api_storage`. Nginx lo m
 
 El archivo `docker-compose.yml` define MySQL, la API, Nginx y el servicio programador. Los volúmenes `db_data` y `api_storage` separan la persistencia de la base y la de los archivos.
 
-La configuración contempla HTTPS y certificados que deben proveerse en el servidor; no se comprobó su disponibilidad. La ejecución 31 del despliegue falló en SCP por falta de credenciales SSH, por lo que no confirma una publicación web. La URL de API configurada en Android tampoco prueba por sí sola que el servidor responda. La URL de API configurada en Android tampoco prueba por sí sola que el servidor responda. No se afirma que FactuFlash funcione actualmente en producción.
+La configuración contempla HTTPS y certificados que deben proveerse en el servidor; no se comprobó su disponibilidad. La ejecución 32 del despliegue falló en SCP por falta de credenciales SSH, por lo que no confirma una publicación web. La URL de API configurada en Android tampoco prueba por sí sola que el servidor responda. La URL de API configurada en Android tampoco prueba por sí sola que el servidor responda. No se afirma que FactuFlash funcione actualmente en producción.
 
 No se encontraron datos comprobables sobre CPU, memoria, almacenamiento o ancho de banda del servidor. Tampoco se verificó una política de copias de seguridad, protección anti-DDoS ni recuperación automática de la base de datos.
 
