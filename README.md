@@ -33,7 +33,7 @@ php artisan migrate --seed
 php artisan serve
 ```
 
-Laravel queda disponible en `http://localhost:8000`. El seeder crea un usuario local para desarrollo; las credenciales están en la guía local de evaluación y no se deben usar en producción.
+Laravel queda disponible en `http://localhost:8000`. El seeder crea un usuario local para desarrollo. Sus datos se definen en `api/database/seeders/DatabaseSeeder.php` y `api/database/factories/UserFactory.php`; usa esa cuenta solo en una base local.
 
 ### 2. Web
 
