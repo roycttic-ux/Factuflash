@@ -7,36 +7,39 @@
 
 - Sistema web y API: https://github.com/roycttic-ux/Factuflash
 - Aplicación móvil Android: https://github.com/roycttic-ux/FactuFlashMovil
-- APK anterior guardado en `releases/`: [descarga directa](https://raw.githubusercontent.com/roycttic-ux/FactuFlashMovil/main/releases/FactuFlash-Movil-debug-es-2026-12-04.apk). El [run 22](https://github.com/roycttic-ux/FactuFlashMovil/actions/runs/47352403559) contiene el APK actualizado del código ya integrado en `main`.
+- El APK actual y los informes están en el artefacto `apk-y-pruebas-factuflash-movil` de la [ejecución 24](https://github.com/roycttic-ux/FactuFlashMovil/actions/runs/47356934406). Vence el 3 de enero de 2027.
+- El APK guardado en `releases/` es anterior a la integración de Turnstile.
 
 Los repositorios son independientes. La app móvil nativa en Java consume la API REST del backend web.
 
 ## Funciones revisadas
 
-El código incluye pantallas para iniciar sesión y consultar el panel, productos, clientes y facturas. El registro lleva al formulario web. Android no crea, edita ni elimina facturas. La prueba en CI cubrió el modelo de datos del login y el contrato de la API por separado; no recorrió la interfaz móvil.
+El código incluye pantallas para iniciar sesión y consultar el panel, productos, clientes y facturas. El registro lleva al formulario web. Android no crea, edita ni elimina facturas.
 
-La app no permite tomar, elegir, subir ni guardar fotos de productos. El logo de `app/src/main/res/drawable/logo.png` es un recurso gráfico empaquetado dentro del APK, no una foto de usuario.
+La prueba en CI completó un recorrido instrumentado de interfaz en emulador Android además de probar la API con una cuenta ficticia. No equivale a una revisión en teléfono físico ni valida el servicio de producción.
+
+La app no permite tomar, elegir, subir ni guardar fotos de productos. El logo de `app/src/main/res/drawable/logo.png` es un recurso gráfico empaquetado en el APK, no una foto de usuario.
 
 ## APK y pruebas
 
-El archivo publicado es `FactuFlash-Movil-debug-es-2026-12-04.apk`. Es una compilación de depuración, compatible con Android 7.0 o posterior y requiere Internet. No es una versión de tienda y no está firmada para distribución.
+La [ejecución 24 de GitHub Actions](https://github.com/roycttic-ux/FactuFlashMovil/actions/runs/47356934406) completó compilación, pruebas unitarias, revisión estática, recorrido de API y prueba instrumentada de pantallas en emulador. La API se ejecutó localmente con SQLite temporal, datos ficticios y claves de prueba Turnstile. El artefacto contiene el APK preparado para evaluación y los informes.
 
-El run 22 de GitHub Actions completó `assembleDebug`, `testDebugUnitTest` y `lintDebug`. También comprobó el login y las consultas a la API con una cuenta ficticia, el token de prueba de Turnstile y una SQLite temporal. El APK producido se compila con la URL y la clave pública predeterminadas del servicio.
+El APK es una compilación de depuración para Android 7.0 o posterior, requiere Internet y no está firmado para distribución. La prueba de CI no usó la API productiva ni una cuenta real. El APK guardado en `releases/FactuFlash-Movil-debug-es-2026-12-04.apk` es anterior a Turnstile; su SHA-256 es `1bd8beb11c5eed1b1dd2120bf2b332028c8e6feaf420e3f837a152d215f71663`.
 
-No se completó una prueba visual en un teléfono o emulador con el APK actual. El repositorio conserva una salida antigua de tres pruebas instrumentadas aprobadas, pero no identifica el dispositivo ni el APK y no cubre el acceso actual con Turnstile. Otros intentos de GitHub Actions fallaron al iniciar el emulador. La ejecución 22 comprobó la compilación, las pruebas unitarias, lint y la API; no recorrió la interfaz Android. La prueba automatizada no valida el WebView Turnstile, una cuenta real ni el servicio de producción.
+La [guía de validación Android](https://github.com/roycttic-ux/FactuFlashMovil/blob/main/docs/VALIDACION.md) detalla el alcance y los pendientes de la prueba.
 
 ## Datos, fotos e infraestructura
 
 En la web, los datos estructurados se guardan en MySQL. Laravel almacena las fotos de productos en `api/storage/app/public/products/` y los logos de empresa en `api/storage/app/public/logos/`; la base conserva las rutas. En Docker, MySQL persiste en `db_data` y el almacenamiento de Laravel en `api_storage`.
 
-Android no carga fotos ni tiene una carpeta de imágenes de usuario. Su logo está dentro de los recursos del APK. El cambio de Turnstile se integró en `main` en el commit `941ab22`. El repositorio móvil sigue separado del web.
+Android no carga fotos ni tiene una carpeta de imágenes de usuario. Su logo está dentro de los recursos del APK. La integración de Turnstile se integró en `main` en el commit `941ab22`.
 
-La API y la web se componen con Docker, Laravel/PHP-FPM, MySQL, Nginx y un servicio de tareas programadas. La portada pública respondió HTTP 200; eso no prueba los flujos autenticados, la API ni la emisión fiscal en producción.
+La API y la web usan Docker Compose con MySQL, Laravel/PHP-FPM, Nginx y tareas programadas. Nginx sirve la interfaz y deriva las solicitudes a la API. La portada pública respondió HTTP 200, lo que no prueba los flujos autenticados, la API ni la emisión fiscal en producción.
 
 ## Límites para explicar en la defensa
 
-- Presentar Android como cliente de consulta conectado a la API, no como un sistema móvil con las mismas operaciones que la web.
+- Presentar Android como cliente de consulta conectado a la API, no como una app que ofrece las mismas operaciones que la web.
 - No afirmar que Android emite facturas o sube fotos.
 - Describir la emisión real ante ARCA como pendiente de validación con credenciales y punto de venta autorizados.
 - No presentar el APK de depuración como versión final de distribución.
-- Instalar el APK y registrar una prueba visual antes de afirmar que se validó en teléfono o emulador.
+- Indicar que se probó el recorrido automatizado en emulador; completar la instalación en teléfono físico si se requiere evidencia adicional.
