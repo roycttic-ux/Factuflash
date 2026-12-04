@@ -11,16 +11,16 @@
 - [Guía para la exposición](./02_Guia_de_Exposicion.md).
 - [Estado de verificación y pendientes](./03_Estado_de_Verificacion.md).
 - [Estado técnico de Android](./04_Estado_Tecnico_Android.md).
-- [README técnico de Android](https://github.com/roycttic-ux/FactuFlashMovil/blob/fix/android-turnstile-login/README.md).
+- [README técnico de Android](https://github.com/roycttic-ux/FactuFlashMovil/blob/main/README.md).
 
 ## Repositorios y APK
 
 - **Web y API:** [roycttic-ux/Factuflash](https://github.com/roycttic-ux/Factuflash).
 - **Android:** [roycttic-ux/FactuFlashMovil](https://github.com/roycttic-ux/FactuFlashMovil).
 - **APK publicado en `main`:** [descarga](https://raw.githubusercontent.com/roycttic-ux/FactuFlashMovil/main/releases/FactuFlash-Movil-debug-es-2026-12-04.apk). Es anterior al cambio de acceso con Turnstile.
-- **APK actualizado de la rama móvil:** [ejecución 21 y artefacto descargable](https://github.com/roycttic-ux/FactuFlashMovil/actions/runs/47349464056). El artefacto incluye el APK y los informes de compilación; vence el 3 de enero de 2027.
+- **APK actualizado:** [artefacto de la ejecución 21](https://github.com/roycttic-ux/FactuFlashMovil/actions/runs/47349464056). Ese artefacto corresponde al cambio integrado en `main` e incluye el APK y los informes de compilación; vence el 3 de enero de 2027.
 
-El CI de esa rama compiló la app, pasó pruebas unitarias y lint y comprobó el login y las consultas de la API con una cuenta ficticia y una base SQLite temporal. El APK aún no se instaló ni probó visualmente en un dispositivo.
+El CI de la rama que luego se integró en `main` compiló la app, pasó pruebas unitarias y lint y comprobó el login y las consultas de la API con una cuenta ficticia y una base SQLite temporal. El APK aún no se instaló ni probó visualmente en un dispositivo.
 
 ## Diagramas editables en Lucid
 
