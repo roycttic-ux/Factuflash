@@ -12,6 +12,7 @@ FactuFlash busca ayudar a pequeños comercios a administrar productos, clientes,
 
 - **Web y API:** https://github.com/roycttic-ux/Factuflash
 - **Android:** https://github.com/roycttic-ux/FactuFlashMovil
+- **Antecedente histórico:** [IIulixesII/Tp_Facturacion](https://github.com/IIulixesII/Tp_Facturacion), un trabajo PHP anterior sobre facturación eléctrica; no es la misma implementación que la versión actual.
 - **APK actualizado de evaluación:** artefacto `apk-y-pruebas-factuflash-movil` de la [ejecución 24 de GitHub Actions](https://github.com/roycttic-ux/FactuFlashMovil/actions/runs/47356934406), disponible hasta el 3 de enero de 2027.
 - **APK anterior:** [descarga de la versión debug publicada](https://github.com/roycttic-ux/FactuFlashMovil/releases/tag/debug-2026-12-04). No incluye el cambio de compatibilidad con Turnstile.
 
@@ -91,12 +92,13 @@ No se presenta una medición de latencia ni una prueba de concurrencia. Tampoco 
 
 ## 10. Qué falta validar para la entrega
 
-1. Contrastar esta documentación punto por punto con la lista oficial de entregables.
-2. Instalar el APK en un teléfono o emulador y registrar el recorrido de evaluación.
-3. Probar los recorridos principales en una instalación local con datos ficticios y cuentas disponibles.
-4. Validar ARCA y cada proveedor de pagos en su ambiente autorizado, si forman parte de la demostración.
-5. Verificar la configuración de despliegue y obtener evidencia de una publicación web exitosa.
-6. Exportar el informe final y revisar visualmente sus páginas.
+1. Cotejar esta documentación punto por punto con la lista oficial de entregables.
+2. Revisar visualmente el PDF generado por el flujo [Generar informe PDF](.github/workflows/generar-pdf.yml) antes de entregarlo.
+3. Instalar el APK en un teléfono físico y registrar el recorrido si la evaluación lo requiere; CI ya recorrió la interfaz en emulador.
+4. Probar manualmente los recorridos web y Android que se mostrarán, usando cuentas temporales locales o autorizadas.
+5. Validar ARCA y cada proveedor de pagos en su ambiente autorizado solo si forman parte de la demostración.
+6. Verificar la configuración de despliegue y obtener evidencia de una publicación web exitosa.
+7. Explicar el cronograma con las fechas y la falta de evidencia que se documentan en [Cronograma y antecedentes](documentacion_final/05_Cronograma_y_Antecedentes.md).
 
 ## 11. Cierre
 
