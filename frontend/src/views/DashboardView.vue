@@ -87,7 +87,7 @@ const getProgressWidth = (qty: number) => {
   <div class="dashboard-view">
     <div class="page-header">
       <div>
-        <h1 class="page-title">Dashboard</h1>
+        <h1 class="page-title">Panel</h1>
         <p class="page-subtitle">Resumen de tu actividad comercial</p>
       </div>
       <button class="btn btn-primary" @click="router.push('/facturas/nueva')">
