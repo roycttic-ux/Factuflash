@@ -57,7 +57,7 @@
 | APK | [Descarga directa de la versión de depuración](https://github.com/roycttic-ux/FactuFlashMovil/actions/runs/47356934406) | **Disponible para evaluación:** ejecución y copia en `releases/` del repositorio Android; la descarga del artefacto de Actions puede pedir inicio de sesión. Integridad cotejada con el archivo local; falta instalar y probar en un dispositivo. No es una versión firmada para tienda. |
 | Demo web | `https://factuflash.com.ar` y `https://factuflash.com.ar/app/#/login` | **Parcial y desactualizada:** la portada y el acceso respondieron HTTP 200 el 4/12/2026. El acceso público aún muestra la etiqueta «EMAIL» en inglés, mientras que el código local y el publicado en GitHub dicen «Correo electrónico». El último despliegue falló en SCP por falta de clave SSH o contraseña; revisar `VPS_HOST` y `VPS_PASSWORD` en Actions. No se validaron credenciales ni operaciones. |
 | Usuarios de prueba por rol | `05_Cuentas_Prueba_Locales.md`; SQLite del backend local de pruebas Android. | **Parcial:** la base local contiene 1 administrador, 2 titulares de comercio, 1 cajero y 1 usuario general. No son cuentas de la demo pública; falta validarlas en el entorno de evaluación. No publicar contraseñas. |
-| Enlace a documentación | [Carpeta pública de documentación](https://github.com/roycttic-ux/Factuflash/tree/main/documentacion_final) | **Disponible parcialmente:** se pueden abrir cuatro documentos técnicos en GitHub; el paquete integral permanece local. La demo pública requiere actualización y validación. |
+| Enlace a documentación | [Carpeta pública de documentación](https://github.com/roycttic-ux/Factuflash/tree/main/documentacion_final) | **Disponible:** la carpeta pública incluye PDF integral, fuentes, manuales, matriz y diagramas. La demo pública todavía requiere actualizarse y validar sus accesos y operaciones. |
 
 ## Presentación, seguimiento y seguridad
 
@@ -108,7 +108,7 @@ La lista institucional agrupa los puntos en diez categorías. Esta tabla los con
 | 8. Producto — App Mobile (APK) | [APK Android de depuración](https://github.com/roycttic-ux/FactuFlashMovil/actions/runs/47356934406) | Disponible para evaluación; falta instalación y prueba visual en un teléfono. |
 | 8. Producto — App Web / Escritorio | [Sitio declarado](https://factuflash.com.ar) | Parcial y desactualizada; la portada y el acceso responden HTTP 200, pero el acceso público muestra «EMAIL» en inglés. El código fuente está en español; el despliegue falló en SCP por falta de clave/contraseña. |
 | 8. Producto — usuarios y credenciales por rol | `05_Cuentas_Prueba_Locales.md`; SQLite del backend móvil local | Parcial: hay cuatro perfiles disponibles en la base de pruebas local. No son cuentas del sitio publicado ni están validadas para la mesa. No publicar claves. |
-| 8. Producto — link a documentación | [Documentación técnica pública](https://github.com/roycttic-ux/Factuflash/tree/main/documentacion_final); paquete local con `index.html` | Parcial; GitHub contiene cuatro documentos técnicos, no el paquete completo. |
+| 8. Producto — link a documentación | [Carpeta pública](https://github.com/roycttic-ux/Factuflash/tree/main/documentacion_final), con PDF, fuentes, manuales, matriz y diagramas. | Disponible; los originales y las consignas institucionales se conservan localmente. |
 | 9. Presentación — video demo / funcionamiento | Sitio y APK indicados arriba | No hay video ni recorrido completo verificado; grabarlo luego de probar ambos productos. |
 | 9. Presentación — material / video comercial | `02_CORREGIDOS/FactuFlash_Presentacion_Corregida.pptx` | Presentación en borrador; no se encontró video comercial. Revisar con tutor. |
 | 10. Seguimiento — 1.er parcial, 2.º parcial y simulacro de tesis | No se encontró acta o registro en el paquete | Pendiente; adjuntar evidencia institucional si existe o se realiza. |
@@ -117,5 +117,6 @@ La lista institucional agrupa los puntos en diez categorías. Esta tabla los con
 ### Cotejo de la consigna Da Vinci 2025.05
 
 El PDF integral contiene portada con logos, nombre, datos del alumno y una captura real de la landing local, además de índice, paginación y anexos. El panel que aparece en la landing es ilustrativo y usa datos de ejemplo; no es una pantalla autenticada. Falta confirmar la fecha de defensa. La consigna requiere además demo de ambas aplicaciones, cuentas de acceso por roles y validación del tutor: esos puntos no se declaran cumplidos sin evidencia.
+
 
 
