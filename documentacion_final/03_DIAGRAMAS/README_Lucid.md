@@ -9,7 +9,7 @@ Los identificadores de tabla y campo se conservan como están en la base de dato
 
 Otros diagramas Lucid:
 
-- [Casos de uso](https://lucid.app/lucidchart/e96eefb3-3802-4acd-b6ef-fa5ca604a23b/edit?referringApp=chatgpt)
+- [Casos de uso (alcance real web, API y Android)](https://lucid.app/lucidchart/8685ba31-2985-4b88-a1c6-2944802aba16/edit?referringApp=chatgpt) — creado con actores y operaciones contrastados con la implementación. La app Android inicia sesión y consulta; no emite facturas. El diagrama anterior [queda como referencia histórica](https://lucid.app/lucidchart/e96eefb3-3802-4acd-b6ef-fa5ca604a23b/edit?referringApp=chatgpt).
 - [Clases conceptuales](https://lucid.app/lucidchart/e12f5028-52ec-46f9-a5e0-e7c092377dfb/edit?referringApp=chatgpt)
 - [Arquitectura](https://lucid.app/lucidchart/e95391ca-51bd-4768-853c-1e1026999949/edit?referringApp=chatgpt)
 - [Componentes](https://lucid.app/lucidchart/f18479e3-031a-4ec1-bc26-46be0a0a425c/edit?referringApp=chatgpt)
