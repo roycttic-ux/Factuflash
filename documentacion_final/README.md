@@ -24,7 +24,7 @@ La ejecución 22 de `main` compiló la app, pasó las pruebas unitarias y lint y
 
 ## Validación automática
 
-- **Web y API:** [ejecución 1](https://github.com/roycttic-ux/Factuflash/actions/runs/47354622980). Pasó 108 pruebas de Laravel y compiló la interfaz para producción.
+- **Web y API:** [ejecución 1](https://github.com/roycttic-ux/Factuflash/actions/runs/47355406721). Pasó 108 pruebas de Laravel, compiló la interfaz para producción y ejecutó el seeder de demostración local.
 - **Android:** [ejecución 22](https://github.com/roycttic-ux/FactuFlashMovil/actions/runs/47352403559). Compiló la app, pasó pruebas unitarias y lint, comprobó login/API y generó el APK actualizado. La interfaz móvil aún requiere una prueba manual.
 
 ## Diagramas editables en Lucid
