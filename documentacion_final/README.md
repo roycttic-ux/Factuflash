@@ -13,7 +13,7 @@ El APK se obtiene desde la ejecución 24 de GitHub Actions (artefacto 1585265810
 
 ## Documento único
 
-- [FactuFlash_Proyecto_Final.pdf](FactuFlash_Proyecto_Final.pdf) — borrador integral con consigna, entregables, diagramas y estado de verificación. Los puntos pendientes y las pruebas no ejecutadas aparecen identificados. Hay que regenerarlo con el DER actualizado y revisar la copia resultante antes de enviarla.
+- [FactuFlash_Proyecto_Final.pdf](FactuFlash_Proyecto_Final.pdf) — borrador generado con fuentes Markdown de portada, propuesta, arquitectura, guía de exposición, cronograma y estados de verificación. No contiene las imágenes Lucid actuales; falta regenerarlo e inspeccionar la versión nueva antes de entregarlo.
 
 ## Documentos del final
 
@@ -30,7 +30,7 @@ El APK se obtiene desde la ejecución 24 de GitHub Actions (artefacto 1585265810
 - [Análisis FODA](02_CORREGIDOS/Analisis_FODA_FactuFlash.md)
 - [Manual de instalación](02_CORREGIDOS/Manual_de_Instalacion_FactuFlash.md)
 - [Estado de la documentación y diagramas](03_DIAGRAMAS/Estado_Documentacion_Diagramas.md)
-- [Fuentes LaTeX y borradores previos](04_PDF_FINAL_BORRADOR/), compilados y revisados visualmente; conserva pendientes de prueba y aprobación.
+- [Fuente LaTeX y borradores anteriores](04_PDF_FINAL_BORRADOR/). `main.tex` compila en el editor de Codex, pero no es la fuente del PDF publicado ni lo actualiza.
 
 ## Criterio de revisión
 
