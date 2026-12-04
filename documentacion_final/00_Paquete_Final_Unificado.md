@@ -21,7 +21,7 @@
 - `01_ORIGINALES/`: propuestas y presentaciones originales, conservadas como referencia.
 - `02_CORREGIDOS/`: matriz oficial, requisitos separados web/Android, casos de uso, manuales, FODA, SCAMPER, investigación de usuarios, factibilidad y seguridad.
 - `03_DIAGRAMAS/`: diagramas editables, anexos y cronogramas. La cronología de junio a diciembre muestra hitos verificables y marca como faltante el período sin commits identificables.
-- `04_PDF_FINAL_BORRADOR/`: fuentes LaTeX y compilación de trabajo. El PDF compilado incluye los anexos preparados y se revisó visualmente; sigue siendo borrador mientras falten pruebas de aceptación, evidencias institucionales y aprobación del tutor.
+- `04_PDF_FINAL_BORRADOR/`: fuentes LaTeX y compilación de trabajo. El PDF publicado necesita regenerarse para incluir el DER actualizado y revisar otra vez sus páginas; sigue siendo borrador mientras falten pruebas de aceptación, evidencias institucionales y aprobación del tutor.
 - `Guia_Estudio_y_Defensa_FactuFlash.md`: guía de estudio oral y técnica.
 - `Android_Estado_Verificado.md`: funciones comprobadas, límites y APK móvil.
 - `Guion_Videos_Demo_y_Comercial.md`: texto de apoyo para grabaciones todavía pendientes.
