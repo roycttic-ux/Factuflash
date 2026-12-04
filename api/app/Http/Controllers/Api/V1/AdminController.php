@@ -15,7 +15,7 @@ class AdminController extends Controller
     public function users(Request $request)
     {
         // Check if the current user is an admin or the owner
-        if ($request->user()->role !== 'admin' && $request->user()->email !== 'admin@factuflash.com') {
+        if ($request->user()->role !== 'admin') {
             return response()->json(['message' => 'Unauthorized. Admin role required.'], 403);
         }
 
@@ -40,7 +40,7 @@ class AdminController extends Controller
 
     public function deleteUser($id)
     {
-        if (auth()->user()->role !== 'admin' && auth()->user()->email !== 'admin@factuflash.com') {
+        if (auth()->user()->role !== 'admin') {
             return response()->json(['message' => 'Unauthorized.'], 403);
         }
 
@@ -57,7 +57,7 @@ class AdminController extends Controller
 
     public function activateSubscription($id, Request $request)
     {
-        if ($request->user()->role !== 'admin' && $request->user()->email !== 'admin@factuflash.com') {
+        if ($request->user()->role !== 'admin') {
             return response()->json(['message' => 'Unauthorized.'], 403);
         }
 
