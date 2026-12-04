@@ -11,15 +11,16 @@
 - [Guía para la exposición](./02_Guia_de_Exposicion.md).
 - [Estado de verificación y pendientes](./03_Estado_de_Verificacion.md).
 - [Estado técnico de Android](./04_Estado_Tecnico_Android.md).
-- [README técnico de Android](https://github.com/roycttic-ux/FactuFlashMovil/blob/main/README.md).
+- [README técnico de Android](https://github.com/roycttic-ux/FactuFlashMovil/blob/fix/android-turnstile-login/README.md).
 
 ## Repositorios y APK
 
 - **Web y API:** [roycttic-ux/Factuflash](https://github.com/roycttic-ux/Factuflash).
 - **Android:** [roycttic-ux/FactuFlashMovil](https://github.com/roycttic-ux/FactuFlashMovil).
-- **APK de evaluación en español:** [descarga directa]( https://raw.githubusercontent.com/roycttic-ux/FactuFlashMovil/main/releases/FactuFlash-Movil-debug-es-2026-12-04.apk ) · [commit que la publica](https://github.com/roycttic-ux/FactuFlashMovil/commit/c691558). SHA-256: `1bd8beb11c5eed1b1dd2120bf2b332028c8e6feaf420e3f837a152d215f71663`.
+- **APK publicado en `main`:** [descarga](https://raw.githubusercontent.com/roycttic-ux/FactuFlashMovil/main/releases/FactuFlash-Movil-debug-es-2026-12-04.apk). Es anterior al cambio de acceso con Turnstile.
+- **APK actualizado de la rama móvil:** [ejecución 21 y artefacto descargable](https://github.com/roycttic-ux/FactuFlashMovil/actions/runs/47349464056). El artefacto incluye el APK y los informes de compilación; vence el 3 de enero de 2027.
 
-El APK es una compilación de depuración para evaluación, no una versión de tienda ni una distribución firmada. Gradle completó compilación, pruebas unitarias y lint. La descarga coincide con la copia local; falta instalarla y probarla en un teléfono o emulador.
+El CI de esa rama compiló la app, pasó pruebas unitarias y lint y comprobó el login y las consultas de la API con una cuenta ficticia y una base SQLite temporal. El APK aún no se instaló ni probó visualmente en un dispositivo.
 
 ## Diagramas editables en Lucid
 
