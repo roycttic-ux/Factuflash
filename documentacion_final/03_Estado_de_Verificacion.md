@@ -13,6 +13,7 @@
 - El flujo del logo de empresa guarda archivos en `api/storage/app/public/logos/`.
 - Docker Compose declara MySQL, API, Nginx y un servicio de tareas programadas; los volúmenes persistentes se llaman `db_data` y `api_storage`.
 - Los diagramas enlazados en el índice están en Lucid. El modelo ER y el de clases se describen como conceptuales.
+- Los README de la raíz, API y frontend, la propuesta técnica y la guía de despliegue se actualizaron en español según la configuración actual. Vite usa un proxy local de `/api` hacia `http://localhost:8000`.
 
 ## Despliegue web
 
