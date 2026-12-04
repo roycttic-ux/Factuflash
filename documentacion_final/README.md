@@ -1,12 +1,8 @@
-# Documentación de FactuFlash
-
-Carpeta de documentación del repositorio web. La app Android se entrega en otro repositorio y debe tener su propia documentación técnica.
-
 ## Documentos de esta carpeta
 
-- [Arquitectura del sistema web](./01_Arquitectura_Web.md): tecnologías verificadas, flujo entre navegador/API/base, almacenamiento de imágenes e infraestructura Docker.
-- [Guía para la exposición](./02_Guia_de_Exposicion.md): repaso de los diagramas, recorrido funcional y preguntas frecuentes.
-- [Estado de verificación](./03_Estado_de_Verificacion.md): evidencia del repo web, estado del despliegue y puntos que faltan comprobar.
+- [Propuesta e informe técnico actualizado](../Propuesta_Sistema_Facturacion.md): funciones y límites contrastados con el código.
+- [Guía de despliegue web](../GUIA_DESPLIEGUE.md): servicios Docker y puesta en marcha.
+- [README del proyecto](../README.md): instalación local y preparación de cuenta de evaluación.
 
 ## Diagramas editables
 
