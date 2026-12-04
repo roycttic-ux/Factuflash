@@ -38,7 +38,7 @@ El script se conecta como `ubuntu` y utiliza la carpeta `/home/ubuntu/sistemafac
 
 El flujo actual de `.github/workflows/deploy.yml` es distinto del script de Windows: copia el repositorio a `/var/www/factuflash` y después instala dependencias, ejecuta migraciones y compila la interfaz. Usa los secretos `VPS_HOST` y `VPS_PASSWORD`. No llama a `deploy_release.sh` ni publica con Docker Compose.
 
-Las ejecuciones revisadas fallaron durante la transferencia SCP porque GitHub Actions no recibió una clave SSH ni una contraseña. El paso de instalación no llegó a ejecutarse. Por lo tanto, este flujo no confirma una publicación y todavía no está unificado con el procedimiento de Docker usado por el script local.
+La ejecución más reciente, [run 32](https://github.com/roycttic-ux/Factuflash/actions/runs/47355698311), falló durante la transferencia SCP porque GitHub Actions no recibió una clave SSH ni una contraseña. El paso de instalación no llegó a ejecutarse. Por lo tanto, este flujo no confirma una publicación y todavía no está unificado con el procedimiento de Docker usado por el script local.
 
 Cambiar ese flujo para que ejecute el despliegue Docker tendría efectos en el servidor cada vez que se publique código: construiría imágenes y ejecutaría migraciones. Antes de activarlo hay que confirmar los datos de conexión y que el servidor ya tenga la instalación, variables y certificados necesarios.
 
