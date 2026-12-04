@@ -22,6 +22,10 @@ La API de GitHub no muestra despliegues registrados para este repositorio. Eso n
 
 Por eso, el código está en GitHub, pero esta ejecución no demuestra que el sistema esté desplegado ni que la aplicación web funcione en producción. Hace falta configurar correctamente la autenticación SSH del servidor en el entorno de GitHub y volver a validar el despliegue. No se deben escribir esas claves en el repositorio.
 
+## Repositorio histórico con nombre parecido
+
+También aparece públicamente `IIulixesII/Tp_Facturacion`. Su README describe otro sistema PHP de facturación de luz, con módulos de clientes, caja, soporte y turnos. No es el repo Android y no se debe mezclar con FactuFlash sin que la consigna lo pida explícitamente.
+
 ## Pendiente de comprobar para cerrar la entrega
 
 - **Consigna oficial:** leer el PDF “Lista de entregables” y comparar cada punto con el contenido final. El archivo local no pudo abrirse desde esta sesión y la búsqueda pública por su nombre no encontró una copia.
