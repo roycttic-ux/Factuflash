@@ -1,26 +1,63 @@
 <?php
 
-namespace Database\Seeders;
+namespace Database\\Seeders;
 
-use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
-use Illuminate\Database\Seeder;
+use App\\Models\\User;
+use Illuminate\\Database\\Console\\Seeds\\WithoutModelEvents;
+use Illuminate\\Database\\Seeder;
+use RuntimeException;
 
 class DatabaseSeeder extends Seeder
 {
     use WithoutModelEvents;
 
     /**
-     * Seed the application's database.
+     * Crea cuentas ficticias solo para desarrollo y pruebas automatizadas.
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        $environment = app()->environment();
+        if (! in_array($environment, ['local', 'testing'], true)) {
+            return;
+        }
 
-        User::factory()->create([
-            'name' => 'Usuario de prueba local',
-            'email' => 'test@example.com',
-            'role' => 'owner',
-        ]);
+        $password = env('FACTUFLASH_DEMO_PASSWORD');
+        if ($environment === 'local' && (! is_string($password) || $password === '')) {
+            throw new RuntimeException(
+                'Definí FACTUFLASH_DEMO_PASSWORD en el .env local antes de ejecutar los seeders.'
+            );
+        }
+        $password = is_string($password) && $password !== '' ? $password : 'password';
+
+        $common = [
+            'password' => $password,
+            'plan_status' => 'active',
+            'paid_until' => now()->addMonth(),
+        ];
+
+        $owner = User::query()->firstOrCreate(
+            ['email' => 'test@example.com'],
+            $common + ['name' => 'Usuario de prueba local', 'role' => 'owner'],
+        );
+
+        User::query()->firstOrCreate(
+            ['email' => 'admin@example.test'],
+            $common + ['name' => 'Administración de prueba', 'role' => 'admin'],
+        );
+
+        User::query()->firstOrCreate(
+            ['email' => 'cajero@example.test'],
+            $common + [
+                'name' => 'Cajero de prueba',
+                'role' => 'cashier',
+                'owner_id' => $owner->id,
+                'cash_register_name' => 'Caja de prueba',
+            ],
+        );
+
+        User::query()->firstOrCreate(
+            ['email' => 'usuario@example.test'],
+            $common + ['name' => 'Usuario general de prueba', 'role' => 'user'],
+        );
     }
 }
