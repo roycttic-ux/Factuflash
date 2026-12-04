@@ -13,7 +13,7 @@
 3. Leé `Guia_Estudio_y_Defensa_FactuFlash.md` para estudiar la arquitectura, los diagramas, el almacenamiento de fotos y las preguntas de exposición.
 4. Leé `Android_Estado_Verificado.md` para el alcance y la descarga de la app móvil.
 5. Si vas a grabar la demo o el video comercial, usá `Guion_Videos_Demo_y_Comercial.md`; el guion no reemplaza la grabación ni la prueba.
-5. Conservá `01_ORIGINALES/` sin cambios y usá las versiones de `02_CORREGIDOS/` para la entrega.
+6. Conservá `01_ORIGINALES/` sin cambios y usá las versiones de `02_CORREGIDOS/` para la entrega.
 
 ## Archivos principales
 
@@ -24,6 +24,7 @@
 - `04_PDF_FINAL_BORRADOR/`: fuentes LaTeX y compilación de trabajo. El PDF compilado incluye los anexos preparados y se revisó visualmente; sigue siendo borrador mientras falten pruebas de aceptación, evidencias institucionales y aprobación del tutor.
 - `Guia_Estudio_y_Defensa_FactuFlash.md`: guía de estudio oral y técnica.
 - `Android_Estado_Verificado.md`: funciones comprobadas, límites y APK móvil.
+- `Guion_Videos_Demo_y_Comercial.md`: texto de apoyo para grabaciones todavía pendientes.
 - `05_Cuentas_Prueba_Locales.md`: datos de las cuentas locales de prueba; no compartir ni publicar como acceso de producción.
 
 ## Hechos técnicos confirmados
