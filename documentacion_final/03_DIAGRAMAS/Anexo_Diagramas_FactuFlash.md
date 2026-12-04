@@ -6,7 +6,7 @@
 
 ## 1. Casos de uso
 
-La web incluye acceso, panel, productos y stock, clientes, facturas, exportaciones, cajas y configuración según rol. Android permite consultar panel, productos, clientes y facturas. La app móvil no emite ni modifica facturas. ARCA/WSFE, Mercado Pago y el servicio de inflación se muestran como integraciones; la emisión fiscal productiva requiere validación externa.
+La web incluye acceso, panel, productos y stock, clientes, facturas, exportaciones, cajas, configuración y administración de usuarios según rol. El ajuste de precios por índice de inflación consulta ArgentinaDatos y requiere revisión y confirmación de la persona. Android permite consultar panel, productos, clientes y facturas. La app móvil no emite ni modifica facturas. ARCA/WSFE, Mercado Pago y el servicio de inflación se muestran como integraciones; la emisión fiscal productiva requiere validación externa.
 
 Diagrama de casos de uso en Lucid: [abrir modelo editable](https://lucid.app/lucidchart/8685ba31-2985-4b88-a1c6-2944802aba16/edit?referringApp=chatgpt). Incluye usuario del comercio, administrador, usuario móvil, Mercado Pago y ARCA/WSFE. Android inicia sesión y consulta; no crea ni modifica facturas. El archivo `.drawio` local es una versión de trabajo aparte.
 
