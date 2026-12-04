@@ -5,7 +5,7 @@ La consigna incluye modelos y documentación de prueba. Las fuentes editables se
 ## Preparados
 
 - Diagrama de casos de uso.
-- Modelo ER conceptual cotejado con modelos/migraciones principales.
+- Modelo ER parcial alineado con las migraciones principales; las entidades accesorias quedan fuera del dibujo.
 - Diagrama de clases conceptual.
 - Arquitectura y componentes.
 - Cronograma histórico estimado de seis meses y planificación relativa de 15 días.
