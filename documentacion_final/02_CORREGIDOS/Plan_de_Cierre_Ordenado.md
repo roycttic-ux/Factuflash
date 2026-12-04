@@ -31,6 +31,7 @@ Compilar no demuestra que todos los flujos estén probados.
 ## 4. Diagramas y presentación
 
 - Revisar los prototipos web/móvil, el inventario de interfaces API y el diagrama de clases de diseño que ya se prepararon como borradores.
+- Usar `Guion_Videos_Demo_y_Comercial.md` para grabar los dos videos; confirmar primero la cuenta y el recorrido que se mostrarán.
 - Revisar ER, componentes y arquitectura contra migraciones y configuración.
 - Sustentar el cronograma con registros fechados o mantenerlo rotulado como estimado.
 - Ajustar exposición y guion para distinguir funciones implementadas de ideas futuras.
@@ -47,7 +48,7 @@ Compilar no demuestra que todos los flujos estén probados.
 
 El PDF único con anexos está compilado y revisado visualmente. Hacer la revisión final, enviarlo al tutor y seguir el procedimiento institucional para coordinar la defensa.
 
-La matriz coteja tanto la consigna Da Vinci 2025.05 como la lista de relevamiento 2026-02. Esta última agrega entregables de seguimiento: video comercial, registros de los dos parciales y simulacro; no se localizaron evidencias de esos puntos en la carpeta.
+La matriz coteja tanto la consigna Da Vinci 2025.05 como la lista de relevamiento 2026-02. El guion para los videos está preparado, pero faltan las grabaciones; tampoco se localizaron registros de los dos parciales ni del simulacro.
 
 ## Estado actual
 
