@@ -14,4 +14,4 @@ Otros diagramas Lucid:
 - [Arquitectura](https://lucid.app/lucidchart/e95391ca-51bd-4768-853c-1e1026999949/edit?referringApp=chatgpt)
 - [Componentes](https://lucid.app/lucidchart/f18479e3-031a-4ec1-bc26-46be0a0a425c/edit?referringApp=chatgpt)
 
-Antes de exponerlos, comparar los diagramas de casos de uso, clases, arquitectura y componentes con la implementación actual y con las notas de alcance de Estado_Documentacion_Diagramas.md. Las variantes locales, wireframes, interfaces y cronogramas se enumeran en LEER_PRIMERO_Version_Desde_Cero.md.
+El diagrama nuevo de casos de uso se cotejó con el alcance implementado. Los modelos de clases, arquitectura y componentes conservan carácter conceptual o de diseño y deben explicarse con las aclaraciones de Estado_Documentacion_Diagramas.md. Las variantes locales, wireframes, interfaces y cronogramas se enumeran en LEER_PRIMERO_Version_Desde_Cero.md.
