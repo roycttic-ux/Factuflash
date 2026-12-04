@@ -1,11 +1,17 @@
 # Diagramas de FactuFlash en Lucid
 
-Estos cinco documentos Lucid pueden abrirse y editarse en línea. Las versiones actuales de arquitectura y componentes se regeneraron en Lucid el 4/12/2026 para incluir MySQL 8.0, Nginx, PHP-FPM y almacenamiento persistente. Los archivos `.drawio` son editables por separado y no todos tienen el mismo contenido que Lucid. El DER `.drawio` se acaba de alinear con las tablas y claves principales; el documento ER de Lucid conserva la versión conceptual anterior y todavía debe sincronizarse. Casos de uso y clases también siguen en sus documentos Lucid previos.
+En Lucid están los modelos que conviene usar como referencia actual. Los dos diagramas ER se generaron desde las migraciones revisadas de la API y están divididos para que se lean mejor:
+
+- [ER de facturación: usuarios, productos, destinatarios, facturas, renglones, pagos y terminales](https://lucid.app/lucidchart/c6c3d0ab-9474-4246-b540-90dbf4d6fac5/edit?referringApp=chatgpt)
+- [ER de configuración, suscripciones y envíos fiscales](https://lucid.app/lucidchart/a201228c-ff6d-46c7-a182-af5c6f005b00/edit?referringApp=chatgpt)
+
+Los identificadores de tabla y campo se conservan como están en la base de datos; las descripciones se presentan en español. El ER anterior [sigue disponible como versión conceptual histórica](https://lucid.app/lucidchart/c5b78f5f-0a4f-44fa-abd3-2ac1d89fb2e3/edit?referringApp=chatgpt), pero no representa el esquema vigente. Los archivos draw.io locales son editables aparte y pueden diferir de estos modelos.
+
+Otros diagramas Lucid:
 
 - [Casos de uso](https://lucid.app/lucidchart/e96eefb3-3802-4acd-b6ef-fa5ca604a23b/edit?referringApp=chatgpt)
-- [Modelo ER conceptual — versión anterior, pendiente de sincronizar](https://lucid.app/lucidchart/c5b78f5f-0a4f-44fa-abd3-2ac1d89fb2e3/edit?referringApp=chatgpt)
 - [Clases conceptuales](https://lucid.app/lucidchart/e12f5028-52ec-46f9-a5e0-e7c092377dfb/edit?referringApp=chatgpt)
 - [Arquitectura](https://lucid.app/lucidchart/e95391ca-51bd-4768-853c-1e1026999949/edit?referringApp=chatgpt)
 - [Componentes](https://lucid.app/lucidchart/f18479e3-031a-4ec1-bc26-46be0a0a425c/edit?referringApp=chatgpt)
 
-Las variantes locales corregidas, los wireframes y las interfaces están listados en `LEER_PRIMERO_Version_Desde_Cero.md`. Para importar, abrir Lucidchart y elegir **Nuevo → Importar** con el archivo `.drawio`; después verificar textos, conectores y acceso de edición.
+Antes de exponerlos, comparar los diagramas de casos de uso, clases, arquitectura y componentes con la implementación actual y con las notas de alcance de Estado_Documentacion_Diagramas.md. Las variantes locales, wireframes, interfaces y cronogramas se enumeran en LEER_PRIMERO_Version_Desde_Cero.md.
