@@ -1,0 +1,344 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{Arial}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{booktabs,longtable,tabularx,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{pdflscape}
+\usepackage{fancyhdr}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric,fit,calc}
+\definecolor{navy}{HTML}{16324F}
+\definecolor{blue}{HTML}{3C78D8}
+\definecolor{teal}{HTML}{2A9D8F}
+\definecolor{pale}{HTML}{EFF5FB}
+\definecolor{amber}{HTML}{FFF2CC}
+\definecolor{redp}{HTML}{F8CECC}
+\hypersetup{colorlinks=true,linkcolor=navy,urlcolor=blue}
+\pagestyle{fancy}\fancyhf{}\lhead{FactuFlash}\rhead{Documentación final - borrador}\cfoot{\thepage}
+\setlength{\headheight}{14pt}
+\newcommand{\pendiente}{\textbf{[PENDIENTE DE COMPLETAR]}}
+\newcommand{\dato}[1]{\textbf{#1}}
+\begin{document}
+\shorthandoff{<>}
+\begin{titlepage}
+\centering
+\vspace*{1.3cm}
+{\Large Escuela Da Vinci\par}
+\vspace{0.45cm}
+\colorbox{navy}{\includegraphics[height=1.0cm]{assets/factuflash-logo.png}}\\[0.4cm]\includegraphics[width=3.5cm]{assets/davinci-logo.png}
+\vspace{0.65cm}
+{\Huge\bfseries FactuFlash\par}
+\vspace{0.35cm}
+{\Large Sistema web de facturación y aplicación Android de consulta\par}
+\vspace{0.45cm}
+\includegraphics[width=12.8cm]{assets/captura_landing_web_2026-12-04.png}\par
+{\footnotesize Captura de la landing local. El panel ilustrado contiene datos de ejemplo; no es una pantalla autenticada.\par}
+\vspace{0.55cm}
+{\large Proyecto final - Analista de Sistemas\par}
+\vspace{0.75cm}
+\begin{tabular}{rl}
+Alumno: & Ulises Roig\\
+Correo institucional: & ulises.roig@davinci.edu.ar\\
+Integrantes adicionales: & No hay; proyecto individual\\
+Fecha de presentación: & Diciembre de 2026 (día a confirmar)\\
+Versión del documento: & Borrador al 4 de diciembre de 2026
+\end{tabular}
+\vfill
+\fcolorbox{amber}{amber}{\parbox{0.8\textwidth}{\centering\textbf{BORRADOR PARA REVISIÓN}\\Este archivo reúne los entregables y señala datos/evidencias pendientes. No presentarlo como entrega final hasta completar los campos marcados.}}
+\vspace{1cm}
+\end{titlepage}
+
+\tableofcontents\newpage
+\section{Acta del proyecto}
+\subsection{Audiencia y uso previsto}
+FactuFlash está dirigido a pequeños comercios y emprendimientos que necesitan organizar productos, clientes, stock y facturación desde una interfaz web. La aplicación Android acompaña la consulta de panel, productos, clientes y facturas desde un teléfono.
+
+\subsection{Objetivo}
+Desarrollar un sistema que centralice la información operativa y permita consultar indicadores, administrar datos comerciales y generar/consultar comprobantes dentro del alcance implementado.
+
+\subsection{Alcance funcional}
+El sistema web ofrece autenticación, panel de indicadores, productos y stock, clientes, facturas, exportaciones, cajas/configuración, suscripciones e integraciones. La APK Android está documentada como cliente de consulta. La integración de inflación se consulta desde la vista web de productos y requiere que el usuario confirme el ajuste de precios.
+
+\subsection{Límites conocidos}
+\begin{itemize}[leftmargin=*]
+\item La APK es de consulta; no se le atribuye la emisión, edición ni eliminación de facturas.
+\item Las pruebas automatizadas conocidas para WSFE simulan la respuesta fiscal. La validación productiva real ante ARCA queda pendiente de evidencia.
+\item Consultar el índice de inflación y confirmar un ajuste no equivale a conversión automática de moneda.
+\item MySQL 8.0 está declarado en Docker Compose. La URL pública y el estado real del despliegue deben comprobarse desde una sesión limpia.
+\end{itemize}
+
+\subsection{Tecnologías verificadas}
+{\small\setlength{\tabcolsep}{3pt}\begin{tabularx}{0.94\textwidth}{p{2.7cm}X}
+\toprule
+Capa & Tecnología / responsabilidad\\\midrule
+Web & Vue 3, TypeScript y Vite\\
+API & Laravel 12, PHP y autenticación con Sanctum\\
+Android & Java, Retrofit y Gson; consultas a la API\\
+Pagos & Integración de Mercado Pago para suscripciones\\
+Fiscal & Integración ARCA/WSFE; homologación/producción debe documentarse con evidencia\\
+Inflación & Servicio externo consultado desde la interfaz web; confirmación del ajuste por el usuario\\
+Base de datos & MySQL 8.0 configurado en Docker Compose\\
+\bottomrule
+\end{tabularx}}
+
+\subsection{Mercado y necesidad}
+El material exploratorio registra cinco respuestas de encuesta: cuatro personas indicaron no usar facturación electrónica y una respondió que sí. Las edades registradas fueron 18, 23, 25, 25 y 48 años. La muestra es pequeña y no permite generalizar al mercado. Los rubros y la entrevista aparecen inconsistentes entre borradores; deben verificarse antes de presentar conclusiones. Los montos de disposición de pago son respuestas abiertas y no comparables.
+
+\subsection{Equipo y roles}
+Responsable del proyecto individual: Ulises Roig. Está a cargo del análisis, diseño, desarrollo y documentación. La ejecución de pruebas y su evidencia siguen pendientes; no se presentan como realizadas.
+\input{comparacion.tex}
+
+\section{Requisitos funcionales}
+\subsection{Sistema web}
+\begin{enumerate}[leftmargin=*]
+\item El sistema debe permitir registro, inicio y cierre de sesión.
+\item El usuario debe consultar indicadores del negocio en el panel.
+\item El usuario debe crear, consultar, editar y eliminar productos y revisar alertas de bajo stock.
+\item El usuario debe aplicar un ajuste porcentual a costos/precios solo después de revisar y confirmar el cambio.
+\item El usuario debe gestionar clientes y consultar datos del padrón cuando el servicio esté disponible.
+\item El usuario debe crear y consultar facturas dentro del sistema.
+\item El sistema debe permitir descargar la representación PDF y exportar información a Excel/ZIP cuando corresponda.
+\item El sistema debe ofrecer configuración, gestión de cajas y recursos de administración según permisos.
+\item El sistema debe mostrar el estado de la suscripción y gestionar el flujo de cobro integrado.
+\item La emisión productiva ante ARCA debe considerarse validada solo con evidencia de homologación y autorización real pertinente.
+\end{enumerate}
+\subsection{Aplicación Android}
+\begin{enumerate}[leftmargin=*]
+\item La aplicación debe permitir autenticarse contra la API.
+\item La aplicación debe mostrar consultas del panel, productos, clientes y facturas.
+\item La aplicación debe informar errores de conexión/autorización de forma controlada.
+\item La aplicación no se describe como canal para alta, edición o baja de facturas.
+\end{enumerate}
+
+\section{Casos de uso}
+\small\begin{longtable}{p{1.2cm}p{2.8cm}p{2.2cm}p{7.8cm}}
+\toprule ID & Caso & Actor & Flujo resumido / resultado\\\midrule
+CU-01 & Iniciar sesión & Usuario & Ingresa credenciales; la API valida y habilita la sesión. Ante rechazo, informa error y no habilita acceso.\\
+CU-02 & Consultar panel & Usuario & Abre panel; consulta métricas de la cuenta; visualiza datos o estado vacío.\\
+CU-03 & Gestionar productos & Usuario & Crea, consulta, modifica o elimina productos; puede revisar stock bajo.\\
+CU-04 & Ajustar por inflación & Usuario & Consulta índice, revisa porcentaje/resumen y confirma; sin confirmación no se aplica.\\
+CU-05 & Gestionar clientes & Usuario & Mantiene datos de clientes; consulta padrón si aplica y el servicio responde.\\
+CU-06 & Crear factura en sistema & Usuario & Selecciona cliente y renglones válidos; la API valida y registra. Esto no prueba autorización productiva ARCA.\\
+CU-07 & Ver o descargar factura & Usuario & Abre una factura existente y descarga PDF si está disponible.\\
+CU-08 & Exportar información & Usuario & Solicita Excel/ZIP con filtros; recibe archivo o error controlado.\\
+CU-09 & Consultar desde Android & Usuario móvil & Se autentica y consulta panel, productos, clientes y facturas.\\
+CU-10 & Administrar caja/configuración & Usuario habilitado & Consulta o modifica opciones permitidas según rol.\\
+CU-11 & Gestionar suscripción & Usuario /\ administrador & Consulta plan o estado y sigue flujo de pago; refleja pendiente, rechazo o aprobación.\\
+CU-12 & Configurar integración fiscal & Usuario habilitado & Configura datos permitidos y ejecuta validación disponible; conserva errores/respuestas.\\
+\bottomrule
+\end{longtable}\normalsize
+\subsection{Diagrama de casos de uso}
+\begin{center}
+\begin{tikzpicture}[font=\scriptsize,>=Stealth,actor/.style={draw,circle,minimum size=7mm},uc/.style={draw,ellipse,fill=pale,minimum width=70mm,minimum height=7mm,align=center},sys/.style={draw=navy,rounded corners,inner sep=4mm}]
+\node[actor] (u) at (0,0) {}; \node[above=1mm of u]{Usuario};
+\node[actor] (a) at (10.8,-3.4) {}; \node[below=1mm of a]{Administrador};
+\node[uc] (login) at (5.2,3.0){Iniciar sesión};
+\node[uc] (dash) at (5.2,2.1){Consultar panel};
+\node[uc] (prod) at (5.2,1.2){Gestionar productos y stock};
+\node[uc] (cust) at (5.2,0.3){Gestionar clientes};
+\node[uc] (inv) at (5.2,-0.6){Crear y consultar facturas};
+\node[uc] (export) at (5.2,-1.5){Exportar información};
+\node[uc] (mobile) at (5.2,-2.4){Consultar desde Android};
+\node[uc] (admin) at (5.2,-3.4){Administrar configuración y cuentas};
+\node[sys,fit=(login)(dash)(prod)(cust)(inv)(export)(mobile)(admin),label={[font=\bfseries]above:FactuFlash}] (box) {};
+\foreach \n in {login,dash,prod,cust,inv,export,mobile}{\draw (u)--(\n.west);}
+\draw (a)--(admin.east);
+\end{tikzpicture}
+\end{center}
+
+\section{Casos de prueba}
+Los casos siguientes describen recorridos manuales de aceptación, que no se declaran ejecutados. La evidencia automatizada de CI se informa por separado. Registrar resultado, fecha y evidencia de cada recorrido manual antes de la entrega.
+\begin{longtable}{p{1.4cm}p{2cm}p{2.8cm}p{6cm}p{1.8cm}}
+\toprule ID & Módulo & Acción & Resultado esperado & Estado\\
+\midrule
+\endfirsthead
+\toprule ID & Módulo & Acción & Resultado esperado & Estado\\
+\midrule
+\endhead
+\midrule
+\multicolumn{5}{r}{Continúa en la página siguiente}\\
+\endfoot
+\bottomrule
+\endlastfoot
+CP-01 & Acceso web & Login válido & Acceso autorizado y apertura del panel. & Pendiente\\
+CP-02 & Acceso web & Abrir ruta privada sin sesión & Redirección al acceso o respuesta no autorizada. & Pendiente\\
+CP-03 & Productos & Crear producto válido y listarlo & Producto guardado y visible con los datos ingresados. & Pendiente\\
+CP-04 & Stock & Cambiar existencia de un producto & La existencia actualizada se refleja en el listado. & Pendiente\\
+CP-05 & Clientes & Crear cliente y consultar padrón si aplica & Cliente guardado; servicio externo responde o presenta error controlado. & Pendiente\\
+CP-06 & Facturación & Crear factura con renglones válidos & Factura registrada y total consistente con su detalle. & Pendiente\\
+CP-07 & Factura PDF & Descargar PDF de factura existente & El archivo abre y corresponde a la factura seleccionada. & Pendiente\\
+CP-08 & Exportar datos & Solicitar Excel y ZIP & Archivo generado según período y filtro seleccionados. & Pendiente\\
+CP-09 & Panel & Abrir panel con datos cargados & Indicadores cargan o muestran estado vacío sin romper la pantalla. & Pendiente\\
+CP-10 & Inflación & Consultar, cancelar y confirmar ajuste & Cancelar no modifica; confirmar aplica el valor esperado. & Pendiente\\
+CP-11 & Android & Iniciar sesión y consultar cuatro módulos & La app muestra datos; este caso no prueba emisión móvil. & Pendiente\\
+CP-12 & Suscripción & Probar flujo de suscripción en entorno de prueba & Se informa el estado del proveedor y no se duplica la suscripción. & Pendiente\\
+CP-13 & ARCA homologación & Validar comprobante de prueba & Se conserva respuesta y se manejan aceptación/rechazo de homologación. & Pendiente\\
+CP-14 & ARCA producción & Validar con autorización y credenciales productivas & Existe evidencia de autorización fiscal productiva. & Pendiente; no afirmar aprobado\\
+\bottomrule
+\end{longtable}
+\noindent Android completó en CI una prueba de interfaz automatizada en emulador contra API local/SQLite y Turnstile simulado. No equivale a prueba física ni aceptación contra producción. Los recorridos manuales siguen pendientes.
+
+\section{Modelo entidad--relación}
+\textbf{Modelo conceptual, no esquema físico.} Los nombres de claves y las relaciones deben cotejarse con migraciones. El detalle de factura y su relación con productos se marcan como pendientes de confirmar; caja y suscripciones se omiten hasta comprobar su persistencia.
+\begin{center}
+\begin{tikzpicture}[font=\scriptsize,>=Stealth,ent/.style={draw,rounded corners,fill=pale,minimum width=25mm,minimum height=11mm,align=center},rel/.style={draw=navy,thick}]
+\node[ent] (user) at (0,2){Usuarios\\cuentas};
+\node[ent] (cust) at (4.5,2){Clientes\\datos comerciales};
+\node[ent] (inv) at (9,2){Facturas\\comprobantes};
+\node[ent] (detail) at (13.5,2){Detalle de factura?\\estructura por cotejar};
+\node[ent] (prod) at (4.5,0){Productos\\catálogo y stock};
+\draw[rel] (user)--(cust);
+\draw[rel] (user)--(inv);
+\draw[rel] (cust)--(inv);
+\draw[rel] (inv)--(detail);
+\draw[rel,dashed] (prod)--node[below,sloped]{relación?}(detail);
+\end{tikzpicture}
+\end{center}
+\footnotesize Las cardinalidades se presentan como modelo conceptual y deben verificarse con las migraciones.\normalsize
+
+\section{Diagrama de clases}
+\begin{center}
+\begin{tikzpicture}[font=\small,cls/.style={draw,rounded corners,fill=pale,minimum width=39mm,minimum height=18mm,align=left},line/.style={draw,->,thick}]
+\node[cls] (user) at (0,2){\textbf{Usuario}\\Cuenta y autenticación\\Rol y permisos};
+\node[cls] (product) at (4,3){\textbf{Producto}\\Catálogo y existencia\\Costo y precio};
+\node[cls] (customer) at (4,1){\textbf{Cliente}\\Datos comerciales\\Consulta de padrón};
+\node[cls] (invoice) at (8,2){\textbf{Factura}\\Comprobante y estado\\PDF y exportación};
+\node[cls] (cashier) at (0,-1){\textbf{Caja}\\Punto de venta};
+\node[cls] (plans) at (4,-1){\textbf{Planes de suscripción}\\Configuración\\Mensual, anual y prueba};
+\node[cls] (controller) at (10,-1){\textbf{Controladores API}\\Acceso / Productos / Clientes\\Facturas / Panel / Administración};
+\draw[line,dashed] (user)--(product); \draw[line,dashed] (user)--(customer);
+\draw[line] (customer)--(invoice); \draw[line,dashed] (product)--(invoice);
+\draw[line] (plans)--(controller); \draw[line] (invoice)--(controller);
+\end{tikzpicture}
+\end{center}
+Las líneas discontinuas indican asociaciones pendientes de confirmar en los modelos/migraciones. El diagrama expresa responsabilidades y evita inventar firmas de métodos.
+
+\section{Arquitectura}
+\begin{center}
+\resizebox{0.95\textwidth}{!}{%
+\begin{tikzpicture}[font=\scriptsize,>=Stealth,block/.style={draw,rounded corners,fill=pale,minimum width=38mm,minimum height=13mm,align=center},ext/.style={draw,rounded corners,fill=amber,minimum width=52mm,minimum height=12mm,align=center}]
+\node[block] (web) at (0,4){Sistema web\\Vue 3 / TypeScript / Vite};
+\node[block] (android) at (9.4,4){Aplicación Android\\Java / Retrofit / Gson};
+\node[block] (api) at (4.7,2){API REST Laravel 12\\PHP / Sanctum\\Nginx y PHP-FPM en Docker Compose};
+\node[block] (db) at (0,0){Base de datos\\MySQL 8.0 / volumen db\_data};
+\node[block] (files) at (9.4,0){Archivos públicos\\volumen api\_storage};
+\node[ext] (external) at (4.7,-2){Servicios externos declarados\\Índice desde web; padrón, ARCA/WSFE y Mercado Pago por API};
+\draw[->,thick] (web)--(api);
+\draw[->,thick] (android)--(api);
+\draw[->,thick] (api)--(db);
+\draw[->,thick] (api)--(files);
+\end{tikzpicture}%
+}
+\end{center}
+Los servicios externos se muestran como integración declarada en el código; el índice se consulta desde la web. La conexión productiva con ARCA/WSFE y Mercado Pago no se da por validada. Los archivos y MySQL se declaran en volúmenes Docker; TLS y disponibilidad productiva requieren verificación.
+
+\section{Diagrama de componentes}
+\begin{center}
+\resizebox{0.96\textwidth}{!}{%
+\begin{tikzpicture}[font=\scriptsize,>=Stealth,comp/.style={draw,rounded corners,fill=pale,minimum width=36mm,minimum height=12mm,align=center},group/.style={draw=navy,rounded corners,inner sep=5mm}]
+\node[comp] (ui) at (0,2){Interfaz web\\Acceso, panel y productos};
+\node[comp] (sales) at (0,0){Módulos comerciales\\Clientes, facturas y exportación};
+\node[comp] (mobile) at (0,-2){Aplicación Android\\Consultas mediante Retrofit};
+\node[comp] (routes) at (4.7,2){Rutas de la API\\Autenticación y permisos};
+\node[comp] (ctrl) at (4.7,0){Controladores\\Reglas y validación};
+\node[comp] (services) at (4.7,-2){Servicios\\PDF, exportaciones e integraciones};
+\node[comp] (db) at (9.4,1){Modelos y persistencia\\Base de datos};
+\node[comp] (ext) at (9.4,-1){Servicios externos\\ARCA, pagos y padrón};
+\draw[->] (ui)--(routes); \draw[->] (sales)--(routes); \draw[->] (mobile)--(routes);
+\draw[->] (routes)--(ctrl); \draw[->] (ctrl)--(services); \draw[->] (services)--(db); \draw[->] (services)--(ext);
+\node[group,fit=(ui)(sales),label={[font=\bfseries]above:Cliente web}] {};
+\node[group,fit=(routes)(ctrl)(services),label={[font=\bfseries]above:API Laravel}] {};
+\end{tikzpicture}%
+}
+\end{center}
+
+\section{Cronología y planificación}
+La consigna pide un cronograma de seis meses. El historial disponible no permite asignar tareas a cada mes de junio a octubre de 2026; por eso, se registran los hitos que sí tienen fecha comprobable y se deja el tramo restante como información faltante.
+\begin{center}
+\begin{tabularx}{\textwidth}{p{3.1cm}X}
+\toprule Período & Evidencia verificable \\\midrule
+Junio--octubre de 2026 & No se encontraron commits del repositorio web actual que permitan fechar etapas en este intervalo. La falta de commits no demuestra ausencia de trabajo. \\
+14 de noviembre de 2026 & El repositorio web actual contiene una importación del estado del proyecto en esa fecha; no representa el historial previo completo. \\
+4 de diciembre de 2026 & GitHub Actions verificó la suite web (ejecución 3, 108 pruebas y 430 aserciones) y el proyecto Android (ejecución 24: compilación, pruebas y flujo de interfaz en emulador). \\
+\bottomrule
+\end{tabularx}
+\end{center}
+El antiguo repositorio \texttt{IIulixesII/Tp\_Facturacion} contiene actividad de mayo a junio de 2025 de otro sistema PHP de facturación eléctrica. Se documenta como antecedente separado; no se atribuye a la versión actual de FactuFlash. Las fechas de planificación del cierre deben completarse con la bitácora del alumno y la fecha indicada por la institución.
+
+
+\section{Requisitos no funcionales}
+\begin{longtable}{p{1.5cm}p{4.5cm}p{8cm}}
+\toprule ID & Criterio & Evidencia / estado \\\midrule
+RNF-W01 & Autenticación y permisos & Sanctum y middleware están presentes; falta registrar pruebas por rol. \\
+RNF-W02 & Protección de secretos & Entornos y certificados se excluyen del control de versiones; revisar antes de publicar. \\
+RNF-W03 & Persistencia & Docker declara db\_data y api\_storage; restauración aún no comprobada. \\
+RNF-W04 & HTTPS productivo & Se declara puerto 443; certificados/despliegue requieren revisión. \\
+RNF-W05 & Idioma y navegación & La documentación se entrega en español; completar recorrido de interfaz. \\
+RNF-A01 & Compatibilidad & minSdk 24 (Android 7.0 o superior) verificado. \\
+RNF-A02 & Sesión y fallos de red & Manejo presente en código; falta prueba en dispositivo. \\
+RNF-A03 & Permisos de medios & La app no declara cámara/galería porque no carga fotos. \\
+\bottomrule
+\end{longtable}
+\noindent Los criterios que requieren una prueba dinámica no se informan como aprobados.
+
+\section{Interfaz entre sistemas y almacenamiento}
+La web Vue/TypeScript y el cliente Android Java/Retrofit consumen la API REST Laravel con autenticación Sanctum en rutas privadas. Android consulta panel, productos, clientes y facturas; no emite ni modifica facturas. Las rutas por módulo se detallan en anexo de interfaces entre sistemas.
+
+La API guarda fotos de producto en \path{storage/app/public/products/} y logotipos en \path{storage/app/public/logos/}; la base conserva sus rutas. En Docker los archivos persisten en el volumen api\_storage. La app Android no carga fotos: su logotipo está empaquetado como recurso de la aplicación.
+
+\section{Planificación y análisis}
+\subsection{FODA y factibilidad}
+El FODA de trabajo identifica como fortalezas la centralización de operaciones y el acceso desde web y móvil. Debilidades y riesgos se relacionan con validación pendiente, integraciones externas y publicación. Oportunidades y amenazas se plantean como hipótesis, no como estudio de mercado comprobado. La factibilidad técnica se apoya en el código y la compilación; la económica y legal requiere costos y revisión profesional que no se aportaron.
+
+\subsection{Empatía, persona y SCAMPER}
+El material original describe una entrevista a un pequeño comercio de productos musicales y menciona el uso de planillas y facturación manual. El perfil de usuario se presenta anónimo y como caso exploratorio; no representa a todo el mercado. SCAMPER separa ideas propuestas de funciones que sí aparecen en el sistema.
+
+\subsection{Benchmarking}
+La comparación de mercado incluida en el anexo es preliminar. Los productos y sus características deben verificarse con fuentes vigentes antes de la defensa; no se toman como datos confirmados por este borrador.
+
+\section{Seguridad y operación}
+Se describen autenticación, separación de datos por usuario, protección de archivos, secretos de entorno y HTTPS como controles a verificar. No se declara una auditoría de seguridad. Las instrucciones de instalación detalladas están en el manual de instalación; se deben probar en un entorno limpio. No se comprobó una restauración de respaldo.
+
+\section{Manuales}
+El manual de usuario explica el acceso, las consultas, la gestión de productos, clientes y facturas, y los límites de la app Android. El manual de instalación reúne las dependencias, el uso de Docker y la generación local del APK. Los dos quedan editables en la carpeta de entrega; sus pasos todavía deben probarse en una instalación limpia.
+
+\section{URLs, repositorios y cuentas}
+\begin{longtable}{p{5cm}p{9cm}}
+\toprule Elemento & Dato requerido\\\midrule
+URL de demo web & \url{https://factuflash.com.ar} (portada y acceso HTTP 200 el 4/12/2026; el acceso público aún muestra «EMAIL» en inglés. El código está en español, pero el despliegue falló en SCP. No se validaron credenciales ni operaciones)\\
+URL/descarga APK Android & \url{https://github.com/roycttic-ux/FactuFlashMovil/actions/runs/47356934406} (run 24; artefacto APK de evaluación 15852658103 disponible hasta el 3/1/2027; generado por CI, no es versión de tienda)\\
+Repositorio del código Android & \url{https://github.com/roycttic-ux/FactuFlashMovil}\\\\
+Repositorio web/API conocido & \url{https://github.com/roycttic-ux/Factuflash}\\
+Documentación pública & \url{https://github.com/roycttic-ux/Factuflash/tree/main/documentacion_final}\\
+Usuario de prueba - rol administrador & Pendiente: falta crear y validar una cuenta temporal\\
+Usuario local de desarrollo & test@example.com, rol \texttt{user}; credencial solo para entorno local, no validada en demo pública ni para la mesa\\
+Usuario de prueba - otros roles solicitados & Pendiente de confirmar qué perfiles evaluará la mesa\\
+Correo institucional de envío & ulises.roig@davinci.edu.ar\\
+Destinatario institucional & \url{coordinacion.as@davinci.edu.ar}\\
+Copia al equipo & No aplica: proyecto individual.\\
+\bottomrule
+\end{longtable}
+\textbf{Seguridad:} usar cuentas de demostración sin datos reales; entregar credenciales mediante el canal que indique la institución, no publicar contraseñas/tokens en el repositorio.
+
+\section{Lista final de control}
+\begin{enumerate}[leftmargin=*]
+\item Portada, integrante, correo institucional y fecha de defensa confirmados.
+\item Acta, objetivo, alcance, límites, tecnología, mercado, comparación y roles revisados por tutor.
+\item Requisitos funcionales para web y APK.
+\item Casos de uso y diagrama revisados.
+\item Completar y adjuntar los resultados de aceptación manual; citar por separado los informes automatizados de CI disponibles.
+\item ER cotejado con migraciones; clases, arquitectura y componentes revisados.
+\item Gantt ajustado con fechas sustentadas o etiquetado expresamente como estimado.
+\item Enlaces de repositorios verificados; consultar la ejecución de CI para descargar el APK de Android. Portada y acceso web respondieron HTTP 200. El acceso público aún muestra una etiqueta en inglés; no se validaron credenciales ni flujos.
+\item Cuentas temporales de evaluación por rol validadas y entregadas por canal privado.
+\item PDF único exportado, legible y revisado página por página.
+\item Revisión del tutor y luego coordinación de la defensa.
+\end{enumerate}
+\input{anexos.tex}
+\end{document}
+

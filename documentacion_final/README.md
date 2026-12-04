@@ -22,8 +22,8 @@ El APK se obtiene desde la ejecución 24 de GitHub Actions (artefacto 1585265810
 - [Guía de estudio y defensa](Guia_Estudio_y_Defensa_FactuFlash.md)
 - [Matriz de trazabilidad de entregables](02_CORREGIDOS/Matriz_Trazabilidad_Entregables.md)
 - [Checklist Word anterior (2025.05)](02_CORREGIDOS/Checklist_Entregables_DaVinci.docx). Para el cotejo vigente, usar la matriz actualizada con la lista 2026-02.
-- Consigna Da Vinci 2025.05: `00_CONSIGNAS/Entregables.pdf`.
-- Lista de relevamiento de grupos 2026-02: `00_CONSIGNAS/DV-SF-20262c-RELEVAMIENTO GRUPOS SF 2026-02 - Lista de entregables.pdf`.
+- La copia de la consigna Da Vinci 2025.05 se conserva localmente y se excluye del repositorio público.
+- La lista de relevamiento institucional 2026-02 también se conserva localmente y no se publica.
 - [Plan de cierre](02_CORREGIDOS/Plan_de_Cierre_Ordenado.md)
 - [Análisis FODA](02_CORREGIDOS/Analisis_FODA_FactuFlash.md)
 - [Manual de instalación](02_CORREGIDOS/Manual_de_Instalacion_FactuFlash.md)
@@ -37,3 +37,4 @@ No se considera completo un requisito solo porque exista un título o un diagram
 ## Verificación del 4 de diciembre de 2026
 
 El frontend web compiló con `npm run build`. La suite existente de Laravel terminó con 108 pruebas aprobadas y 430 aserciones. En Android finalizaron `assembleDebug`, `testDebugUnitTest` y `lintDebug`; el APK publicado coincide con el archivo local. La portada y la pantalla pública de acceso respondieron HTTP 200. El acceso todavía muestra «EMAIL» en inglés, aunque el código fuente está en español; no se probaron credenciales ni operaciones. El último despliegue falló en SCP porque no recibió clave SSH ni contraseña, así que no copió los archivos ni ejecutó la instalación remota. Revisar los secretos `VPS_HOST` y `VPS_PASSWORD` de GitHub Actions. La prueba móvil, las cuentas de evaluación y la validación real ante ARCA siguen pendientes.
+

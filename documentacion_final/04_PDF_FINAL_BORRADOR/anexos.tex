@@ -1,0 +1,121 @@
+\appendix
+\section{Análisis complementarios y mapa de entregables}
+
+\subsection{Análisis FODA}
+Este análisis se elaboró a partir del software y de los documentos recibidos. Las oportunidades y amenazas son hipótesis; no equivalen a un estudio de mercado.
+\begin{description}[leftmargin=3.2cm,style=nextline]
+\item[Fortalezas] La web reúne clientes, productos/stock, facturas, panel y exportaciones detrás de una API compartida. Existe un cliente Android Java que consulta la misma API. La API almacena imágenes y logos con persistencia Docker declarada. La entrevista disponible menciona interés por ahorrar tiempo y relacionar ventas con inventario. La interfaz web y el APK de depuración compilaron localmente.
+\item[Debilidades] Android se limita a consultas. CI completó prueba automatizada de interfaz en emulador con API local; queda pendiente probar en teléfono físico y producción. No hay evidencia de una autorización productiva de ARCA. La investigación es reducida: un documento describe una entrevista y otro menciona cinco respuestas de encuesta. La portada y el acceso web respondieron HTTP 200, pero el acceso público aún muestra «EMAIL» en inglés; faltan validar credenciales y flujos autenticados.
+\item[Oportunidades, como hipótesis] Profundizar la investigación con comercios pequeños; mejorar la consulta móvil según pruebas de uso; evaluar recordatorios de vencimiento como propuesta; y preparar una demostración reproducible con una cuenta temporal.
+\item[Amenazas y riesgos a validar] Cambios en servicios y credenciales fiscales; dependencia de Internet, pagos y APIs externas; exposición de datos por fallas de permisos o respaldos; y variaciones económicas que requieren revisar costos y precios.
+\end{description}
+
+\subsection{Factibilidad}
+\small
+\begin{longtable}{p{2.2cm}p{4.2cm}p{4.0cm}p{3.3cm}}
+\toprule Dimensión & Evidencia disponible & Evaluación prudente & Qué falta\\\midrule
+Técnica & Vue/TypeScript compila; Laravel 12/PHP 8.2; Android Java/Gradle; Docker declara MySQL y Nginx. & Factible para una demostración controlada. El build no prueba el flujo integral. & Prueba web/móvil extremo a extremo; validar Android en dispositivo y revisar TLS.\\
+Operativa & La web contiene módulos de facturas, productos, clientes y panel; Android consulta listados. & Parcialmente evaluable si se dispone de una instalación y una cuenta habilitada. & Validar con usuarios y preparar cuentas temporales en el entorno de evaluación.\\
+Económica & No se aportaron cotizaciones ni cálculo de costos de infraestructura, soporte, certificados o precio. & Indeterminada; no afirmar rentabilidad ni ahorro monetario. & Definir supuestos y escenarios con cotizaciones fechadas.\\
+Legal y fiscal & El código incluye integración ARCA/WSFE; no se encontró evidencia de autorización productiva. & Condicionada; el PDF propio no equivale a comprobante autorizado. & Validar homologación con documentación y credenciales autorizadas; producción requiere aprobación y evidencia.\\
+Plazos & Cronología verificable entre junio y diciembre de 2026 y plan relativo de quince días. & No hay commits identificables del repositorio actual entre junio y octubre; esto no prueba ausencia de trabajo. & Completar etapas con la bitácora personal y confirmar fechas con tutor.\\
+\bottomrule
+\end{longtable}
+\normalsize
+
+\subsection{Mapa de empatía y perfil de usuario}
+El trabajo original describe una entrevista a una persona comerciante minorista de productos musicales en Buenos Aires. Según ese resumen, usaba la plataforma de AFIP y hojas de cálculo y destinaba más de una hora diaria a facturar y ordenar comprobantes. No se conserva transcripción, audio o formulario que permita comprobar las palabras exactas. No se agregan nombre, edad, ingresos ni otros datos personales.
+
+\small
+\begin{longtable}{p{2.6cm}p{6.0cm}p{5.0cm}}
+\toprule Área & Evidencia escrita & Dato que no se puede afirmar sin volver a entrevistar\\\midrule
+Qué hace & Usa facturación de AFIP y planillas para ventas, según el documento original. & Frecuencia, cantidad de ventas, tareas compartidas y herramientas adicionales.\\
+Qué dice & El resumen refiere interés por ahorrar tiempo, conectar inventario y tener avisos de vencimientos. & Citas textuales: no hay transcripción literal.\\
+Qué piensa & No hay evidencia directa conservada. & Criterios de compra, prioridades y confianza en servicios online.\\
+Qué siente & El trabajo registra necesidad de organizarse y ahorrar tiempo, sin frases emocionales verificables. & Frustraciones narradas en primera persona.\\
+Qué necesita & Simplificar facturación/organización y mejorar control de productos; se sugirieron recordatorios. & Prioridad de cada necesidad y disposición real a pagar.\\
+\bottomrule
+\end{longtable}
+\normalsize
+
+\noindent\textbf{Persona de trabajo:} comerciante minorista anonimizado, rubro productos musicales, Buenos Aires; usa facturación de AFIP y hojas de cálculo. Necesidad descrita: reducir tiempo de organización y relacionar el control de inventario. Es un perfil exploratorio de una entrevista descrita; no representa al mercado.
+
+\subsection{SCAMPER: ideas y estado real}
+\small
+\begin{longtable}{p{2.4cm}p{4.2cm}p{5.0cm}p{2.4cm}}
+\toprule Acción & Idea del trabajo & Relación con el sistema revisado & Estado para exponer\\\midrule
+Sustituir & Reemplazar tareas manuales por un sistema digital. & La web tiene flujos de facturas y administración; no se demostró autorización fiscal productiva. & Parcialmente implementado.\\
+Combinar & Reunir facturación, ventas e inventario. & La API gestiona facturas, productos e inventario; Android hace consultas. & Parcial; probar con datos.\\
+Adaptar & Considerar las reglas argentinas. & Hay campos e integración ARCA/WSFE en el código. & Homologación y producción por validar.\\
+Modificar & Incorporar reportes, alertas y recordatorios. & Hay panel y control de stock; no se encontró función de recordatorios fiscales. & Separar función de propuesta.\\
+Otros usos & Analizar ventas y controlar inventario. & Panel y exportaciones cubren parte de la propuesta. & Requiere datos y prueba.\\
+Eliminar & Evitar carga doble y errores repetitivos. & El sistema centraliza parte del registro, pero no hay medición de errores/tiempo. & Objetivo, no beneficio medido.\\
+Reordenar & Generar factura desde una venta integrada. & No se comprobó ese recorrido en el código revisado. & Propuesta pendiente.\\
+\bottomrule
+\end{longtable}
+\normalsize
+
+\subsection{Matriz ampliada de entregables institucionales}
+Se cotejaron la consigna Da Vinci Entregables.pdf, versión 2025.05, y la lista de relevamiento «DV-SF-20262c-RELEVAMIENTO GRUPOS SF 2026-02». El estado indica evidencia localizada; no equivale a prueba completa ni aprobación.
+\small
+\begin{longtable}{>{\raggedright\arraybackslash}p{5.5cm}>{\raggedright\arraybackslash}p{10.0cm}}
+\toprule Entregable y estado & Evidencia y paso pendiente\\\midrule
+\endfirsthead
+\toprule Entregable y estado & Evidencia y paso pendiente\\\midrule
+\endhead
+1. Planificación: propuesta y planificación - \textbf{Parcial} & Propuesta corregida; confirmar cronograma y enfoque con el tutor.\\
+1. Planificación: Gantt - \textbf{Estimado} & Reconstrucción de junio a diciembre; no prueba el historial real de trabajo.\\
+1. Planificación: FODA - \textbf{Preliminar} & Oportunidades y amenazas están planteadas como hipótesis.\\
+1. Planificación: mapa de empatía y buyer persona - \textbf{Exploratorio} & Perfil anónimo; no representa al mercado. No se aportó otra entrevista.\\
+1. Planificación: benchmarking - \textbf{Exploratorio} & Fuentes oficiales enlazadas; no es prueba independiente ni comparación de precios.\\
+1. Planificación: SCAMPER - \textbf{Disponible} & Las ideas están separadas de las funciones observadas.\\
+1. Planificación: viabilidad - \textbf{Provisional} & Falta respaldar costos y validación comercial/legal.\\
+2. Requisitos: funcionales Mobile y Web - \textbf{Borrador cotejado} & Separados por plataforma; falta aceptación funcional y prueba Android en dispositivo.\\
+2. Requisitos: no funcionales Mobile y Web - \textbf{Parcial} & Criterios definidos; varias propiedades requieren comprobación dinámica.\\
+3. Análisis: especificación de casos de uso - \textbf{Borrador} & Confirmar roles y pantallas durante un recorrido real.\\
+3. Análisis: diagrama de casos de uso - \textbf{Disponible} & Modelo editable; revisar actores y alcance con tutor. Android es de consulta.\\
+3. Análisis: casos de prueba - \textbf{Parcial} & GitHub Actions (web run 3) aprobó 108 pruebas y 430 aserciones. Faltan recorridos manuales con evidencia.\\
+4. Diseño: diagrama de clases - \textbf{Conceptual} & Contrastar relaciones con los modelos Laravel.\\
+4. Diseño: DER - \textbf{Conceptual} & Cotejar con migraciones; no presentarlo como modelo físico aún.\\
+4. Diseño: prototipos de interfaz Mobile y Web - \textbf{Wireframes} & Son bocetos editables, no capturas ni pruebas de aceptación.\\
+4. Diseño: interfaces entre sistemas - \textbf{Inventario disponible} & Cotejar payloads y respuestas por operación.\\
+4. Diseño: clases de diseño - \textbf{Borrador técnico} & Contrastar firmas y asociaciones con el código.\\
+5. Arquitectura: diseño de arquitectura - \textbf{Borrador alineado} & TLS y disponibilidad productiva no están comprobados.\\
+5. Arquitectura: diagrama de componentes - \textbf{Borrador alineado} & Revisar con el tutor.\\
+6. Trazabilidad: documento - \textbf{Disponible como borrador} & La matriz debe actualizarse cuando exista nueva evidencia.\\
+7. Manuales: usuario e instalación separados - \textbf{Borradores} & Probar las instrucciones en una instalación limpia.\\
+8. Producto: repositorios de código fuente - \textbf{Disponibles y separados} & \href{https://github.com/roycttic-ux/Factuflash}{Web/API} y \href{https://github.com/roycttic-ux/FactuFlashMovil}{Android}.\\
+8. Producto: App Mobile (APK) - \textbf{Disponible para evaluación} & APK de depuración; falta instalar y probar en un teléfono.\\
+8. Producto: App Web / Escritorio - \textbf{Parcial y desactualizada} & Portada y acceso respondieron HTTP~200 el 4/12/2026. La pantalla pública muestra «EMAIL» en inglés, aunque el código está en español. El despliegue falló en SCP por falta de clave o contraseña; no se probaron credenciales ni operaciones.\\
+8. Producto: usuarios y credenciales por rol - \textbf{Parcial, solo local} & Las cuentas locales no son válidas para la mesa. Crear y verificar usuarios temporales; no publicar claves.\\
+8. Producto: link a documentación - \textbf{Parcial} & GitHub tiene cuatro documentos técnicos; el paquete integral permanece local.\\
+9. Presentación: video demo / funcionamiento - \textbf{Pendiente} & No se verificó el recorrido completo web y móvil ni se encontró video final.\\
+9. Presentación: material y video comercial - \textbf{Parcial} & Hay una presentación corregida; no se encontró video comercial. Revisar con tutor.\\
+10. Seguimiento: 1.er y 2.º parcial - \textbf{Pendiente} & No se localizaron actas o registros en el paquete. Adjuntar si existen.\\
+10. Seguimiento: simulacro de presentación / tesis - \textbf{Pendiente} & No se localizó acta o registro. Adjuntar si se realizó.\\
+Sin categoría: especificaciones de seguridad - \textbf{Análisis disponible} & No equivale a auditoría; faltan comprobaciones de permisos y restauración.\\
+\bottomrule
+\end{longtable}
+\normalsize
+
+La consigna 2025.05 también exige portada, índice, paginación y un único PDF con secciones ordenadas. La portada contiene logos, nombre, datos del alumno y una captura de la landing local. El panel ilustrado usa datos de ejemplo y no es una pantalla autenticada. Falta confirmar la fecha de defensa. La demo de ambas aplicaciones y las cuentas con distintos roles siguen pendientes de verificación. El envío al tutor y su aprobación también siguen pendientes.
+
+\subsection{Guía breve de uso e instalación}
+\textbf{Uso web:} con una cuenta habilitada, abrir el panel y gestionar productos, clientes y facturas; descargar el PDF o exportaciones disponibles. Los permisos dependen del rol. El PDF no demuestra autorización de ARCA.
+
+\noindent\begin{minipage}{\linewidth}\textbf{Uso Android:} instalar en Android 7.0 o superior, conectarse a Internet e iniciar sesión con una API disponible. Permite consultar panel, productos, clientes y facturas; no modifica facturas ni carga fotos. CI verificó la interfaz en emulador; falta la prueba física.\end{minipage}
+
+\textbf{Instalación web:} en un entorno autorizado, preparar dependencias y \texttt{.env} privado; revisar dominio, certificados y migraciones; verificar con \texttt{docker compose config}, levantar con \texttt{docker compose up -d --build} y revisar registros. No hacer pruebas destructivas en producción.
+
+{\small\sloppy \textbf{Imágenes y copias:} Laravel guarda fotos en \path{storage/app/public/products/} y logos en \path{storage/app/public/logos/}, dentro de \texttt{api\_storage}. MySQL conserva datos y rutas en \texttt{db\_data}; la copia completa requiere ambos volúmenes. Android no guarda fotos.\par}
+
+\subsection{Enlaces de evaluación}
+{\small\sloppy\begin{itemize}[leftmargin=*]
+\item Web y API: \url{https://github.com/roycttic-ux/Factuflash}
+\item Repositorio móvil Android: \href{https://github.com/roycttic-ux/FactuFlashMovil}{abrir repositorio móvil}
+\item APK: \href{https://github.com/roycttic-ux/FactuFlashMovil/actions/runs/47356934406}{abrir ejecución 24}; artefacto 15852658103 hasta 3/1/2027 (la descarga puede pedir inicio de sesión).
+\item Documentación pública web: \href{https://github.com/roycttic-ux/Factuflash/tree/main/documentacion_final}{abrir documentación}
+\end{itemize}}
+
+
+
