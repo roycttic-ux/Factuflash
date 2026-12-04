@@ -28,6 +28,8 @@ También aparece públicamente `IIulixesII/Tp_Facturacion`. Su README describe o
 
 ## Pendiente de comprobar para cerrar la entrega
 
+- **Documento LaTeX:** `04_PDF_FINAL_BORRADOR/main.tex` compiló correctamente en el editor de Codex el 4 de diciembre de 2026. Eso confirma la compilación de la fuente, pero falta exportar y revisar visualmente el PDF definitivo.
+
 - **Consigna oficial:** leer el PDF “Lista de entregables” y comparar cada punto con el contenido final. El archivo local no pudo abrirse desde esta sesión y la búsqueda pública por su nombre no encontró una copia.
 - **Proyecto Android:** el código móvil no aparece entre los repositorios accesibles en la cuenta conectada. Falta confirmar su URL o poder leer la carpeta local.
 - **APK:** no hay evidencia en esta revisión de compilación o instalación exitosa del APK.
