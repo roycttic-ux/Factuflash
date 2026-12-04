@@ -56,7 +56,7 @@ npm run build
 
 ## Validación automática
 
-La [ejecución 3 de GitHub Actions](https://github.com/roycttic-ux/Factuflash/actions/runs/47355698323) pasó las 108 pruebas de la API (430 aserciones), compiló la interfaz web y ejecutó las migraciones y el seeder local.
+La [ejecución 9 de GitHub Actions](https://github.com/roycttic-ux/Factuflash/actions/runs/47390652872) pasó las 109 pruebas de la API (432 aserciones), compiló la interfaz web y verificó el seeder local para los cuatro perfiles de prueba. La clave del seeder se entrega solo en el entorno de CI; no se publica ni crea cuentas en el sitio productivo.
 
 La [ejecución 24 del repositorio Android](https://github.com/roycttic-ux/FactuFlashMovil/actions/runs/47356934406) compiló la aplicación móvil, probó el contrato de la API con una base ficticia y ejecutó un recorrido instrumentado en emulador. La app Android está en otro repositorio y no comparte el historial Git de este proyecto.
 
