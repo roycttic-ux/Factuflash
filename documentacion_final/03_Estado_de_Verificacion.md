@@ -19,7 +19,7 @@
 
 ## Despliegue web
 
-En las ejecuciones de GitHub Actions n.º 7 a 12 revisadas el 4 de diciembre de 2026, el paso **“Subir archivos al servidor”** terminó con error. El registro de la ejecución n.º 12 informa: `can't connect without a private SSH key or password`. Los pasos siguientes, que instalan dependencias y compilan, quedaron omitidos.
+En las ejecuciones de GitHub Actions n.º 7 a 12 y n.º 14 a 16 revisadas el 4 de diciembre de 2026, el paso **“Subir archivos al servidor”** terminó con error. Los registros de las ejecuciones n.º 12 y n.º 16 indican: `can't connect without a private SSH key or password`. En la ejecución n.º 16, la instalación y compilación quedaron omitidas.
 
 El flujo de GitHub Actions se ajustó para ignorar cambios de Markdown, de `documentacion_final/`, de `.gitignore` y del propio flujo. Los cambios documentales ya no intentan desplegar la aplicación. Los cambios de código siguen activando la publicación automática y requieren autenticación válida.
 
