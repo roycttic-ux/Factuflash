@@ -10,6 +10,10 @@ on:
       - '**.md'
       - 'documentacion_final/**'
       - '.github/**'
+      - 'api/tests/**'
+      - 'api/database/seeders/**'
+      - 'api/database/factories/**'
+      - 'api/.env.example'
       - '.gitignore'
 
 jobs:
