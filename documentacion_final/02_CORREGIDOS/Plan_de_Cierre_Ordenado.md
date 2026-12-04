@@ -32,7 +32,7 @@ Compilar no demuestra que todos los flujos estén probados.
 
 - Revisar los prototipos web/móvil, el inventario de interfaces API y el diagrama de clases de diseño que ya se prepararon como borradores.
 - Usar `Guion_Videos_Demo_y_Comercial.md` para grabar los dos videos; confirmar primero la cuenta y el recorrido que se mostrarán.
-- Revisar ER, componentes y arquitectura contra migraciones y configuración.
+- Los modelos ER de Lucid se separaron en dos vistas legibles y se contrastaron con las migraciones; revisar componentes y arquitectura contra la configuración vigente.
 - Sustentar el cronograma con registros fechados o mantenerlo rotulado como estimado.
 - Ajustar exposición y guion para distinguir funciones implementadas de ideas futuras.
 
@@ -48,7 +48,7 @@ Compilar no demuestra que todos los flujos estén probados.
 
 El PDF único con anexos ya tiene una compilación revisada, pero esa copia precede al DER actualizado. Regenerarlo, revisar paginación y contenido, y recién entonces enviarlo al tutor y seguir el procedimiento institucional para coordinar la defensa.
 
-La matriz coteja tanto la consigna Da Vinci 2025.05 como la lista de relevamiento 2026-02. El guion para los videos está preparado, pero faltan las grabaciones; tampoco se localizaron registros de los dos parciales ni del simulacro.
+La matriz coteja tanto la consigna Da Vinci 2025.05 como la lista de relevamiento 2026-02. Los enlaces a los dos ER Lucid vigentes están en 03_DIAGRAMAS/README_Lucid.md. El guion para los videos está preparado, pero faltan las grabaciones; tampoco se localizaron registros de los dos parciales ni del simulacro.
 
 ## Estado actual
 
