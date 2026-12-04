@@ -78,6 +78,6 @@ El archivo en `releases/` es anterior al cambio de Turnstile y no corresponde a 
 
 ## Alcance y estado
 
-La emisión real de comprobantes ante ARCA permanece pendiente de validación con credenciales, certificados y punto de venta autorizados. El estado del despliegue y los pendientes se detallan en [documentacion_final](./documentacion_final/).
+La emisión real de comprobantes ante ARCA permanece pendiente de validación con credenciales, certificados y punto de venta autorizados. El [PDF del proyecto](./documentacion_final/FactuFlash_Proyecto_Final.pdf), el cronograma y el estado de verificación están en [documentacion_final](./documentacion_final/).
 
 Desarrollado por Ulises Roig · Analista de Sistemas · Escuela Da Vinci
