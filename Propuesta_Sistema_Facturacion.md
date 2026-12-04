@@ -1,82 +1,88 @@
-# INFORME TÉCNICO: SISTEMA INTEGRAL DE GESTIÓN EMPRESARIAL "FACTUFLASH"
-**SITUACIÓN: ESPECIFICACIÓN DE REQUISITOS, ARQUITECTURA E INFRAESTRUCTURA**
+# Informe técnico de FactuFlash
 
-**RESPONSABLE:** Ulises Roig Bonavitta  
-**ROL:** Analista de Sistemas  
-**ENTIDAD:** Escuela Da Vinci - Proyecto de Grado  
-**FECHA:** 15 de Abril de 2026  
-**ESTADO:** Fase de Despliegue en Producción
+**Responsable:** Ulises Roig  
+**Carrera:** Analista de Sistemas  
+**Revisión del código web:** 4 de diciembre de 2026  
+**Alcance:** repositorio web y API. Android es un proyecto separado y requiere una revisión propia.
 
----
+## 1. Propósito
 
-## 1. INTRODUCCIÓN Y JUSTIFICACIÓN DEL PROYECTO
+FactuFlash busca ayudar a pequeños comercios a administrar productos, clientes, ventas y facturas desde una aplicación web. El repositorio actual contiene una interfaz web, una API y servicios de persistencia. El alcance real se describe a partir de las rutas y controladores que están en el código; las funciones del proyecto Android se deben documentar por separado.
 
-### 1.1. Antecedentes del Problema
-En el contexto económico actual de Argentina, las pequeñas y medianas empresas (PyMEs) enfrentan dos desafíos críticos: la obligatoriedad de la facturación electrónica ante ARCA/AFIP y la constante devaluación de la moneda local. Los sistemas de facturación tradicionales operan con precios estáticos, lo que genera una pérdida de rentabilidad debido a la falta de sincronización con la cotización de divisas.
+## 2. Funciones visibles en el código
 
-### 1.2. Objetivo General
-Diseñar e implementar una plataforma de software escalable que automatice la facturación electrónica bajo normativas fiscales vigentes, integrando un motor de gestión de inventarios con indexación automática de precios basada en variables cambiarias externas bajo el nombre comercial de FactuFlash.
+| Área | Estado comprobado |
+|---|---|
+| Acceso y usuarios | La API ofrece registro, inicio y cierre de sesión. Las rutas privadas usan autenticación de Laravel Sanctum; no se verificó uso de JWT. |
+| Productos | Hay operaciones para consultar, crear, editar y eliminar productos, manejar stock y detectar stock bajo. También admite imágenes y variantes. |
+| Clientes | La API permite consultar, crear, editar y eliminar clientes. Incluye una consulta de padrón por CUIT. |
+| Facturas | Hay rutas para crear, consultar y eliminar facturas, descargar su PDF y exportar información. La emisión fiscal autorizada ante ARCA requiere validación externa. |
+| Panel y caja | Hay rutas de estadísticas del panel, cajeros y operaciones de caja. |
+| Configuración | Se guardan datos de la empresa, configuración del catálogo, logo y parámetros de integraciones. |
+| Cobros | El código incluye funciones de suscripción, Mercado Pago y dispositivos de punto de venta. La activación de cada proveedor requiere configuración y comprobación en su ambiente real. |
 
----
+La existencia de una ruta o de una pantalla demuestra que el código contempla esa operación; no demuestra por sí sola que esté desplegada o que un servicio externo esté habilitado.
 
-## 2. ANÁLISIS DE REQUERIMIENTOS DEL SISTEMA
+## 3. Precios y control de stock
 
-### 2.1. Requerimientos Funcionales (RF)
-| Código | Requerimiento | Descripción Técnica |
-| :--- | :--- | :--- |
-| **RF-001** | **Gestión Fiscal (WSAA/WSFE)** | Autenticación y solicitud de CAE ante servidores de AFIP mediante protocolos SOAP y certificados X.509. |
-| **RF-002** | **Algoritmo Dollar-Linked** | Motor de cálculo que procesa el costo base (USD) contra la cotización spot del día para determinar el precio de venta final. |
-| **RF-003** | **Trazabilidad de Inventario** | Registro de movimientos de stock con bitácora de auditoría y niveles de stock de seguridad configurables. |
-| **RF-004** | **Pasarela de Cobros** | Integración asíncrona mediante el SDK de Mercado Pago para la recepción de pagos digitales. |
+Los productos guardan campos de costo, precio recomendado, impuestos y stock. El controlador incluye una operación para aplicar un porcentaje de ajuste por inflación. Esto no debe describirse como actualización automática desde una cotización externa sin verificar ese recorrido en la interfaz y en el servicio correspondiente.
 
-### 2.2. Requerimientos No Funcionales (RNF)
-*   **Seguridad:** Implementación de cifrado para el almacenamiento de claves privadas y uso de JWT (Json Web Tokens) para la gestión de sesiones sin estado.
-*   **Interoperabilidad:** Desarrollo de una API RESTful que permite el desacoplamiento total entre el núcleo de negocio y el cliente visual.
-*   **Performance:** Capacidad instalada para procesar solicitudes concurrentes con latencia inferior a 250ms a nivel de servidor.
+El código contempla stock bajo y operaciones relacionadas con facturas. No se afirma que exista una bitácora completa de movimientos de inventario si no se encuentra un registro de auditoría que la respalde.
 
----
+## 4. Facturación fiscal y servicios externos
 
-## 3. ARQUITECTURA TÉCNICA Y STACK TECNOLÓGICO
+La API contiene configuración de ARCA, generación de CSR y carga de certificados. Sin embargo, el archivo `api/ARCA_VALIDACION_PENDIENTE.md` aclara que las pruebas sustituyen los servicios fiscales por simulaciones y que todavía falta emitir y consultar comprobantes reales autorizados.
 
-### 3.1. Backend (Núcleo de Procesamiento)
-El servidor opera bajo **Laravel 11** montado sobre **PHP 8.2+**. Se ha seleccionado este framework por su capacidad de abstracción de datos mediante **Eloquent ORM** y su gestión eficiente de colas de procesos (Jobs), crítica para reintentos de facturación ante fallos del organismo fiscal.
+Por lo tanto, en la defensa se debe presentar la integración como **pendiente de validación con credenciales, CUIT y punto de venta autorizados**. No se afirma que FactuFlash haya emitido comprobantes reales ante ARCA.
 
-### 3.2. Frontend (Interfaz de Gestión)
-Se utiliza **Vue.js 3** con el motor de compilación **Vite**. Esta combinación permite una Single Page Application (SPA) que elimina recargas de página innecesarias, optimizando la experiencia de usuario (UX) en procesos de alta carga de datos.
+El repositorio también contiene funcionalidades de pagos e integraciones. Su disponibilidad efectiva depende de las credenciales y pruebas de cada proveedor.
 
-### 3.3. Persistencia de Datos
-Se emplea **MySQL 8.0** con un esquema normalizado que incluye:
-*   **Segregación de Datos por Usuario:** Multi-tenancy implementado mediante alcances globales (scopes) para garantizar la privacidad de la información.
-*   **Cifrado Nativo:** Los campos sensibles (como CUIT o rutas de certificados) se gestionan bajo estándares de cifrado de la aplicación.
+## 5. Arquitectura y tecnologías
 
----
+- **Interfaz web:** Vue 3, TypeScript, Vite y Axios.
+- **API:** Laravel 12 y PHP 8.2.
+- **Autenticación de API:** tokens de Laravel Sanctum.
+- **Persistencia:** MySQL 8 en la composición Docker; las tablas usan el prefijo `fy_`.
+- **Servidor de entrada:** Nginx.
+- **Ejecución del backend:** PHP-FPM.
+- **Tareas programadas:** servicio `scheduler` definido en Docker Compose.
 
-## 4. INFRAESTRUCTURA Y DESPLIEGUE EN PRODUCCIÓN
+El navegador se comunica con la aplicación Vue. Vue envía solicitudes a la API, Laravel autentica y valida cada operación, y los datos estructurados se guardan en MySQL. Las rutas de la API están en `api/routes/api.php`; el esquema se define en las migraciones de `api/database/migrations`.
 
-El sistema se aloja en una arquitectura de **Servidor Privado Virtual (VPS)** de alta disponibilidad para mitigar riesgos operativos.
+El archivo `base_de_datos.sql` es una exportación anterior y no contiene las migraciones más recientes. Para preparar la versión actual se deben usar las migraciones vigentes del repositorio.
 
-### 4.1. Análisis de Recursos de Hardware
-*   **CPU:** 4 vCores de arquitectura moderna, optimizados para procesos de cálculo intensivo (cifrado OpenSSL).
-*   **Memoria RAM:** 8 GB DDR4 dedicados, permitiendo la ejecución fluida del pool de PHP-FPM y el motor de MySQL.
-*   **Almacenamiento:** 75 GB SSD NVMe de alto rendimiento. Se prioriza la baja latencia de disco para operaciones de lectura/escritura de comprobantes.
-*   **Ancho de Banda:** 400 Mbit/s simétricos con transferencia ilimitada.
+## 6. Almacenamiento de imágenes
 
----
+Las imágenes no se guardan dentro de las tablas MySQL. El backend guarda archivos en el disco público de Laravel y conserva sus rutas en los registros:
 
-## 5. SEGURIDAD Y CONTINUIDAD OPERATIVA (DRP)
+- **Logo de empresa:** `api/storage/app/public/logos/`
+- **Imágenes de productos:** `api/storage/app/public/products/`
 
-### 5.1. Gestión de Certificados y Sesiones Fiscales
-El sistema implementa una **Caché de Tokens WSAA** propietaria. Al solicitar un permiso ante AFIP, el token y el firma (Sign) se almacenan de forma segura por un periodo de 12 horas, minimizando las llamadas externas y protegiendo el sistema de caídas del servicio gubernamental.
+En Docker, el almacenamiento se conserva en el volumen `api_storage`. Nginx lo monta en modo lectura y publica las imágenes por las rutas configuradas en `docker/nginx/conf.d/default.conf`. Las fotos guardadas temporalmente en Android no se describen aquí porque deben verificarse en el código móvil.
 
-### 5.2. Plan de Respaldo y Protección
-*   **Backups Automatizados:** Respaldo diario integral del sistema y bases de datos fuera del servidor principal.
-*   **Protección Anti-DDoS:** Capa de seguridad perimetral para filtrado de tráfico malicioso.
-*   **HTTPS Seguro:** Implementación de certificados SSL con cifrado SHA-256.
+## 7. Infraestructura y estado del despliegue
 
----
+El archivo `docker-compose.yml` define MySQL, la API, Nginx y el servicio programador. Los volúmenes `db_data` y `api_storage` separan la persistencia de la base y la de los archivos.
 
-## 6. CONCLUSIÓN DEL REPORTE
-El proyecto **FactuFlash** cumple con los estándares rigurosos de ingeniería de software para sistemas de misión crítica. La arquitectura desacoplada, sumada a una infraestructura robusta de 4 núcleos y 8 GB de RAM, garantiza una herramienta estable, potente y preparada para el escalamiento comercial dentro del mercado argentino.
+No se encontraron datos comprobables sobre CPU, memoria, almacenamiento o ancho de banda del servidor. Tampoco hay un despliegue registrado en GitHub. La ejecución de Actions n.º 10 terminó en el paso de transferencia SCP porque no recibió clave SSH ni contraseña; la compilación del servidor quedó omitida. Por eso, no se afirma que el sistema esté funcionando en producción.
 
-____________________________________________________________________________________________________
-**FIN DEL INFORME**
+El código permite identificar dónde se deberían configurar copias de seguridad, certificados y credenciales, pero esta revisión no confirma una política diaria de backups, protección anti-DDoS ni un certificado SSL válido en un servidor activo.
+
+## 8. Seguridad y límites de esta revisión
+
+Las rutas privadas usan `auth:sanctum`; varias operaciones filtran datos por el usuario titular del sistema. Los modelos ocultan tokens de integración en sus respuestas JSON. Estas medidas se describen según el código disponible y no reemplazan una auditoría de seguridad completa.
+
+No se presenta una medición de latencia ni una prueba de concurrencia. Tampoco se afirma cifrado integral de datos sensibles sin evidencia de su implementación para cada campo.
+
+## 9. Qué falta validar para la entrega
+
+1. Contrastar esta documentación punto por punto con la lista oficial de entregables.
+2. Revisar el repositorio Android por separado: funciones, consumo de API, permisos, fotos locales y APK.
+3. Probar los recorridos principales en una instalación local con datos ficticios.
+4. Validar ARCA y cada proveedor de pagos en su ambiente autorizado, si forman parte de la demostración.
+5. Configurar acceso SSH del servidor si se requiere despliegue y comprobar el resultado.
+6. Exportar el informe final y revisar visualmente sus páginas.
+
+## 10. Cierre
+
+El repositorio web contiene una base funcional para administrar productos, clientes, facturas y configuración. Hay integraciones y despliegue que dependen de credenciales y validaciones externas. Esta descripción separa lo que está implementado en el código de lo que todavía no se comprobó en un entorno real.
