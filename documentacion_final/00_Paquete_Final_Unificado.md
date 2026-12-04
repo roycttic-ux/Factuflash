@@ -12,6 +12,7 @@
 2. Leé las consignas de `00_CONSIGNAS/` y luego `02_CORREGIDOS/Matriz_Trazabilidad_Entregables.md`, que coteja la guía 2025.05 y el relevamiento de grupos 2026-02. El checklist Word conserva el cotejo anterior y se mantiene como referencia.
 3. Leé `Guia_Estudio_y_Defensa_FactuFlash.md` para estudiar la arquitectura, los diagramas, el almacenamiento de fotos y las preguntas de exposición.
 4. Leé `Android_Estado_Verificado.md` para el alcance y la descarga de la app móvil.
+5. Si vas a grabar la demo o el video comercial, usá `Guion_Videos_Demo_y_Comercial.md`; el guion no reemplaza la grabación ni la prueba.
 5. Conservá `01_ORIGINALES/` sin cambios y usá las versiones de `02_CORREGIDOS/` para la entrega.
 
 ## Archivos principales
@@ -44,7 +45,7 @@ El frontend compiló con `npm run build` el 4/12/2026. Android compiló y gener�
 - Revisar la configuración de TLS y el estado del despliegue público.
 - Cotejar el modelo ER y los diagramas con las migraciones/clases actuales.
 - El PDF único con anexos ya está compilado y revisado visualmente; queda pendiente una última revisión institucional y del tutor.
-- Probar inicio de sesión y operaciones de la demo, luego completar la demostración y el material comercial/audiovisual que solicite la mesa.
+- El guion para los videos demo y comercial está en `Guion_Videos_Demo_y_Comercial.md`. Grabar ambos con cuentas y recorridos comprobados; probar antes el acceso y las operaciones de la demo.
 - Recuperar registros del primer parcial, segundo parcial y simulacro si fueron realizados.
 - Solicitar revisión y aprobación del tutor; solo después seguir los pasos institucionales de defensa.
 
