@@ -69,7 +69,6 @@ class User extends Authenticatable
     {
         if ($this->owner_id) return (bool) self::find($this->owner_id)?->has_access;
         return $this->role === 'admin'
-            || $this->email === 'admin@factuflash.com'
             || ($this->paid_until && $this->paid_until->isFuture())
             || ($this->trial_expires_at && $this->trial_expires_at->isFuture());
     }
