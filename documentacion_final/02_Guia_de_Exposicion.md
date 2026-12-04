@@ -15,7 +15,7 @@ Los proyectos están en repositorios independientes:
 
 ### Casos de uso
 
-El [diagrama actualizado en Lucid](https://lucid.app/lucidchart/8685ba31-2985-4b88-a1c6-2944802aba16/edit?referringApp=chatgpt) muestra quién usa cada función: el usuario del comercio inicia sesión, consulta el panel y gestiona productos, clientes y facturas; el administrador tiene tareas de caja, configuración e integración; el usuario móvil inicia sesión y consulta. Mercado Pago y ARCA/WSFE aparecen como servicios externos. Si te preguntan por una operación, explicá quién la inicia, qué resultado espera y en qué aplicación está disponible. Android no crea ni modifica facturas.
+El [diagrama actualizado en Lucid](https://lucid.app/lucidchart/8685ba31-2985-4b88-a1c6-2944802aba16/edit?referringApp=chatgpt) muestra quién usa cada función: el usuario del comercio inicia sesión, consulta el panel y gestiona productos, clientes y facturas; el administrador gestiona usuarios y tiene tareas de caja, configuración e integración. Para actualizar precios, el usuario consulta el índice de ArgentinaDatos y confirma el ajuste sugerido. Mercado Pago y ARCA/WSFE aparecen como servicios externos. El usuario móvil inicia sesión y consulta. Si te preguntan por una operación, explicá quién la inicia, qué resultado espera y en qué aplicación está disponible. Android no crea ni modifica facturas.
 
 ### Modelo entidad-relación
 
