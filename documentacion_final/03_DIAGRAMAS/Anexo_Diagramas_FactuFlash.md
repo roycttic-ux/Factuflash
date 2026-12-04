@@ -8,7 +8,7 @@
 
 La web incluye acceso, panel, productos y stock, clientes, facturas, exportaciones, cajas y configuración según rol. Android permite consultar panel, productos, clientes y facturas. La app móvil no emite ni modifica facturas. ARCA/WSFE, Mercado Pago y el servicio de inflación se muestran como integraciones; la emisión fiscal productiva requiere validación externa.
 
-Archivo principal propuesto: `01_Casos_de_Uso_Desde_Cero.drawio`.
+Diagrama de casos de uso en Lucid: [abrir modelo editable](https://lucid.app/lucidchart/8685ba31-2985-4b88-a1c6-2944802aba16/edit?referringApp=chatgpt). Incluye usuario del comercio, administrador, usuario móvil, Mercado Pago y ARCA/WSFE. Android inicia sesión y consulta; no crea ni modifica facturas. El archivo `.drawio` local es una versión de trabajo aparte.
 
 ## 2. Modelo entidad-relación
 
