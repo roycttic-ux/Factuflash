@@ -12,7 +12,7 @@ FactuFlash busca ayudar a pequeños comercios a administrar productos, clientes,
 
 - **Web y API:** https://github.com/roycttic-ux/Factuflash
 - **Android:** https://github.com/roycttic-ux/FactuFlashMovil
-- **APK actualizado de evaluación:** [ejecución 22 de GitHub Actions](https://github.com/roycttic-ux/FactuFlashMovil/actions/runs/47352403559). En esa página se descarga el artefacto `apk-y-pruebas-factuflash-movil`.
+- **APK actualizado de evaluación:** artefacto `apk-y-pruebas-factuflash-movil` de la [ejecución 24 de GitHub Actions](https://github.com/roycttic-ux/FactuFlashMovil/actions/runs/47356934406), disponible hasta el 3 de enero de 2027.
 - **APK anterior:** [descarga de la versión debug publicada](https://github.com/roycttic-ux/FactuFlashMovil/releases/tag/debug-2026-12-04). No incluye el cambio de compatibilidad con Turnstile.
 
 ## 2. Funciones visibles en el código web
@@ -35,7 +35,7 @@ La aplicación está desarrollada en Java. Permite iniciar sesión y consultar e
 
 El cliente Android no permite tomar, seleccionar, guardar ni subir fotos de productos. El logo ubicado en `app/src/main/res/drawable/logo.png` es un recurso gráfico incluido dentro del APK, no una foto de usuario.
 
-La ejecución 22 de GitHub Actions en `main` completó `assembleDebug`, `testDebugUnitTest` y `lintDebug`, además de probar el login y las consultas de la API con datos ficticios. No recorrió la interfaz Android. El APK generado es una compilación de depuración para Android 7.0 o superior, requiere Internet y no está firmado para distribución. Falta instalarlo en un teléfono o emulador y registrar una prueba visual; no es una versión de tienda.
+La ejecución 24 de GitHub Actions en `main` completó compilación, pruebas unitarias, revisión estática, recorrido de API con base temporal y datos ficticios, y una prueba instrumentada de la interfaz en emulador Android. No usó el servidor productivo ni una cuenta real. El APK actual es una compilación de depuración para Android 7.0 o superior, requiere Internet y no está firmado para distribución. La instalación en teléfono físico queda pendiente; no es una versión de tienda.
 
 ## 4. Precios y control de stock
 
@@ -79,7 +79,7 @@ En Docker, el almacenamiento se conserva en el volumen `api_storage`. Nginx lo m
 
 El archivo `docker-compose.yml` define MySQL, la API, Nginx y el servicio programador. Los volúmenes `db_data` y `api_storage` separan la persistencia de la base y la de los archivos.
 
-La configuración contempla HTTPS y certificados que deben proveerse en el servidor; no se comprobó su disponibilidad. La ejecución 32 del despliegue falló en SCP por falta de credenciales SSH, por lo que no confirma una publicación web. La URL de API configurada en Android tampoco prueba por sí sola que el servidor responda. La URL de API configurada en Android tampoco prueba por sí sola que el servidor responda. No se afirma que FactuFlash funcione actualmente en producción.
+La configuración contempla HTTPS y certificados que deben proveerse en el servidor; no se comprobó su disponibilidad. La ejecución 32 del despliegue falló en SCP por falta de credenciales SSH, por lo que no confirma una publicación web. La URL de API configurada en Android tampoco prueba por sí sola que el servidor responda. No se afirma que FactuFlash funcione actualmente en producción.
 
 No se encontraron datos comprobables sobre CPU, memoria, almacenamiento o ancho de banda del servidor. Tampoco se verificó una política de copias de seguridad, protección anti-DDoS ni recuperación automática de la base de datos.
 
