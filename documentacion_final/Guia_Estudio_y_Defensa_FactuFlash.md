@@ -63,7 +63,7 @@ Explica el núcleo del esquema y sus relaciones: un titular puede tener producto
 
 **Para defenderlo:** “El detalle de factura separa el encabezado del comprobante de sus productos. Así se representa una factura con varios ítems y se conserva el precio/cantidad usados en cada renglón.”
 
-**Alcance:** el archivo `.drawio` muestra un modelo lógico parcial del núcleo. Sus tablas y relaciones principales se cotejaron con las migraciones. Omite tablas como `user_settings`, `invoice_payments` y `pos_devices`, además de tablas del framework, por lo que no es un esquema físico completo. El diagrama de Lucid sigue siendo conceptual y debe sincronizarse con esta versión antes de presentarlo como el modelo vigente.
+**Alcance:** el archivo `.drawio` muestra un modelo lógico parcial del núcleo. Sus tablas y relaciones principales se cotejaron con las migraciones. Omite tablas como `user_settings`, `invoice_payments`, `subscription_payments`, `pos_devices` e `invoice_submissions`, además de tablas del framework, por lo que no es un esquema físico completo. El diagrama de Lucid sigue siendo conceptual y debe sincronizarse con esta versión antes de presentarlo como el modelo vigente.
 
 ### Diagrama de clases
 
