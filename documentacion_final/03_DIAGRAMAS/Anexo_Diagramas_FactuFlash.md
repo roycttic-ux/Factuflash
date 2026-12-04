@@ -12,9 +12,11 @@ Archivo principal propuesto: `01_Casos_de_Uso_Desde_Cero.drawio`.
 
 ## 2. Modelo entidad-relación
 
-El modelo conceptual representa usuario, cliente/destinatario, producto, factura y detalle. Los archivos verificados se cotejaron con las migraciones y modelos encontrados, pero siguen siendo una vista resumida: no incluyen todas las tablas auxiliares ni equivalen al esquema completo. No presentarlo como DER físico integral.
+El ER actual de Lucid se presenta en dos vistas para mantenerlo legible. La [vista de facturación](https://lucid.app/lucidchart/c6c3d0ab-9474-4246-b540-90dbf4d6fac5/edit?referringApp=chatgpt) muestra usuarios y roles, productos, destinatarios, facturas, renglones, pagos de factura y terminales. La [vista de configuración y envíos](https://lucid.app/lucidchart/a201228c-ff6d-46c7-a182-af5c6f005b00/edit?referringApp=chatgpt) muestra usuarios, configuración del comercio, suscripciones, pagos de suscripción, envíos fiscales y facturas.
 
-Archivo principal propuesto: `02_Entidad_Relacion_Desde_Cero_Verificado.drawio`.
+Los nombres de tablas y campos se conservan tal como aparecen en las migraciones; las descripciones están en español. El titular y el cajero se representan como filas de `users` con roles, y `invoices.recipient_id` es opcional. Estas dos vistas cubren tablas de negocio relevantes, no todas las tablas del framework.
+
+Archivo local de referencia: `02_Entidad_Relacion_Desde_Cero_Verificado.drawio`; es una vista parcial y puede diferir de los dos archivos Lucid.
 
 ## 3. Modelo de clases
 
