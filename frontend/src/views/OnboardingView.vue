@@ -406,7 +406,7 @@ async function finishOnboarding() {
           <p v-if="error" class="onb-error">{{ error }}</p>
           <button class="btn btn-primary onb-btn" @click="finishOnboarding" :disabled="saving" id="onb-finish">
             <span v-if="saving" class="spinner"></span>
-            <span v-else>🚀 Ir al Dashboard</span>
+            <span v-else>🚀 Ir al panel</span>
           </button>
         </div>
       </Transition>
