@@ -32,7 +32,7 @@ La app es nativa y está desarrollada en Java. Permite iniciar sesión y consult
 
 La app no permite tomar, seleccionar, subir ni guardar fotos de productos. El logo ubicado en `app/src/main/res/drawable/logo.png` es un recurso gráfico empaquetado dentro de la aplicación. No es una foto subida por el usuario ni se almacena en una carpeta de imágenes del teléfono.
 
-El APK de evaluación es una compilación debug para Android 7.0 o superior. Requiere Internet y un usuario habilitado en el servidor. La descarga está en [GitHub Releases](https://github.com/roycttic-ux/FactuFlashMovil/releases/tag/debug-2026-12-04). Gradle completó `assembleDebug`, `testDebugUnitTest` y `lintDebug`; algunas tareas de prueba estaban `UP-TO-DATE`. No había teléfono ni emulador conectado, por lo que no hay una prueba visual o instalación en dispositivo registrada. No es una versión de tienda ni tiene firma de distribución.
+El APK actual y los informes se descargan del artefacto `apk-y-pruebas-factuflash-movil` en la [ejecución 24 de GitHub Actions](https://github.com/roycttic-ux/FactuFlashMovil/actions/runs/47356934406), disponible hasta el 3 de enero de 2027. Esa ejecución compiló la app, pasó pruebas unitarias y revisión estática, verificó la API con datos ficticios y ejecutó una prueba instrumentada de pantallas en emulador Android. No es una prueba en teléfono físico ni usa el servidor productivo. El APK es una compilación debug, no está firmado para distribución.
 
 El cliente móvil usa por defecto `https://factuflash.com.ar/api/v1/`. La existencia de esa URL en la configuración de la app no demuestra que la API esté disponible ni que el sistema esté desplegado correctamente.
 
@@ -68,7 +68,7 @@ Las credenciales y claves de producción pertenecen a la configuración privada 
 
 ## Cuentas de prueba
 
-El seeder de Laravel crea un usuario de desarrollo usando `DatabaseSeeder.php` y `UserFactory.php`. La cuenta sirve para una base local y no debe utilizarse en producción. El README público indica dónde se define, sin publicar la contraseña.
+El seeder de Laravel crea un usuario de desarrollo usando `DatabaseSeeder.php` y `UserFactory.php`. La cuenta sirve para una base local y no debe utilizarse en producción. El README público explica que el seeder crea una cuenta local de demostración. Sus credenciales de desarrollo no sirven para producción y no se publican juntas en este repositorio.
 
 También existe `api/seed_test_user.php`, que apunta a una base diferente de la configuración registrada en `base_de_datos.sql`. No se debe ejecutar sin revisar antes la conexión y el entorno.
 
@@ -81,6 +81,6 @@ También existe `api/seed_test_user.php`, que apunta a una base diferente de la 
 - El logo de Android está incluido en el APK; la app no guarda fotos de usuario.
 - Nginx sirve la web y deriva las solicitudes de API a Laravel/PHP-FPM.
 - Hay que respaldar tanto la base de datos como los archivos subidos.
-- La compilación Android pasó los pasos registrados, pero falta una prueba visual en un dispositivo.
+- La ejecución 24 completó una prueba instrumentada de interfaz en emulador. Queda pendiente instalarla en un teléfono físico si la evaluación requiere esa evidencia.
 
 Esta guía describe los repositorios y el código revisados. No confirma que el servidor público esté disponible ni que la emisión ante ARCA esté habilitada en producción.
