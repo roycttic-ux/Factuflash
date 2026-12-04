@@ -1,56 +1,49 @@
-# FactuFlash: carpeta de entrega
+# FactuFlash — guía del paquete de entrega
 
-**Proyecto:** Sistema web de gestión y facturación, con app Android de consulta.  
-**Estudiante:** Ulises Roig; proyecto individual.  
-**Correo institucional:** ulises.roig@davinci.edu.ar.  
-**Repositorio web/API:** https://github.com/roycttic-ux/Factuflash.  
-**Proyecto Android:** `C:\xampp\htdocs\factuflashmovil`, con Git y remoto separado: https://github.com/roycttic-ux/FactuFlashMovil.
+**Proyecto:** sistema web de gestión y facturación, con una aplicación Android de consulta.  
+**Autor:** Ulises Roig, trabajo individual.  
+**Repositorio web y API:** [roycttic-ux/Factuflash](https://github.com/roycttic-ux/Factuflash).  
+**Repositorio Android:** [roycttic-ux/FactuFlashMovil](https://github.com/roycttic-ux/FactuFlashMovil). Los proyectos tienen historiales Git separados.
 
-## Cómo empezar
+## Por dónde empezar
 
-1. Abrí `index.html` para encontrar los archivos de esta carpeta.
-2. Leé las consignas de `00_CONSIGNAS/` y luego `02_CORREGIDOS/Matriz_Trazabilidad_Entregables.md`, que coteja la guía 2025.05 y el relevamiento de grupos 2026-02. El checklist Word conserva el cotejo anterior y se mantiene como referencia.
-3. Leé `Guia_Estudio_y_Defensa_FactuFlash.md` para estudiar la arquitectura, los diagramas, el almacenamiento de fotos y las preguntas de exposición.
-4. Leé `Android_Estado_Verificado.md` para el alcance y la descarga de la app móvil.
-5. Si vas a grabar la demo o el video comercial, usá `Guion_Videos_Demo_y_Comercial.md`; el guion no reemplaza la grabación ni la prueba.
-6. Conservá `01_ORIGINALES/` sin cambios y usá las versiones de `02_CORREGIDOS/` para la entrega.
+1. Consultá la [matriz de entregables](02_CORREGIDOS/Matriz_Trazabilidad_Entregables.md). Distingue los documentos disponibles de las pruebas y aprobaciones que todavía faltan.
+2. Estudiá la [guía de exposición](02_Guia_de_Exposicion.md) para repasar el funcionamiento, la arquitectura, las relaciones de datos, las fotos y el alcance móvil.
+3. Revisá el [índice de diagramas Lucid](03_DIAGRAMAS/README_Lucid.md) para abrir los modelos editables actuales.
+4. Usá el [plan de cierre](02_CORREGIDOS/Plan_de_Cierre_Ordenado.md) para organizar las pruebas y evidencias pendientes.
+5. Para probar cuentas, seguí la [guía de cuentas locales](05_Cuentas_Prueba_Locales.md). No son accesos para el sitio público.
 
-## Archivos principales
+## Material de esta carpeta
 
-- `00_CONSIGNAS/`: lista de entregables 2025.05, lista de relevamiento 2026-02 y pasos de presentación recibidos de la institución.
-- `01_ORIGINALES/`: propuestas y presentaciones originales, conservadas como referencia.
-- `02_CORREGIDOS/`: matriz oficial, requisitos separados web/Android, casos de uso, manuales, FODA, SCAMPER, investigación de usuarios, factibilidad y seguridad.
-- `03_DIAGRAMAS/`: diagramas editables, anexos y cronogramas. La cronología de junio a diciembre muestra hitos verificables y marca como faltante el período sin commits identificables.
-- `04_PDF_FINAL_BORRADOR/`: fuentes LaTeX y compilación de trabajo. El PDF publicado necesita regenerarse para incluir el DER actualizado y revisar otra vez sus páginas; sigue siendo borrador mientras falten pruebas de aceptación, evidencias institucionales y aprobación del tutor.
-- `Guia_Estudio_y_Defensa_FactuFlash.md`: guía de estudio oral y técnica.
-- `Android_Estado_Verificado.md`: funciones comprobadas, límites y APK móvil.
-- `Guion_Videos_Demo_y_Comercial.md`: texto de apoyo para grabaciones todavía pendientes.
-- `05_Cuentas_Prueba_Locales.md`: datos de las cuentas locales de prueba; no compartir ni publicar como acceso de producción.
+- `02_CORREGIDOS/`: matriz, requisitos, casos de uso, manuales, análisis FODA, SCAMPER, factibilidad y relevamiento.
+- `03_DIAGRAMAS/`: referencias a Lucid, archivos draw.io, prototipos, interfaces y cronograma.
+- `04_PDF_FINAL_BORRADOR/`: fuentes LaTeX y borradores.
+- [Guía de exposición](02_Guia_de_Exposicion.md).
+- [Estado técnico Android](Android_Estado_Verificado.md).
+- [Guion de videos demo y comercial](Guion_Videos_Demo_y_Comercial.md); es un guion, no una grabación.
+- [Guía de despliegue](../GUIA_DESPLIEGUE.md).
+- [Cuentas de prueba locales](05_Cuentas_Prueba_Locales.md).
 
-## Hechos técnicos confirmados
+Las consignas y documentos originales recibidos de la institución se conservan en la carpeta local del proyecto, pero no forman parte de este repositorio público. No se publican aquí por tratarse de material institucional.
 
-La web está hecha con Vue 3/TypeScript/Vite; la API usa Laravel 12, PHP 8.2 y Sanctum; Docker declara MySQL 8.0, PHP-FPM y Nginx. Web y Android se comunican con la API; el móvil es una aplicación de consulta.
+## Funcionamiento comprobado en el código
 
-La API web guarda imágenes de producto en `api/storage/app/public/products/` y logos comerciales en `api/storage/app/public/logos/`. MySQL conserva las rutas y los bytes quedan en archivos. El volumen Docker `api_storage` persiste el directorio `storage`. La aplicación Android no permite subir fotos; su logo está empaquetado en el APK.
+La web usa Vue 3, TypeScript y Vite; la API usa Laravel 12, PHP 8.2 y Sanctum; la configuración Docker declara MySQL 8, PHP-FPM y Nginx. Android es un cliente Java separado que consulta la API. En esta versión, Android no crea ni modifica facturas.
 
-El frontend compiló con `npm run build` el 4/12/2026. Android compiló y generó un APK de depuración el mismo día. Android completó una prueba automatizada de interfaz en emulador con API local/SQLite y Turnstile simulado; no equivale a una prueba con dispositivo físico, servidor público ni aceptación integral.
+La web guarda imágenes de productos en `api/storage/app/public/products/` y logos comerciales en `api/storage/app/public/logos/`. MySQL conserva las rutas; los archivos permanecen en el almacenamiento de Laravel. En Docker, el volumen `api_storage` conserva esos archivos. Android no permite cargar fotos; el logo de la app está incluido dentro del APK.
 
-## Pendientes que impiden cerrar la entrega
+## Evidencia de compilación y pruebas automatizadas
 
-- La portada y el acceso de `https://factuflash.com.ar` respondieron HTTP 200 el 4 de diciembre de 2026. El acceso público aún muestra «EMAIL» en inglés, aunque el código está en español. El despliegue de los cambios no llegó al servidor porque SCP no recibió clave SSH ni contraseña; faltan acceso autenticado y operaciones.
-- Comprobar desde una sesión sin iniciar que abran los repositorios separados, el APK de evaluación y la documentación pública: https://github.com/roycttic-ux/Factuflash/tree/main/documentacion_final.
-- Instalar el APK en un dispositivo y registrar evidencia visual.
-- Ejecutar los casos de aceptación en web y móvil y completar resultados.
-- Revisar con el tutor los prototipos móvil/web, las interfaces entre sistemas y el diagrama de clases de diseño ya preparados.
-- Confirmar las fechas del Gantt y consolidar la encuesta/entrevista desde su fuente.
-- Revisar la configuración de TLS y el estado del despliegue público.
-- Cotejar el modelo ER y los diagramas con las migraciones/clases actuales.
-- El PDF único con anexos ya está compilado y revisado visualmente; queda pendiente una última revisión institucional y del tutor.
-- El guion para los videos demo y comercial está en `Guion_Videos_Demo_y_Comercial.md`. Grabar ambos con cuentas y recorridos comprobados; probar antes el acceso y las operaciones de la demo.
-- Recuperar registros del primer parcial, segundo parcial y simulacro si fueron realizados.
-- Solicitar revisión y aprobación del tutor; solo después seguir los pasos institucionales de defensa.
+La [ejecución 9 de GitHub Actions](https://github.com/roycttic-ux/Factuflash/actions/runs/47390652872) aprobó 109 pruebas de API (432 aserciones), compiló la interfaz web y comprobó en CI el seeder local de cuatro perfiles ficticios. Esto no crea cuentas en la base XAMPP del usuario ni en la demo pública.
 
-No se debe llamar “aprobado” o “listo para entregar” a un borrador que mantiene esos pendientes.
-**Actualización de repositorios y APK**
+La [ejecución 24 de Android](https://github.com/roycttic-ux/FactuFlashMovil/actions/runs/47356934406) compiló la aplicación y ejecutó pruebas automatizadas, incluida una prueba de interfaz en emulador con una API local y datos ficticios. El APK es de depuración; falta instalarlo y probarlo en un teléfono físico y con un servidor real.
 
-El código web y el cliente Android están en proyectos separados. La rama Android se publica en https://github.com/roycttic-ux/FactuFlashMovil; la web/API continúa en https://github.com/roycttic-ux/Factuflash. El APK de evaluación se obtiene desde https://github.com/roycttic-ux/FactuFlashMovil/actions/runs/47356934406, run 24, artefacto 15852658103 (vence el 3/1/2027). Es una compilación de depuración, no una versión de tienda. CI completó una prueba de interfaz en emulador con API local; falta instalarlo en teléfono físico y probar contra un servidor real.
+## Estado de entrega
+
+El [PDF del proyecto](FactuFlash_Proyecto_Final.pdf) es todavía un borrador y no contiene las imágenes Lucid actuales. Hace falta regenerarlo e inspeccionar cada página antes de entregarlo. La fuente `main.tex` compila, pero no genera ni reemplaza el PDF publicado.
+
+El acceso público respondía HTTP 200 en la revisión del 4 de diciembre de 2026 y todavía mostraba «EMAIL» en inglés, aunque el código fuente está en español. El último despliegue falló antes de copiar archivos por falta de autenticación SSH. El flujo ya admite contraseña o clave privada, pero faltan los secretos del servidor y una nueva ejecución exitosa.
+
+También quedan pruebas de aceptación web y móvil con evidencia, validación en dispositivo físico y del sitio desplegado, revisión del tutor y grabación de los videos. La [matriz](02_CORREGIDOS/Matriz_Trazabilidad_Entregables.md) y el [plan de cierre](02_CORREGIDOS/Plan_de_Cierre_Ordenado.md) mantienen el detalle.
+
+No se presenta como aprobada una función que no se haya probado, ni como terminada una entrega que conserve esos pendientes.
