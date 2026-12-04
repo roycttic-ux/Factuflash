@@ -21,13 +21,15 @@ El [diagrama actualizado en Lucid](https://lucid.app/lucidchart/8685ba31-2985-4b
 
 Los dos [diagramas ER actuales en Lucid](https://github.com/roycttic-ux/Factuflash/blob/main/documentacion_final/03_DIAGRAMAS/README_Lucid.md) se cotejaron con las migraciones de `api/database/migrations`. Uno muestra usuarios, productos, destinatarios, facturas, renglones, pagos y terminales; el otro, configuración, suscripciones y envíos fiscales. Son vistas parciales del modelo de negocio: no incluyen todas las tablas del framework.
 
+Para explicar las relaciones, seguí el encabezado de `invoices` hasta sus `invoice_items`: una factura puede tener varios renglones y cada renglón referencia un producto. `recipient_id` puede quedar vacío, así que la factura no siempre requiere un destinatario registrado. Los cajeros son usuarios con `role=cashier` vinculados al titular mediante `owner_id`; no hay una tabla separada llamada `cashiers`.
+
 ### Modelo de clases
 
 Resume responsabilidades y relaciones del diseño orientado a objetos. Por ejemplo, los controladores reciben solicitudes y los modelos representan datos que Laravel consulta o guarda. Es una vista conceptual.
 
 ### Arquitectura
 
-Ubica las piezas: navegador, frontend Vue, API Laravel, MySQL y almacenamiento de archivos. En Docker, Nginx recibe el tráfico web y deriva las llamadas de API a Laravel. Android se conecta a la API como otro cliente. Las imágenes web se guardan en `api/storage/app/public/products/` y los logos en `api/storage/app/public/logos/`; el volumen `api_storage` conserva esos archivos. MySQL guarda las rutas, no los archivos de imagen.
+Ubica las piezas: navegador, frontend Vue, API Laravel, MySQL y almacenamiento de archivos. En la web, Vue envía una solicitud HTTP a Laravel; Sanctum y los controles de permisos autorizan el acceso, Laravel aplica las reglas y consulta o actualiza MySQL. La respuesta JSON vuelve a Vue. Android es otro cliente: usa Retrofit y Gson para pedir datos a la API y mostrarlos. En Docker, Nginx recibe el tráfico web y comunica las solicitudes con PHP-FPM/Laravel. Las imágenes web se guardan en `api/storage/app/public/products/` y los logos en `api/storage/app/public/logos/`; el volumen `api_storage` conserva esos archivos. MySQL guarda las rutas, no los archivos de imagen.
 
 ### Componentes
 
