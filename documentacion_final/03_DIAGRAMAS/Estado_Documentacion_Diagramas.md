@@ -4,7 +4,7 @@ La consigna incluye modelos y documentación de prueba. Las fuentes editables se
 
 ## Preparados
 
-- Diagrama de casos de uso.
+- Diagrama UML de casos de uso en Lucid para web, API y Android; actores y operaciones cotejados con el alcance implementado. [Abrir diagrama](https://lucid.app/lucidchart/8685ba31-2985-4b88-a1c6-2944802aba16/edit?referringApp=chatgpt). Android se limita a iniciar sesión y consultar datos; no emite facturas.
 - Dos modelos ER Lucid, separados en facturación y configuración/envíos, alineados con las tablas y claves foráneas revisadas en las migraciones.
 - Diagrama de clases conceptual.
 - Arquitectura y componentes.
