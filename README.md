@@ -27,14 +27,14 @@ Copy-Item .env.example .env
 php artisan key:generate
 ```
 
-El archivo `.env.example` viene configurado con SQLite. Si vas a usar MySQL, cambia `DB_CONNECTION`, `DB_HOST`, `DB_DATABASE`, `DB_USERNAME` y `DB_PASSWORD` en `.env` antes de migrar.
+El archivo `.env.example` viene configurado con SQLite. Si vas a usar MySQL, cambia `DB_CONNECTION`, `DB_HOST`, `DB_DATABASE`, `DB_USERNAME` y `DB_PASSWORD` en `.env` antes de migrar. Para crear cuentas ficticias locales, agrega `FACTUFLASH_DEMO_PASSWORD` con una clave elegida por vos; no subas `.env` a Git.
 
 ```powershell
 php artisan migrate --seed
 php artisan serve
 ```
 
-Laravel queda disponible en `http://localhost:8000`. El seeder crea una cuenta de demostración local con rol de dueño. La configuración de desarrollo usa claves de prueba de Turnstile para permitir el acceso en `localhost`. La cuenta y las claves son solo para desarrollo; no uses esa configuración en producción.
+Laravel queda disponible en `http://localhost:8000`. En `APP_ENV=local`, el seeder prepara perfiles de titular, administrador, cajero y usuario general; en `testing` usa la clave de desarrollo `password`. Fuera de esos entornos no crea cuentas. La configuración de desarrollo usa claves de prueba de Turnstile para permitir el acceso en `localhost`. Consultá la [guía de cuentas locales](documentacion_final/05_Cuentas_Prueba_Locales.md); no uses esas cuentas ni claves en producción.
 
 ### 2. Web
 
