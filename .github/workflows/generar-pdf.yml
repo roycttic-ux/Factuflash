@@ -1,28 +1,20 @@
-name: Generar informe PDF
+name: Generar borrador PDF auxiliar
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - "Propuesta_Sistema_Facturacion.md"
-      - "documentacion_final/*.md"
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   generar-pdf:
-    name: Generar y guardar el PDF
+    name: Generar borrador auxiliar sin reemplazar el PDF final
     runs-on: ubuntu-latest
-    concurrency:
-      group: factuflash-pdf-final
-      cancel-in-progress: false
     steps:
       - name: Descargar el repositorio
         uses: actions/checkout@v4
 
-      - name: Convertir la documentación a PDF
+      - name: Convertir las notas previas a un PDF auxiliar
         run: |
           docker run --rm \
             -v "$GITHUB_WORKSPACE:/data" \
@@ -41,10 +33,10 @@ jobs:
             -V colorlinks=true \
             -V linkcolor=blue \
             -V urlcolor=blue \
-            --metadata title="FactuFlash — Proyecto final" \
+            --metadata title="FactuFlash — Borrador auxiliar" \
             --metadata author="Ulises Roig" \
             --metadata date="4 de diciembre de 2026" \
-            -o documentacion_final/FactuFlash_Proyecto_Final.pdf \
+            -o documentacion_final/FactuFlash_Borrador_Automatizado.pdf \
             documentacion_final/00_Portada.md \
             Propuesta_Sistema_Facturacion.md \
             documentacion_final/01_Arquitectura_Web.md \
@@ -53,14 +45,10 @@ jobs:
             documentacion_final/03_Estado_de_Verificacion.md \
             documentacion_final/04_Estado_Tecnico_Android.md
 
-      - name: Guardar el PDF
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add documentacion_final/FactuFlash_Proyecto_Final.pdf
-          if git diff --cached --quiet; then
-            echo "El PDF ya estaba actualizado."
-          else
-            git commit -m "Guardar PDF actualizado"
-            git push origin HEAD:main
-          fi
+      - name: Publicar borrador como artefacto temporal
+        uses: actions/upload-artifact@v4
+        with:
+          name: FactuFlash-Borrador-Automatizado
+          path: documentacion_final/FactuFlash_Borrador_Automatizado.pdf
+          if-no-files-found: error
+          retention-days: 7
