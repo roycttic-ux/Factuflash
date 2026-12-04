@@ -66,8 +66,8 @@ También existe `api/seed_test_user.php`, configurado para una base distinta de 
 - Hay que respaldar tanto la base MySQL como el volumen de archivos.
 - Web y Android se entregan en repositorios distintos. La documentación móvil completará la URL del repo, funciones reales, llamadas a la API, guardado temporal de fotos y resultado de compilación del APK.
 
-## Diferencias en los textos antiguos
+## Versiones del repositorio
 
-La guía de despliegue antigua menciona Laravel 11, pero el código vigente requiere Laravel 12 en `api/composer.json` y PHP 8.2 en `api/Dockerfile`. El README principal ya se corrigió para indicar las versiones actuales. Para dependencias prevalecen los archivos de configuración del código.
+`api/composer.json` requiere Laravel 12 y `api/Dockerfile` usa PHP 8.2. El README principal y la guía de despliegue se actualizaron para reflejar esas versiones.
 
 Esta ficha cubre únicamente lo comprobado en el repositorio web. No sustituye la lista oficial de entregables ni afirma que el APK haya sido compilado o probado.
