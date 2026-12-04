@@ -17,7 +17,9 @@
 
 ## Despliegue web
 
-En las ejecuciones de GitHub Actions n.º 7, 8, 9 y 10 revisadas el 4 de diciembre de 2026, el paso **“Subir archivos al servidor”** terminó con error. El registro de la ejecución n.º 10 informa: `can't connect without a private SSH key or password`. El paso siguiente, que instala dependencias y compila, quedó omitido. GitHub Actions no recibió una clave privada ni una contraseña para la conexión SCP. El workflow se ajustó para omitir cambios solo documentales, así que editar Markdown o la carpeta `documentacion_final/` ya no intenta desplegar la aplicación. Los cambios de código siguen activando el despliegue y requieren configurar esa conexión.
+En las ejecuciones de GitHub Actions n.º 7 a 12 revisadas el 4 de diciembre de 2026, el paso **“Subir archivos al servidor”** terminó con error. El registro de la ejecución n.º 12 informa: `can't connect without a private SSH key or password`. El paso siguiente, que instala dependencias y compila, quedó omitido. GitHub Actions no recibió una clave privada ni una contraseña para la conexión SCP.
+
+Después de esas ejecuciones, el workflow se ajustó para ignorar cambios de Markdown, de `documentacion_final/`, de `.gitignore` y del propio workflow. Esos cambios documentales ya no intentan desplegar la aplicación. Los cambios de código siguen activando el despliegue y requieren configurar la autenticación del servidor.
 
 La API de GitHub no muestra despliegues registrados para este repositorio. Eso no permite descartar un servidor configurado fuera de GitHub, pero no hay evidencia de producción verificable desde el repo.
 
