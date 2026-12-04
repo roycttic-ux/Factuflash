@@ -52,9 +52,9 @@ Una foto escogida en Android no llega al servidor hasta que la app la envía a l
 
 La imagen de API parte de `php:8.2-fpm-alpine`. La interfaz se compila con Node 20 y se copia a la imagen final de Nginx. Docker publica los puertos 80 y 443. Las claves y credenciales de producción van en variables privadas, nunca en la documentación.
 
-## Cuenta de demostración
+## Cuentas para probar localmente
 
-El README del repositorio describe una cuenta de muestra. El volcado SQL contiene el registro y un hash de contraseña, pero eso no confirma que la contraseña publicada siga funcionando. Hay que probar el acceso en una instalación local antes de la defensa.
+El seeder de Laravel crea un usuario de prueba a partir de `DatabaseSeeder.php` y `UserFactory.php`. Las credenciales de esa cuenta son solo para una base de desarrollo; no deben utilizarse en producción. El README público ya no publica contraseñas de demostración.
 
 También existe `api/seed_test_user.php`, configurado para una base distinta de la que declara `base_de_datos.sql`. No debe ejecutarse sin revisar antes la conexión y el entorno; no es un mecanismo para crear cuentas de producción.
 
@@ -68,6 +68,6 @@ También existe `api/seed_test_user.php`, configurado para una base distinta de 
 
 ## Diferencias en los textos antiguos
 
-El README principal dice Laravel 10 y la guía de despliegue menciona Laravel 11. El código vigente requiere Laravel 12 en `api/composer.json` y PHP 8.2 en `api/Dockerfile`. Para versión y dependencias prevalecen esos archivos de configuración; conviene corregir los textos viejos al integrar toda la entrega.
+La guía de despliegue antigua menciona Laravel 11, pero el código vigente requiere Laravel 12 en `api/composer.json` y PHP 8.2 en `api/Dockerfile`. El README principal ya se corrigió para indicar las versiones actuales. Para dependencias prevalecen los archivos de configuración del código.
 
 Esta ficha cubre únicamente lo comprobado en el repositorio web. No sustituye la lista oficial de entregables ni afirma que el APK haya sido compilado o probado.
