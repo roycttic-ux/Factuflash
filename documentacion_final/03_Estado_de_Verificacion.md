@@ -16,6 +16,8 @@
 - Nginx sirve la interfaz y recibe las solicitudes dirigidas a la API.
 - La documentación enlaza diagramas editables en Lucid. Los modelos ER y de clases se describen como conceptuales.
 - La documentación web y móvil está redactada en español y describe ambos repositorios por separado.
+- `npm run build` terminó correctamente en el proyecto local con TypeScript/Vite.
+- `php artisan test` terminó con 108 pruebas aprobadas y 430 aserciones. Estas pruebas automatizadas no sustituyen los recorridos manuales de aceptación.
 
 ## Confirmado en el repositorio Android
 
@@ -31,7 +33,7 @@
 
 ## Despliegue
 
-La portada de `https://factuflash.com.ar` respondió HTTP 200 el 4 de diciembre de 2026 y mostró el título “FactuFlash · Tu negocio, en orden”. Esa comprobación confirma que carga la página pública; no prueba el inicio de sesión, las operaciones internas ni la emisión fiscal. La configuración de Android contiene una dirección de API; eso por sí solo no demuestra que el servicio esté disponible. No se afirma que el sistema funcione en producción.
+La portada de `https://factuflash.com.ar` respondió HTTP 200 el 4 de diciembre de 2026 y mostró el título “FactuFlash · Tu negocio, en orden”. Esa comprobación confirma que carga la página pública; no prueba el inicio de sesión, las operaciones internas ni la emisión fiscal. La configuración de Android contiene una dirección de API; eso por sí solo no demuestra que el servicio esté disponible. El último flujo de GitHub Actions, en el commit `2b7df7a`, falló en el paso de subida SCP al servidor; la instalación y compilación remotas quedaron omitidas. La causa concreta no se pudo confirmar con la información pública del estado del job. No se afirma que el sistema funcione en producción.
 
 ## Historia de GitHub
 
