@@ -25,7 +25,7 @@
 | Requisitos no funcionales Android | Mismo archivo, sección Android | **Parcial:** configuración revisada; falta validación dinámica. |
 | Casos de uso y especificación | `02_CORREGIDOS/Casos_de_Uso_y_Especificaciones_FactuFlash.md` | **Disponible:** confirmar nombres de roles/pantallas en la demo. |
 | Diagrama de casos de uso | `03_DIAGRAMAS/01_Casos_de_Uso_Desde_Cero.drawio`; Lucid: `e96eefb3-3802-4acd-b6ef-fa5ca604a23b` | **Disponible como modelo:** revisar roles y alcance con tutor; Android es de consulta. |
-| Casos de prueba | `03_DIAGRAMAS/Casos_de_Prueba_FactuFlash.md` y suite automatizada de Laravel | **Parcial:** las 108 pruebas existentes y 430 aserciones pasaron en local; faltan recorridos manuales de aceptación con evidencia. |
+| Casos de prueba | `03_DIAGRAMAS/Casos_de_Prueba_FactuFlash.md` y suite automatizada de Laravel | **Parcial:** en local, PHP 8.2 con SQLite en memoria aprobó 109 pruebas y 432 aserciones; faltan recorridos manuales de aceptación con evidencia. |
 
 ## Diseño y arquitectura
 
@@ -94,7 +94,7 @@ La lista institucional agrupa los puntos en diez categorías. Esta tabla los con
 | 2. Requisitos — no funcionales Mobile y Web | Mismo documento | Parcial; criterios definidos, faltan comprobaciones dinámicas. |
 | 3. Análisis — especificación de casos de uso | `02_CORREGIDOS/Casos_de_Uso_y_Especificaciones_FactuFlash.md` | Borrador; cotejar roles y pantallas en un recorrido real. |
 | 3. Análisis — diagrama de casos de uso | `03_DIAGRAMAS/01_Casos_de_Uso_Desde_Cero.drawio` | Modelo disponible; revisión de alcance con tutor pendiente. |
-| 3. Análisis — casos de prueba | `03_DIAGRAMAS/Casos_de_Prueba_FactuFlash.md`; suite Laravel | Parcial; 108 pruebas y 430 aserciones pasaron localmente; faltan recorridos manuales con evidencia. |
+| 3. Análisis — casos de prueba | `03_DIAGRAMAS/Casos_de_Prueba_FactuFlash.md`; suite Laravel | Parcial; 109 pruebas y 432 aserciones pasaron localmente con PHP 8.2 y SQLite en memoria; faltan recorridos manuales con evidencia. |
 | 4. Diseño — diagrama de clases | `03_DIAGRAMAS/03_Clases_Desde_Cero_Verificado.drawio` | Conceptual; contrastar relaciones con modelos Laravel. |
 | 4. Diseño — DER | `03_DIAGRAMAS/02_Entidad_Relacion_Desde_Cero_Verificado.drawio` | Conceptual; cotejar con migraciones antes de llamarlo modelo físico. |
 | 4. Diseño — prototipo de interfaz Mobile y Web | `03_DIAGRAMAS/Prototipo_Interfaz_Android.drawio`; `Prototipo_Interfaz_Web.drawio` | Wireframes; son bocetos, no capturas ni pruebas de aceptación. |
@@ -117,6 +117,7 @@ La lista institucional agrupa los puntos en diez categorías. Esta tabla los con
 ### Cotejo de la consigna Da Vinci 2025.05
 
 El PDF integral contiene portada con logos, nombre, datos del alumno y una captura real de la landing local, además de índice, paginación y anexos. El panel que aparece en la landing es ilustrativo y usa datos de ejemplo; no es una pantalla autenticada. Falta confirmar la fecha de defensa. La consigna requiere además demo de ambas aplicaciones, cuentas de acceso por roles y validación del tutor: esos puntos no se declaran cumplidos sin evidencia.
+
 
 
 

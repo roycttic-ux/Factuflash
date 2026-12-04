@@ -107,7 +107,7 @@ Las copias de MySQL no incluyen por sí mismas las imágenes que están en `api_
 
 ## 7. Pruebas: qué se espera y qué no afirmar
 
-La matriz de pruebas describe escenarios manuales; no equivale a evidencia de que todos se hayan ejecutado. En la revisión del 4 de diciembre de 2026, `npm run build` terminó correctamente y `php artisan test` aprobó 108 pruebas con 430 aserciones. Android también completó `assembleDebug`, `testDebugUnitTest` y `lintDebug`. Son resultados de compilación y pruebas automatizadas locales, no de aceptación integral.
+La matriz de pruebas describe escenarios manuales; no equivale a evidencia de que todos se hayan ejecutado. En la revisión del 4 de diciembre de 2026, `npm run build` terminó correctamente y `php artisan test` aprobó localmente 109 pruebas con 432 aserciones en PHP 8.2 y SQLite en memoria. GitHub Actions también registra su propia suite web/API aprobada (run 3: 108 pruebas, 430 aserciones) y Android aprobó `assembleDebug`, `testDebugUnitTest` y `lintDebug` en el run 24. Son resultados automatizados; no equivalen a aceptación integral.
 
 El último intento de despliegue falló al iniciar SCP porque no estaban configuradas las credenciales SSH. No se ejecutaron la instalación ni la compilación en el servidor; la cuenta propietaria debe revisar los secretos de despliegue antes de volver a intentarlo.
 
@@ -181,3 +181,4 @@ En la web, el controlador de productos guarda archivos en el disco público de L
 **Actualización sobre la aplicación móvil**
 
 La web y Android están en repositorios distintos: https://github.com/roycttic-ux/Factuflash y https://github.com/roycttic-ux/FactuFlashMovil. Android permite iniciar sesión y consultar panel, productos, clientes y facturas de una cuenta existente; en el código revisado no emite ni modifica facturas y no sube fotos. El logo móvil viene incluido dentro del APK. La versión actual en español se descarga desde https://github.com/roycttic-ux/FactuFlashMovil/actions/runs/47356934406. GitHub Actions comprobó compilación y una prueba automatizada de interfaz en emulador con API local; falta instalarla en un teléfono físico y probar con un servidor real.
+

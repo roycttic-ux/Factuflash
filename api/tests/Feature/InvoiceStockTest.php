@@ -6,6 +6,7 @@ use App\Models\User;
 use App\Models\Product;
 use App\Services\AfipService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
 class InvoiceStockTest extends TestCase
@@ -40,7 +41,7 @@ class InvoiceStockTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function it_deducts_stock_correctly_for_simple_products()
     {
         $user = User::factory()->create();
@@ -64,7 +65,7 @@ class InvoiceStockTest extends TestCase
         $this->assertEquals(7, $product->refresh()->stock);
     }
 
-    /** @test */
+    #[Test]
     public function it_deducts_stock_correctly_for_variants()
     {
         $user = User::factory()->create();
@@ -99,7 +100,7 @@ class InvoiceStockTest extends TestCase
         $this->assertEquals(5, $updatedProduct->variants[0]['stock']); // Sigue igual
     }
 
-    /** @test */
+    #[Test]
     public function it_does_not_deduct_stock_for_unlimited_items()
     {
         $user = User::factory()->create();

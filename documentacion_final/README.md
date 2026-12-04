@@ -36,6 +36,7 @@ No se considera completo un requisito solo porque exista un título o un diagram
 
 ## Verificación del 4 de diciembre de 2026
 
-El frontend web compiló con `npm run build`. La suite existente de Laravel terminó con 108 pruebas aprobadas y 430 aserciones. En Android finalizaron `assembleDebug`, `testDebugUnitTest` y `lintDebug`; el APK publicado coincide con el archivo local. La portada y la pantalla pública de acceso respondieron HTTP 200. El acceso todavía muestra «EMAIL» en inglés, aunque el código fuente está en español; no se probaron credenciales ni operaciones. El último despliegue falló en SCP porque no recibió clave SSH ni contraseña, así que no copió los archivos ni ejecutó la instalación remota. Revisar los secretos `VPS_HOST` y `VPS_PASSWORD` de GitHub Actions. La prueba móvil, las cuentas de evaluación y la validación real ante ARCA siguen pendientes.
+El frontend web compiló con `npm run build`. La suite local de Laravel terminó con 109 pruebas aprobadas y 432 aserciones usando PHP 8.2 y SQLite en memoria; GitHub Actions conserva el resultado de su propia ejecución 3 (108 pruebas, 430 aserciones). En Android finalizaron `assembleDebug`, `testDebugUnitTest` y `lintDebug`; el APK publicado coincide con el archivo local. La portada y la pantalla pública de acceso respondieron HTTP 200. El acceso todavía muestra «EMAIL» en inglés, aunque el código fuente está en español; no se probaron credenciales ni operaciones. El último despliegue falló en SCP porque no recibió clave SSH ni contraseña, así que no copió los archivos ni ejecutó la instalación remota. Revisar los secretos `VPS_HOST` y `VPS_PASSWORD` de GitHub Actions. La prueba móvil, las cuentas de evaluación y la validación real ante ARCA siguen pendientes.
+
 
 

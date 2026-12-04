@@ -17,6 +17,7 @@
 - La documentación enlaza diagramas editables en Lucid. Los modelos ER y de clases se describen como conceptuales.
 - Web/API y Android se mantienen en repositorios separados y la documentación está en español.
 - La [ejecución 3 de GitHub Actions para web y API](https://github.com/roycttic-ux/Factuflash/actions/runs/47355698323) pasó las 108 pruebas de Laravel (430 aserciones), compiló la interfaz Vue para producción y ejecutó las migraciones y el seeder local. Estas comprobaciones no reemplazan recorridos manuales de aceptación.
+- La suite local del 4 de diciembre de 2026, con XAMPP PHP 8.2 y DB_CONNECTION=sqlite / DB_DATABASE=:memory:, aprobó 109 pruebas y 432 aserciones. No es una prueba de producción ni de aceptación manual.
 
 ## Confirmado en el repositorio Android
 
@@ -49,3 +50,4 @@ El repositorio público [IIulixesII/Tp_Facturacion](https://github.com/IIulixesI
 - Generar el PDF con el flujo `Generar informe PDF` y revisar visualmente su paginación, enlaces y diagramas antes de presentarlo. La lista oficial de entregables debe cotejarse contra el archivo generado.
 
 No se da por cumplido ningún punto que todavía no tenga evidencia directa.
+
