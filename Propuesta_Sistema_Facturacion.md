@@ -64,9 +64,9 @@ En Docker, el almacenamiento se conserva en el volumen `api_storage`. Nginx lo m
 
 El archivo `docker-compose.yml` define MySQL, la API, Nginx y el servicio programador. Los volúmenes `db_data` y `api_storage` separan la persistencia de la base y la de los archivos.
 
-No se encontraron datos comprobables sobre CPU, memoria, almacenamiento o ancho de banda del servidor. Tampoco hay un despliegue registrado en GitHub. La ejecución de Actions n.º 10 terminó en el paso de transferencia SCP porque no recibió clave SSH ni contraseña; la compilación del servidor quedó omitida. Por eso, no se afirma que el sistema esté funcionando en producción.
+No se encontraron datos comprobables sobre CPU, memoria, almacenamiento o ancho de banda del servidor. GitHub no muestra despliegues registrados. Las ejecuciones de Actions n.º 12 y n.º 14 a 16 fallaron en la transferencia SCP porque no pudieron autenticarse con el servidor; el paso posterior de instalación y compilación quedó omitido. Por eso, no se afirma que el sistema esté funcionando en producción.
 
-El código permite identificar dónde se deberían configurar copias de seguridad, certificados y credenciales, pero esta revisión no confirma una política diaria de backups, protección anti-DDoS ni un certificado SSL válido en un servidor activo.
+Docker Compose conserva los datos de MySQL en `db_data` y los archivos subidos en `api_storage`. Nginx está configurado para HTTPS y espera certificados vigentes en `/etc/letsencrypt/live/factuflash.com.ar/`, montados desde el servidor. Esta revisión no comprobó que esos certificados estén instalados. Tampoco confirma una política diaria de copias de seguridad ni protección anti-DDoS.
 
 ## 8. Seguridad y límites de esta revisión
 
