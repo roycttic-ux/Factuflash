@@ -42,7 +42,7 @@ Muestra los módulos principales y cómo se conectan. Conviene explicar el lími
 5. Mostrar el PDF o la exportación disponibles en la aplicación web, si se puede ejecutar correctamente.
 6. Explicar que el panel obtiene sus indicadores desde la API.
 7. Mostrar configuración de empresa y explicar el envío del logo.
-8. Si se muestra Android, iniciar sesión con una cuenta habilitada y recorrer las consultas de panel, productos, clientes y facturas. En la versión revisada, Android no emite, edita ni elimina facturas; el registro lleva al formulario web.
+8. Si se muestra Android, usar el APK del run 21 y una cuenta habilitada; recorrer el acceso, el panel, productos, clientes y facturas. Ese recorrido visual aún no está comprobado. El APK publicado en `main` es anterior al cambio de Turnstile; el actualizado se descarga desde [el run 21](https://github.com/roycttic-ux/FactuFlashMovil/actions/runs/47349464056). Android no emite, edita ni elimina facturas; el registro lleva al formulario web.
 
 La API también declara rutas de caja, cajeros, consultas de padrón, ARCA y dispositivos de cobro. Presentá solo los flujos que puedas ejecutar correctamente durante la defensa. La existencia de una ruta no demuestra que una integración externa esté configurada o aprobada.
 
@@ -76,7 +76,7 @@ No necesariamente. El disponible es conceptual; para conocer el esquema instalad
 El repositorio incluye funciones de integración y configuración. La emisión real requiere credenciales, certificados, punto de venta y validación en el entorno correspondiente. No debe afirmarse que está habilitada sin probar ese recorrido con autorización.
 
 **¿La app móvil hace lo mismo que la web?**  
-No. En el código Android revisado, la app permite consultar panel, productos, clientes y facturas de una cuenta existente. No emite, edita ni elimina facturas; el alta de cuenta deriva al formulario web.
+No. El código Android incluye consultas de panel, productos, clientes y facturas; no emite, edita ni elimina facturas, y el alta deriva al formulario web. El CI verificó el contrato de la API con datos ficticios; falta comprobar el acceso desde la pantalla móvil con Turnstile.
 
 **¿Dónde guarda fotos Android?**  
 En esta versión no tiene una función para cargar fotos. El logo de la app está empaquetado como recurso dentro del APK.
@@ -86,5 +86,5 @@ En esta versión no tiene una función para cargar fotos. El logo de la app est�
 - Prepará una base y un usuario de prueba locales; no uses credenciales de producción.
 - Probá el recorrido que vas a mostrar y tené una alternativa si falla Internet o un servicio externo.
 - Tené a mano los dos repositorios y los diagramas editables.
-- Si vas a instalar Android, descargá el APK de evaluación y probalo primero en un teléfono o emulador. La compilación está registrada, pero la prueba en dispositivo todavía no.
+- Para instalar Android, descargá el APK actualizado del [run 21](https://github.com/roycttic-ux/FactuFlashMovil/actions/runs/47349464056). El run incluye APK y reportes; la instalación y la prueba visual todavía no están registradas.
 - Diferenciá lo implementado de lo que depende de configuración externa o validación pendiente.
