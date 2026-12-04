@@ -19,8 +19,7 @@ El APK se obtiene desde la ejecución 24 de GitHub Actions (artefacto 1585265810
 
 - [Paquete final unificado](00_Paquete_Final_Unificado.md)
 - [Índice de diagramas Lucid y su estado](03_DIAGRAMAS/README_Lucid.md)
-- [Guía de estudio y defensa](Guia_Estudio_y_Defensa_FactuFlash.md)
-- [Guía para explicar el sistema y los diagramas](02_Guia_de_Exposicion.md) — alcance web y Android, ER, arquitectura, fotos e infraestructura.
+- [Guía de estudio y exposición](02_Guia_de_Exposicion.md) — sistema web y móvil, diagramas, guardado de imágenes e infraestructura.
 - [Matriz de trazabilidad de entregables](02_CORREGIDOS/Matriz_Trazabilidad_Entregables.md)
 - [Checklist Word anterior (2025.05)](02_CORREGIDOS/Checklist_Entregables_DaVinci.docx). Para el cotejo vigente, usar la matriz actualizada con la lista 2026-02.
 - La copia de la consigna Da Vinci 2025.05 se conserva localmente y se excluye del repositorio público.
