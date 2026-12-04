@@ -38,6 +38,7 @@ Muestra los módulos y cómo se conectan. Explicá el límite entre la interfaz,
 ## Recorrido para mostrar
 
 1. Iniciar sesión en la instalación local de evaluación.
+   Para los perfiles disponibles en local, consultá la [guía de cuentas de prueba](05_Cuentas_Prueba_Locales.md); no uses estas cuentas en el sitio público.
 2. Abrir productos y explicar los datos de una ficha.
 3. Mostrar clientes y su asociación con la cuenta propietaria.
 4. Abrir facturas y explicar que una factura agrupa ítems y datos de emisión.
