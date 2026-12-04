@@ -1,0 +1,63 @@
+name: Generar informe PDF
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "Propuesta_Sistema_Facturacion.md"
+      - "documentacion_final/*.md"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  generar-pdf:
+    name: Generar y guardar el PDF
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v4
+
+      - name: Convertir la documentación a PDF
+        run: |
+          docker run --rm \
+            -v "$GITHUB_WORKSPACE:/data" \
+            -w /data \
+            pandoc/latex:3.8 \
+            --from=markdown \
+            --pdf-engine=xelatex \
+            --standalone \
+            --toc \
+            --toc-depth=2 \
+            --number-sections \
+            -V lang=es \
+            -V papersize=a4 \
+            -V geometry:margin=2.2cm \
+            -V fontsize=10pt \
+            -V colorlinks=true \
+            -V linkcolor=blue \
+            -V urlcolor=blue \
+            --metadata title="FactuFlash — Proyecto final" \
+            --metadata author="Ulises Roig" \
+            --metadata date="4 de diciembre de 2026" \
+            -o documentacion_final/FactuFlash_Proyecto_Final.pdf \
+            documentacion_final/00_Portada.md \
+            Propuesta_Sistema_Facturacion.md \
+            documentacion_final/01_Arquitectura_Web.md \
+            documentacion_final/02_Guia_de_Exposicion.md \
+            documentacion_final/05_Cronograma_y_Antecedentes.md \
+            documentacion_final/03_Estado_de_Verificacion.md \
+            documentacion_final/04_Estado_Tecnico_Android.md
+
+      - name: Guardar el PDF en main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add documentacion_final/FactuFlash_Proyecto_Final.pdf
+          if git diff --cached --quiet; then
+            echo "El PDF no tuvo cambios."
+          else
+            git commit -m "Actualizar PDF de entrega FactuFlash"
+            git push origin HEAD:main
+          fi
