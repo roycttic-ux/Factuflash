@@ -3,7 +3,7 @@
 **Revisión realizada:** 4 de diciembre de 2026  
 **Repositorio web:** https://github.com/roycttic-ux/Factuflash  
 **Repositorio Android:** https://github.com/roycttic-ux/FactuFlashMovil  
-**Alcance:** código web y Android, repositorios y registros de GitHub disponibles en esta revisión.
+**Alcance:** código web y Android, repositorios, entregables institucionales recibidos y registros de GitHub disponibles en esta revisión.
 
 ## Confirmado en el repositorio web
 
@@ -14,7 +14,7 @@
 - El flujo del logo de empresa guarda archivos en `api/storage/app/public/logos/`.
 - Docker Compose declara cuatro servicios: MySQL, API, Nginx y tareas programadas. Los volúmenes persistentes se llaman `db_data` y `api_storage`.
 - Nginx sirve la interfaz y recibe las solicitudes dirigidas a la API.
-- Los diagramas enlazados en el índice están en Lucid. El modelo ER y el de clases se describen como conceptuales.
+- La documentación enlaza diagramas editables en Lucid. Los modelos ER y de clases se describen como conceptuales.
 - La documentación web y móvil está redactada en español y describe ambos repositorios por separado.
 
 ## Confirmado en el repositorio Android
@@ -31,9 +31,7 @@
 
 ## Despliegue
 
-No hay una ejecución exitosa de despliegue web verificada en esta revisión. Los registros disponibles muestran intentos que no completaron la instalación y compilación. La API de GitHub no muestra despliegues registrados para el repositorio web. Puede existir un servidor configurado fuera de GitHub, pero su disponibilidad no se confirmó desde el material revisado.
-
-La configuración de Android contiene una dirección de API, pero eso por sí solo no demuestra disponibilidad del servidor. No se afirma que el sistema esté desplegado ni que funcione en producción.
+La dirección `https://factuflash.com.ar` está declarada en el proyecto, pero su disponibilidad no se confirmó desde una sesión limpia. La configuración de Android contiene una dirección de API; eso por sí solo no demuestra que el servicio esté disponible. No se afirma que el sistema esté desplegado ni que funcione en producción.
 
 ## Historia de GitHub
 
@@ -41,12 +39,12 @@ El repositorio web nuevo muestra dos ejecuciones de Actions con fallas; esas eje
 
 ## Pendiente de comprobar para cerrar la entrega
 
-- **Consigna oficial:** comparar punto por punto el PDF “Lista de entregables” con la documentación final. No se pudo leer el archivo local desde esta sesión; no se da ningún requisito por cumplido solo por tener un título parecido.
+- **Consigna oficial:** se leyó la lista institucional local y se armó una matriz punto por punto. La matriz identifica documentos disponibles, verificaciones realizadas y pendientes; todavía hace falta la revisión del tutor.
 - **Instalación Android:** instalar el APK y registrar una prueba visual en teléfono o emulador.
-- **Cuenta de evaluación:** probar el recorrido de acceso y consultas con una cuenta disponible; no publicar credenciales privadas.
+- **Cuenta de evaluación:** probar el recorrido de acceso y consultas con cuentas temporales por rol; no publicar credenciales privadas.
 - **Prueba integral:** recorrer en una misma instalación web y Android las operaciones que se vayan a mostrar en la defensa.
 - **ARCA:** probar la emisión real solo si se cuenta con credenciales, certificados y punto de venta autorizados; hasta entonces, se describe como pendiente de validación.
-- **Despliegue web:** verificar la configuración del entorno y obtener evidencia de una publicación exitosa.
-- **Documento final:** revisar cada entregable indicado en la consigna, compilar el PDF definitivo y comprobar su diseño en todas las páginas.
+- **Despliegue web:** verificar acceso y funcionamiento de la demo pública.
+- **Documento final:** incorporar anexos que exija la institución, completar pruebas con resultados observados, compilar un único PDF y comprobar su diseño en todas las páginas.
 
 No se marca como cumplido ningún punto que todavía no tenga una comprobación directa.
