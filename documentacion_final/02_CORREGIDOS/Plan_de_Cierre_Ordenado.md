@@ -24,7 +24,7 @@ Ordené las tareas por dependencia: primero lo que ya se puede cerrar con docume
 
 - Instalar el APK en un Android/emulador y guardar capturas del acceso y las consultas.
 - Ejecutar casos web y móvil; anotar fecha, entorno, versión y resultado observado.
-- Probar permisos con cuentas ficticias por rol.
+- Ejecutar el seeder con una clave elegida en el `.env` local, probar los permisos de los cuatro perfiles y registrar resultados; no usar estas cuentas en producción.
 - Probar el inicio de sesión y los flujos de la demo web; abrir desde una sesión limpia los enlaces públicos del APK, repositorios y documentación.
 
 Compilar no demuestra que todos los flujos estén probados.
@@ -43,7 +43,7 @@ Compilar no demuestra que todos los flujos estén probados.
 - El último despliegue de GitHub Actions falló en SCP con `can't connect without a private SSH key or password`; el paso de instalación se omitió. Para volver a intentarlo, configurar en GitHub → Settings → Secrets and variables → Actions los secretos `VPS_HOST` y `VPS_PASSWORD` requeridos por `.github/workflows/deploy.yml`, o cambiar el flujo para usar una clave privada. No enviar contraseñas por el chat. Después, volver a ejecutar el despliegue y comprobar la web antes de presentarla como actualizada.
 - Diferenciar simulaciones, homologación y emisión real de ARCA.
 - Probar respaldo y restauración de MySQL (`db_data`) y archivos (`api_storage`).
-- Preparar cuentas temporales por rol y compartirlas solo por el canal institucional.
+- Crear y probar cuentas temporales en el entorno que se vaya a usar para la mesa; compartirlas solo por el canal institucional.
 
 ## 6. Cierre institucional
 
@@ -53,4 +53,4 @@ La matriz coteja tanto la consigna Da Vinci 2025.05 como la lista de relevamient
 
 ## Estado actual
 
-Hay una base documental amplia, el frontend y el APK compilan, ambos repositorios son independientes y el APK de evaluación está publicado. El seeder web crea un titular local y el backend Android de prueba prepara un titular ficticio en una SQLite aislada. No hay cuentas por rol verificadas para la demo pública ni para la mesa; esas cuentas deben prepararse en el entorno que se vaya a mostrar. **La entrega todavía no está cerrada**: faltan pruebas de aceptación con evidencia, validar la demo pública, probar la app en dispositivo, preparar cuentas temporales para la mesa en el entorno que se use y obtener revisión del tutor.
+Hay una base documental amplia, el frontend y el APK compilan, ambos repositorios son independientes y el APK de evaluación está publicado. El seeder web quedó preparado para crear titular, administrador, cajero y usuario general solo en local/testing; requiere `FACTUFLASH_DEMO_PASSWORD` y todavía no se ejecutó contra la base local. El backend Android de prueba prepara un titular ficticio en SQLite aislada. Ninguna de estas cuentas está validada en la demo pública ni para la mesa. **La entrega todavía no está cerrada**: faltan pruebas de aceptación con evidencia, validar la demo pública, probar la app en dispositivo, preparar cuentas temporales para la mesa en el entorno que se use y obtener revisión del tutor.
