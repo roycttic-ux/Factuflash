@@ -31,3 +31,12 @@ Thumbs.db
 /documentacion_final/00_Paquete_Final_Unificado.md
 /documentacion_final/04_PDF_FINAL_BORRADOR/
 /documentacion_final/05_Cuentas_Prueba_Locales.md
+
+# Artefactos temporales de revisión del paquete documental
+/documentacion_final/02_CORREGIDOS/.build-pptx/
+/documentacion_final/02_CORREGIDOS/presentacion_validada/
+/documentacion_final/02_CORREGIDOS/*.inspect.ndjson
+/documentacion_final/02_CORREGIDOS/Presentacion_FactuFlash_Rev_Diciembre_2026.pptx
+/documentacion_final/04_PDF_FINAL_BORRADOR/build/
+/documentacion_final/04_PDF_FINAL_BORRADOR/main.pdf
+/documentacion_final/04_PDF_FINAL_BORRADOR/FactuFlash_Borrador_Integral_04-12-2026.pdf

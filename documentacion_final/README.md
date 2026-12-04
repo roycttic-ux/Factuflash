@@ -1,51 +1,39 @@
 # Documentación de FactuFlash
 
-Índice del material técnico y de evaluación. Web/API y Android se mantienen en repositorios independientes.
+Índice del material preparado para el proyecto final. La documentación debe leerse junto con la lista oficial de entregables; los puntos no verificados se identifican como pendientes.
 
-## Documentos incluidos
+## Aplicaciones y código
 
-- [Portada del informe](./00_Portada.md).
-- [Informe técnico del sistema](../Propuesta_Sistema_Facturacion.md).
-- [Arquitectura, almacenamiento e infraestructura](./01_Arquitectura_Web.md).
-- [Guía de estudio y exposición](./02_Guia_de_Exposicion.md).
-- [Cronograma y antecedentes](./05_Cronograma_y_Antecedentes.md).
-- [Estado de verificación y pendientes](./03_Estado_de_Verificacion.md).
-- [Estado técnico de Android](./04_Estado_Tecnico_Android.md).
-- [Guía de despliegue web](../GUIA_DESPLIEGUE.md).
-- [README web](../README.md).
-- [README de Android](https://github.com/roycttic-ux/FactuFlashMovil/blob/main/README.md).
-- [Guía de validación Android](https://github.com/roycttic-ux/FactuFlashMovil/blob/main/docs/VALIDACION.md).
+- Sistema web y API: https://github.com/roycttic-ux/Factuflash
+- Aplicación Android, en un repositorio separado: https://github.com/roycttic-ux/FactuFlashMovil
+- [Estado técnico verificado de Android](Android_Estado_Verificado.md)
+- [APK de evaluación y notas de la versión](https://github.com/roycttic-ux/FactuFlashMovil/actions/runs/47356934406)
 
-## PDF final
+El APK se obtiene desde la ejecución 24 de GitHub Actions (artefacto 15852658103, hasta el 3/1/2027). CI aprobó compilación y prueba de interfaz en emulador contra API local/SQLite; queda probarlo en teléfono físico y contra un servidor real.
 
-El archivo [FactuFlash_Proyecto_Final.pdf](./FactuFlash_Proyecto_Final.pdf) se genera desde estas fuentes mediante el flujo [Generar informe PDF](../.github/workflows/generar-pdf.yml). La generación y el commit del PDF quedan registrados en GitHub Actions.
+## Documento único
 
-## Repositorios y APK
+- [FactuFlash_Proyecto_Final.pdf](FactuFlash_Proyecto_Final.pdf) — borrador integral de 16 páginas, con consigna, entregables, diagramas y estado de verificación. Los puntos pendientes y las pruebas no ejecutadas aparecen identificados.
 
-- **Web y API:** [roycttic-ux/Factuflash](https://github.com/roycttic-ux/Factuflash).
-- **Android:** [roycttic-ux/FactuFlashMovil](https://github.com/roycttic-ux/FactuFlashMovil).
-- **APK actualizado:** artefacto `apk-y-pruebas-factuflash-movil` de la [ejecución 24](https://github.com/roycttic-ux/FactuFlashMovil/actions/runs/47356934406). Incluye el APK y los informes de la prueba en emulador. Vence el 3 de enero de 2027.
-- El APK guardado en `releases/` es anterior al cambio de Turnstile; no se debe usar para demostrar el acceso actual.
+## Documentos del final
 
-## Pruebas automatizadas registradas
+- [Paquete final unificado](00_Paquete_Final_Unificado.md)
+- [Índice de diagramas Lucid y su estado](Indice_Lucid_y_estado.md)
+- [Guía de estudio y defensa](Guia_Estudio_y_Defensa_FactuFlash.md)
+- [Matriz de trazabilidad de entregables](02_CORREGIDOS/Matriz_Trazabilidad_Entregables.md)
+- [Checklist Word anterior (2025.05)](02_CORREGIDOS/Checklist_Entregables_DaVinci.docx). Para el cotejo vigente, usar la matriz actualizada con la lista 2026-02.
+- Consigna Da Vinci 2025.05: `00_CONSIGNAS/Entregables.pdf`.
+- Lista de relevamiento de grupos 2026-02: `00_CONSIGNAS/DV-SF-20262c-RELEVAMIENTO GRUPOS SF 2026-02 - Lista de entregables.pdf`.
+- [Plan de cierre](02_CORREGIDOS/Plan_de_Cierre_Ordenado.md)
+- [Análisis FODA](02_CORREGIDOS/Analisis_FODA_FactuFlash.md)
+- [Manual de instalación](02_CORREGIDOS/Manual_de_Instalacion_FactuFlash.md)
+- [Estado de la documentación y diagramas](03_DIAGRAMAS/Estado_Documentacion_Diagramas.md)
+- [Fuentes LaTeX y borradores previos](04_PDF_FINAL_BORRADOR/), compilados y revisados visualmente; conserva pendientes de prueba y aprobación.
 
-- **Web y API:** [ejecución 3](https://github.com/roycttic-ux/Factuflash/actions/runs/47355698323). Pasó 108 pruebas de Laravel (430 aserciones), compiló la interfaz y ejecutó migraciones y seeder local.
-- **Android:** [ejecución 24](https://github.com/roycttic-ux/FactuFlashMovil/actions/runs/47356934406). Compiló la app, probó el acceso y consultas de API con datos locales y recorrió pantallas en un emulador.
+## Criterio de revisión
 
-Las pruebas usan datos ficticios, una API local y claves de prueba. No prueban cuentas reales, un teléfono físico ni la emisión ante ARCA.
+No se considera completo un requisito solo porque exista un título o un diagrama relacionado. La matriz debe contrastarse con cada punto de la consigna y con evidencia del código o de una prueba ejecutada. ARCA, el despliegue web y la instalación móvil siguen sujetos a validación real.
 
-## Diagramas editables en Lucid
+## Verificación del 4 de diciembre de 2026
 
-- [Modelo entidad-relación conceptual](https://lucid.app/lucidchart/c5b78f5f-0a4f-44fa-abd3-2ac1d89fb2e3/edit?referringApp=chatgpt)
-- [Casos de uso](https://lucid.app/lucidchart/e96eefb3-3802-4acd-b6ef-fa5ca604a23b/edit?referringApp=chatgpt)
-- [Modelo de clases conceptual](https://lucid.app/lucidchart/e12f5028-52ec-46f9-a5e0-e7c092377dfb/edit?referringApp=chatgpt)
-- [Arquitectura corregida](https://lucid.app/lucidchart/e95391ca-51bd-4768-853c-1e1026999949/edit?referringApp=chatgpt)
-- [Componentes corregidos](https://lucid.app/lucidchart/f18479e3-031a-4ec1-bc26-46be0a0a425c/edit?referringApp=chatgpt)
-
-Los diagramas ER y de clases son conceptuales. Para conocer el esquema instalado se revisan las migraciones vigentes de Laravel.
-
-## Antecedente histórico
-
-El repositorio público [IIulixesII/Tp_Facturacion](https://github.com/IIulixesII/Tp_Facturacion) se describe como un sistema PHP de facturación de electricidad. El cronograma explica su relación y por qué no se confunde con la versión actual de FactuFlash.
-
-La lista institucional de entregables se cotejó con estas fuentes; el estado y las pruebas faltantes están en [Estado de verificación](./03_Estado_de_Verificacion.md).
+El frontend web compiló con `npm run build`. La suite existente de Laravel terminó con 108 pruebas aprobadas y 430 aserciones. En Android finalizaron `assembleDebug`, `testDebugUnitTest` y `lintDebug`; el APK publicado coincide con el archivo local. La portada y la pantalla pública de acceso respondieron HTTP 200. El acceso todavía muestra «EMAIL» en inglés, aunque el código fuente está en español; no se probaron credenciales ni operaciones. El último despliegue falló en SCP porque no recibió clave SSH ni contraseña, así que no copió los archivos ni ejecutó la instalación remota. Revisar los secretos `VPS_HOST` y `VPS_PASSWORD` de GitHub Actions. La prueba móvil, las cuentas de evaluación y la validación real ante ARCA siguen pendientes.

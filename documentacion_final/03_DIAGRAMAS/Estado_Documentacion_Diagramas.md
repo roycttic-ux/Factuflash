@@ -1,0 +1,28 @@
+# Estado de diagramas y anexos
+
+La consigna incluye modelos y documentación de prueba. Las fuentes editables se encuentran en esta carpeta; la matriz general registra si cada elemento está disponible o requiere validación.
+
+## Preparados
+
+- Diagrama de casos de uso.
+- Modelo ER conceptual cotejado con modelos/migraciones principales.
+- Diagrama de clases conceptual.
+- Arquitectura y componentes.
+- Cronograma histórico estimado de seis meses y planificación relativa de 15 días.
+- Casos de prueba con resultados esperados y columnas para resultado observado/evidencia.
+- Wireframes web y Android rotulados como propuestas basadas en el alcance observado.
+- Inventario de interfaces/API.
+- Diagrama de clases de diseño con métodos públicos de controladores y relaciones de modelos.
+
+## Pendiente para cierre
+
+1. Ejecutar los escenarios manuales y completar fecha, entorno, versión, resultado real y evidencia.
+2. Confirmar con el tutor el formato y nivel de detalle de modelos y prototipos.
+3. Sustituir fechas estimadas del Gantt solo si hay registros confiables; si no, conservar la aclaración de que es una reconstrucción.
+4. Validar URL de demo y preparar un enlace de descarga del APK. El repositorio Android ya está publicado.
+5. Incorporar imágenes/exportaciones de diagramas al PDF único final y revisar todas las páginas.
+
+No se declara validada la emisión fiscal productiva ante ARCA.
+**Repositorios y APK a la fecha de revisión**
+
+La app Android tiene un repositorio separado en https://github.com/roycttic-ux/FactuFlashMovil y un APK de evaluación publicado en https://github.com/roycttic-ux/FactuFlashMovil/actions/runs/47356934406. La ejecución 24 de GitHub Actions compiló y probó la app en un emulador contra API local/SQLite; la instalación en teléfono y la validación con backend real siguen pendientes. En los diagramas, representá la app móvil como cliente que consulta la API y no como emisor de facturas ni como carga de fotos: esas operaciones no están en el flujo Android revisado.
