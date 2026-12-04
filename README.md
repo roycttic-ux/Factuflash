@@ -1,6 +1,6 @@
 # FactuFlash
 
-Proyecto final de Analista de Sistemas para gestionar productos, clientes, facturas y stock. El repositorio contiene la aplicación web y su API. La aplicación Android se mantiene en otro proyecto y no está incluida aquí.
+Proyecto final de Analista de Sistemas para gestionar productos, clientes, facturas y stock. Este repositorio contiene la aplicación web y su API. La aplicación Android se desarrolla y versiona por separado.
 
 ## Componentes
 
@@ -8,6 +8,7 @@ Proyecto final de Analista de Sistemas para gestionar productos, clientes, factu
 - **API:** Laravel 12, PHP 8.2 y Sanctum, dentro de `api/`.
 - **Datos:** MySQL 8 en Docker; el entorno de desarrollo también puede configurarse con SQLite.
 - **Servidor web:** Nginx y PHP-FPM en la configuración Docker.
+- **Android:** aplicación nativa Java en [roycttic-ux/FactuFlashMovil](https://github.com/roycttic-ux/FactuFlashMovil). El código móvil no está incluido en este repositorio.
 
 El precio de los productos admite costo en USD y ajustes por porcentaje. No se presenta como actualización automática de una cotización externa sin comprobar ese recorrido en la versión que se exponga.
 
@@ -61,11 +62,14 @@ La raíz del repositorio incluye `docker-compose.yml`, `Dockerfile.nginx` y la c
 
 Laravel guarda logos en `api/storage/app/public/logos/` e imágenes de productos en `api/storage/app/public/products/`. En Docker, el almacenamiento se conserva en el volumen `api_storage`; la base de datos usa el volumen `db_data`.
 
+La aplicación Android no permite tomar, elegir ni subir fotos de productos. El logo de la app está incluido como recurso gráfico dentro del APK y no es una foto de usuario.
+
+## Aplicación móvil
+
+El [APK de evaluación de Android](https://github.com/roycttic-ux/FactuFlashMovil/releases/download/debug-2026-12-04/FactuFlash-Movil-debug.apk) es una compilación de depuración para Android 7.0 o superior. Requiere Internet y una cuenta habilitada en el servidor. No es una publicación de tienda ni tiene firma de distribución. No se registró una prueba visual en un dispositivo; la instalación en teléfono o emulador sigue pendiente.
+
 ## Alcance y estado
 
 La emisión real de comprobantes ante ARCA permanece pendiente de validación con credenciales y punto de venta autorizados. El estado del despliegue y los pendientes se detallan en [documentacion_final](./documentacion_final/).
 
-El repositorio Android es independiente; su URL y su documentación deben agregarse cuando se confirme cuál es el repo correcto.
-
----
-Desarrollado por Ulises Roig Bonavitta · Analista de Sistemas · Escuela Da Vinci
+Desarrollado por Ulises Roig · Analista de Sistemas · Escuela Da Vinci
