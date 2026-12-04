@@ -22,6 +22,11 @@
 
 La ejecución 22 de `main` compiló la app, pasó las pruebas unitarias y lint y comprobó el inicio de sesión y las consultas de la API con una cuenta ficticia y una base SQLite temporal. El APK aún no se instaló ni probó visualmente en un dispositivo.
 
+## Validación automática
+
+- **Web y API:** [ejecución 1](https://github.com/roycttic-ux/Factuflash/actions/runs/47354622980). Pasó 108 pruebas de Laravel y compiló la interfaz para producción.
+- **Android:** [ejecución 22](https://github.com/roycttic-ux/FactuFlashMovil/actions/runs/47352403559). Compiló la app, pasó pruebas unitarias y lint, comprobó login/API y generó el APK actualizado. La interfaz móvil aún requiere una prueba manual.
+
 ## Diagramas editables en Lucid
 
 - [Modelo entidad-relación conceptual](https://lucid.app/lucidchart/c5b78f5f-0a4f-44fa-abd3-2ac1d89fb2e3/edit?referringApp=chatgpt)
