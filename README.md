@@ -7,9 +7,9 @@ Sistema profesional de facturación y control de stock con actualización autom�
 
 ## Repositorios del Proyecto
 
-- **Backend (API):** Laravel 10 (PHP) + MySQL
-- **Frontend (Web App):** Vue 3 + Vite + TailwindCSS
-- **Mobile App:** Android/Java (En desarrollo)
+- **Backend (API):** Laravel 12 (PHP 8.2) + MySQL
+- **Frontend (Web App):** Vue 3 + TypeScript + Vite
+- **Aplicación móvil:** Android/Java en un repositorio independiente
 
 ---
 
@@ -25,7 +25,7 @@ Para poder probar el proyecto en tu máquina local, debes seguir estos pasos par
 
 ### 1. Backend (Laravel API - Servidor Invisible)
 
-El backend requiere PHP 8.1+, Composer y un servidor MySQL en el puerto 3306 (por ejemplo, XAMPP, Laragon, o Docker).
+El backend requiere PHP 8.2 o superior, Composer y un servidor MySQL en el puerto 3306 (por ejemplo, XAMPP, Laragon, o Docker).
 
 1. **Clona/Descarga el código del backend** y abre una terminal en esa carpeta.
 2. Instala las dependencias de PHP:
@@ -80,24 +80,19 @@ El frontend requiere Node.js 18+ y npm.
 
 ---
 
-## Accesos para el Profesor (Evaluación)
+## Preparación de una cuenta para la evaluación
 
-Para revisar el proyecto de forma rápida, puedes importar el archivo `base_de_datos.sql` incluido en la raíz de este proyecto directamente en tu phpMyAdmin. Esta base de datos ya incluye datos de prueba y la estructura completa.
+El archivo `base_de_datos.sql` es una copia de datos de prueba tomada en junio de 2026. No contiene todas las migraciones agregadas después, por lo que no representa por sí solo la estructura completa de la versión actual.
 
-**Pasos para importar la base de datos:**
-1. Abre tu panel de control de XAMPP e inicia los módulos **Apache** y **MySQL**.
-2. Ingresa en tu navegador a `http://localhost/phpmyadmin`.
-3. Haz clic en "Nueva" en el menú lateral izquierdo para crear una base de datos y llámala `fy_facturacion`.
-4. Selecciona la base de datos recién creada y ve a la pestaña **Importar** en el menú superior.
-5. Haz clic en "Seleccionar archivo", elige el archivo `base_de_datos.sql` que se encuentra en la raíz del proyecto y dale al botón "Importar" al final de la página.
+Para preparar la versión vigente, configura la base de datos local indicada en `.env` y ejecuta las migraciones de Laravel desde la carpeta `api`:
 
-Una vez levantado el frontend y el backend (siguiendo los pasos anteriores), puedes ingresar al sistema con el siguiente usuario Administrador que tiene acceso completo a todas las funciones:
+```bash
+php artisan migrate --seed
+```
 
-> Cuenta de demostración para la base local incluida; no usar en producción.
+Después, inicia la aplicación y crea una cuenta de prueba desde el formulario de registro. Usa únicamente datos ficticios para la evaluación. No uses una cuenta de demostración compartida como acceso de producción.
 
-- **Usuario:** Profesor
-- **Email:** `profe@factuflash.com`
-- **Contraseña:** `profe123`
+La carpeta `documentacion_final` reúne la arquitectura web y los diagramas del sistema. La documentación de Android debe mantenerse en el repositorio móvil independiente.
 
 ---
 
