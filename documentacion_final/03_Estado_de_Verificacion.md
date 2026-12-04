@@ -23,9 +23,9 @@
 - La versión revisada permite iniciar sesión y consultar panel, productos, clientes y facturas mediante la API REST. El registro deriva al formulario web.
 - Android no emite, edita ni elimina facturas en el código revisado.
 - La app no permite tomar, seleccionar, guardar ni subir fotos de productos. El logo es un recurso gráfico incluido en el APK.
-- El repositorio publicado tiene la rama `main`. Los commits de preparación y documentación son `79b6636` y `855ac79`.
-- La compilación local completó `assembleDebug`, `testDebugUnitTest` y `lintDebug`; algunas tareas de prueba estaban marcadas como `UP-TO-DATE`.
-- GitHub aloja el prelanzamiento [debug-2026-12-04](https://github.com/roycttic-ux/FactuFlashMovil/releases/tag/debug-2026-12-04) y el archivo [FactuFlash-Movil-debug.apk](https://github.com/roycttic-ux/FactuFlashMovil/releases/download/debug-2026-12-04/FactuFlash-Movil-debug.apk). GitHub informa un tamaño de 7.270.819 bytes y SHA-256 `33a1b691c8cae959f6d7af547d35194c6c9c02e6209fd19d1cb7cf6b977db90f`, coincidente con el archivo local revisado.
+- El repositorio publicado tiene la rama `main`. El historial incluye preparación, documentación, traducciones al español, APK de evaluación y su informe. Los commits recientes son `ad2903b`, `c691558` y `9237b7f`.
+- La compilación local completó `assembleDebug`, `testDebugUnitTest` y `lintDebug`; las pruebas unitarias y lint finalizaron correctamente luego de traducir la interfaz.
+- El archivo [FactuFlash-Movil-debug-es-2026-12-04.apk](https://raw.githubusercontent.com/roycttic-ux/FactuFlashMovil/main/releases/FactuFlash-Movil-debug-es-2026-12-04.apk) está publicado en el repositorio móvil. Se descargó desde GitHub y se comparó con la copia local: 7.287.440 bytes y SHA-256 `1bd8beb11c5eed1b1dd2120bf2b332028c8e6feaf420e3f837a152d215f71663`.
 - El APK es de depuración, requiere Android 7.0 o superior e Internet, y no está firmado con clave de distribución. No es una versión de tienda.
 - No había teléfono ni emulador conectado. La instalación y la prueba visual en un dispositivo no están verificadas.
 
