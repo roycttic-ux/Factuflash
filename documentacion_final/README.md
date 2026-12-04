@@ -7,9 +7,10 @@
 - [Informe técnico actualizado](../Propuesta_Sistema_Facturacion.md): funciones y límites contrastados con el código.
 - [Guía de despliegue web](../GUIA_DESPLIEGUE.md): servicios Docker y puesta en marcha.
 - [README del proyecto web](../README.md): instalación local y preparación para la evaluación.
-- [Arquitectura web, almacenamiento e infraestructura](./01_Arquitectura_Web.md).
+- [Arquitectura web y Android, almacenamiento e infraestructura](./01_Arquitectura_Web.md).
 - [Guía para la exposición](./02_Guia_de_Exposicion.md).
 - [Estado de verificación y pendientes](./03_Estado_de_Verificacion.md).
+- [Estado técnico de Android](./04_Estado_Tecnico_Android.md).
 - [README técnico de Android](https://github.com/roycttic-ux/FactuFlashMovil/blob/main/README.md).
 
 ## Repositorios y APK
@@ -18,7 +19,7 @@
 - **Android:** [roycttic-ux/FactuFlashMovil](https://github.com/roycttic-ux/FactuFlashMovil).
 - **APK de evaluación:** [descargar FactuFlash-Movil-debug.apk](https://github.com/roycttic-ux/FactuFlashMovil/releases/download/debug-2026-12-04/FactuFlash-Movil-debug.apk) · [versión y notas](https://github.com/roycttic-ux/FactuFlashMovil/releases/tag/debug-2026-12-04).
 
-El APK es una compilación debug para evaluación, no una versión de tienda ni una distribución firmada. La compilación se verificó con Gradle; la instalación y prueba visual en un teléfono o emulador siguen pendientes.
+El APK es una compilación de depuración para evaluación, no una versión de tienda ni una distribución firmada. La compilación se verificó con Gradle; la instalación y prueba visual en un teléfono o emulador siguen pendientes.
 
 ## Diagramas editables
 
