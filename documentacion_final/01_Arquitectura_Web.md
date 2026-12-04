@@ -1,16 +1,16 @@
-# FactuFlash — documentación técnica del sistema web
+# Documentación técnica de FactuFlash Web
 
 **Autor:** Ulises Roig  
 **Repositorio web:** https://github.com/roycttic-ux/Factuflash  
-**Alcance:** aplicación web y servicios del repositorio. La documentación de Android va en su repositorio separado.
+**Alcance:** aplicación web y servicios de este repositorio. Android se documenta en su propio repositorio.
 
-## Separación entre web y móvil
+## Web y móvil son proyectos separados
 
-FactuFlash tiene dos proyectos: este repositorio web y un proyecto Android independiente. El repositorio conectado y revisado aquí es el web. Las rutas internas, las fotos temporales del teléfono, las funciones disponibles y el APK se deben describir desde el código del repositorio Android; no se completan por suposición.
+FactuFlash tiene una aplicación web y una aplicación Android, con repositorios distintos. En esta revisión pude consultar el repositorio web. No tengo confirmada la URL del repositorio Android, así que sus rutas, funciones, fotos locales y resultado del APK quedan pendientes de revisar. No agregué código móvil a este repositorio.
 
-## Arquitectura web
+## Cómo se organiza la versión web
 
-El navegador carga la interfaz Vue, que consulta la API. Laravel valida cada operación, aplica las reglas del negocio y lee o escribe en MySQL.
+El navegador muestra la interfaz Vue y envía solicitudes a la API. Laravel valida cada operación, aplica las reglas del sistema y lee o escribe los datos en MySQL.
 
 Tecnologías verificadas en el código:
 
@@ -18,56 +18,55 @@ Tecnologías verificadas en el código:
 - **API:** Laravel 12 y PHP 8.2.
 - **Autenticación:** Laravel Sanctum.
 - **Base de datos:** MySQL 8 en Docker.
-- **Servidor de entrada:** Nginx.
+- **Servidor web:** Nginx.
 
-El prefijo de tablas MySQL configurado en `api/config/database.php` es `fy_`. Las migraciones de `api/database/migrations` describen la estructura vigente. `base_de_datos.sql` es una exportación anterior: registra migraciones hasta junio de 2026 y no incluye todas las migraciones posteriores que hoy están en el repositorio. Para preparar la versión actual, hay que ejecutar las migraciones vigentes.
+El prefijo de las tablas MySQL está configurado como `fy_` en `api/config/database.php`. La estructura vigente se define en las migraciones de `api/database/migrations`. El archivo `base_de_datos.sql` es anterior y no contiene todas las migraciones que están hoy en el proyecto; para preparar esta versión hay que ejecutar las migraciones vigentes.
 
-Las rutas principales se declaran en `api/routes/api.php`: autenticación, productos, clientes, facturas, reportes, configuración, caja, ARCA y dispositivos de cobro. Las operaciones privadas requieren autenticación.
+Las rutas principales están en `api/routes/api.php`: inicio de sesión, productos, clientes, facturas, reportes, configuración, caja, ARCA y dispositivos de cobro. Las operaciones privadas requieren autenticación.
 
 ## Dónde se guardan las imágenes web
 
-Las imágenes se guardan como archivos en el disco público de Laravel. La base de datos conserva la ruta, no el contenido de la imagen.
+Las imágenes son archivos guardados por Laravel. MySQL conserva sus rutas, no el contenido de cada imagen.
 
-- **Logo de la empresa:** `POST /api/v1/settings/logo` guarda en `logos/`.
-- **Imagen principal de producto:** `ProductController` la guarda en `products/`.
-- **Imágenes adicionales de producto:** también se guardan en `products/`.
+- **Logo de la empresa:** `POST /api/v1/settings/logo` guarda el archivo en `logos/`.
+- **Imagen principal de un producto:** el controlador de productos la guarda en `products/`.
+- **Imágenes adicionales:** también quedan en `products/`.
 
 En una instalación local, las carpetas son:
 
 - `api/storage/app/public/logos/`
 - `api/storage/app/public/products/`
 
-En Docker, el volumen `api_storage` monta el almacenamiento en `/var/www/html/storage`; Nginx lo monta en modo lectura. La configuración publica los archivos por `/api/storage/` y también reconoce `/storage/`. Las rutas de los registros son relativas, por ejemplo `logos/...` o `products/...`.
+En Docker, el volumen `api_storage` conserva los archivos en `/var/www/html/storage`. Nginx monta ese volumen en modo lectura y los sirve por las rutas `/api/storage/` y `/storage/`. Por ejemplo, la base guarda una ruta como `products/...` para ubicar el archivo correspondiente.
 
-Una foto escogida en Android no llega al servidor hasta que la app la envía a la API. El almacenamiento temporal del teléfono se debe confirmar revisando el código Android.
+Una foto seleccionada desde Android no llega al servidor hasta que la app la envía a la API. Para explicar dónde se conserva antes de ese envío hay que revisar el código móvil.
 
-## Infraestructura incluida
+## Qué ejecuta Docker Compose
 
-`docker-compose.yml` define:
+El archivo `docker-compose.yml` coordina cuatro servicios:
 
-- **mysql:** MySQL 8; persiste datos en el volumen `db_data`.
-- **api:** Laravel en PHP-FPM; usa el volumen `api_storage`.
-- **scheduler:** ejecuta las tareas programadas de Laravel.
-- **nginx:** sirve la interfaz compilada y deriva las solicitudes de API.
+- **mysql:** MySQL 8, con datos persistidos en `db_data`.
+- **api:** Laravel con PHP-FPM, que comparte `api_storage`.
+- **scheduler:** ejecuta las tareas programadas y usa la imagen de la API.
+- **nginx:** sirve la interfaz compilada, recibe el tráfico web y deriva las solicitudes de API.
 
-La imagen de API parte de `php:8.2-fpm-alpine`. La interfaz se compila con Node 20 y se copia a la imagen final de Nginx. Docker publica los puertos 80 y 443. Las claves y credenciales de producción van en variables privadas, nunca en la documentación.
+La interfaz se compila con Node 20 y Nginx sirve los archivos resultantes. Compose publica los puertos 80 y 443. Para HTTPS, Nginx requiere certificados vigentes en `/etc/letsencrypt/live/factuflash.com.ar/`; Docker monta la carpeta del servidor en modo lectura. No hay claves ni certificados dentro del repositorio.
 
-## Cuentas para probar localmente
+Las credenciales y claves de producción pertenecen a la configuración privada del servidor. Para respaldar los datos se deben conservar tanto el volumen de MySQL como el almacenamiento de Laravel.
 
-El seeder de Laravel crea un usuario de prueba a partir de `DatabaseSeeder.php` y `UserFactory.php`. Las credenciales de esa cuenta son solo para una base de desarrollo; no deben utilizarse en producción. El README público ya no publica contraseñas de demostración.
+## Cuentas de prueba
 
-También existe `api/seed_test_user.php`, configurado para una base distinta de la que declara `base_de_datos.sql`. No debe ejecutarse sin revisar antes la conexión y el entorno; no es un mecanismo para crear cuentas de producción.
+El seeder de Laravel crea un usuario de desarrollo usando `DatabaseSeeder.php` y `UserFactory.php`. La cuenta sirve para una base local y no debe utilizarse en producción. El README público indica dónde se define, sin publicar la contraseña.
 
-## Para explicar en la defensa
+También existe `api/seed_test_user.php`, que apunta a una base diferente de la configuración registrada en `base_de_datos.sql`. No se debe ejecutar sin revisar antes la conexión y el entorno.
 
-- Los datos estructurados se guardan en MySQL; las imágenes, como archivos.
-- Vue se comunica con la API autenticada.
-- Nginx es el punto de entrada; PHP-FPM ejecuta Laravel.
-- Hay que respaldar tanto la base MySQL como el volumen de archivos.
-- Web y Android se entregan en repositorios distintos. La documentación móvil completará la URL del repo, funciones reales, llamadas a la API, guardado temporal de fotos y resultado de compilación del APK.
+## Para explicarlo en la defensa
 
-## Versiones del repositorio
+- La interfaz y la API se comunican por solicitudes HTTP; Laravel valida y procesa cada operación.
+- Los datos de clientes, productos y facturas se almacenan en MySQL.
+- Las fotos y los logos se guardan como archivos. La base de datos conserva sus rutas.
+- Nginx sirve la web y deriva las solicitudes de API a Laravel/PHP-FPM.
+- Hay que respaldar la base y los archivos subidos.
+- La web y Android tienen repositorios separados. La explicación de Android se completa al revisar su código y su APK.
 
-`api/composer.json` requiere Laravel 12 y `api/Dockerfile` usa PHP 8.2. El README principal y la guía de despliegue se actualizaron para reflejar esas versiones.
-
-Esta ficha cubre únicamente lo comprobado en el repositorio web. No sustituye la lista oficial de entregables ni afirma que el APK haya sido compilado o probado.
+Esta guía describe lo que pude comprobar en el repositorio web. No reemplaza la lista oficial de entregables ni confirma funciones del móvil o un despliegue en producción.
