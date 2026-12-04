@@ -15,7 +15,7 @@
 
 ## Material de esta carpeta
 
-- `02_CORREGIDOS/`: matriz, requisitos, casos de uso, manuales, análisis FODA, SCAMPER, factibilidad y relevamiento.
+- `02_CORREGIDOS/`: matriz, requisitos, casos de uso, manuales, análisis FODA, SCAMPER, factibilidad y [el informe de relevamiento](02_CORREGIDOS/Informe_de_Relevamiento_FactuFlash.md).
 - `03_DIAGRAMAS/`: referencias a Lucid, archivos draw.io, prototipos, interfaces y cronograma.
 - `04_PDF_FINAL_BORRADOR/`: fuentes LaTeX y borradores.
 - [Guía de exposición](02_Guia_de_Exposicion.md).
