@@ -1,0 +1,32 @@
+# Estado de verificación de FactuFlash
+
+**Revisión realizada:** 4 de diciembre de 2026  
+**Repositorio revisado:** https://github.com/roycttic-ux/Factuflash  
+**Alcance:** código web y registros de GitHub disponibles en esta revisión.
+
+## Confirmado en el repositorio web
+
+- La interfaz está hecha con Vue 3, TypeScript y Vite.
+- La API requiere Laravel 12 y PHP 8.2.
+- La configuración de MySQL usa el prefijo `fy_`.
+- El flujo de fotos de producto guarda archivos en `api/storage/app/public/products/`.
+- El flujo del logo de empresa guarda archivos en `api/storage/app/public/logos/`.
+- Docker Compose declara MySQL, API, Nginx y un servicio de tareas programadas; los volúmenes persistentes se llaman `db_data` y `api_storage`.
+- Los diagramas enlazados en el índice están en Lucid. El modelo ER y el de clases se describen como conceptuales.
+
+## Despliegue web
+
+La ejecución de GitHub Actions más reciente que se revisó, el 4 de diciembre de 2026, terminó con error en el paso **“Subir archivos al servidor”**. El registro informa: `can't connect without a private SSH key or password`. El paso siguiente, que instala dependencias y compila, quedó omitido.
+
+Por eso, el código está en GitHub, pero esta ejecución no demuestra que el sistema esté desplegado ni que la aplicación web funcione en producción. Hace falta configurar correctamente la autenticación SSH del servidor en el entorno de GitHub y volver a validar el despliegue. No se deben escribir esas claves en el repositorio.
+
+## Pendiente de comprobar para cerrar la entrega
+
+- **Consigna oficial:** leer el PDF “Lista de entregables” y comparar cada punto con el contenido final. El archivo local no pudo abrirse desde esta sesión y la búsqueda pública por su nombre no encontró una copia.
+- **Proyecto Android:** el código móvil no aparece entre los repositorios accesibles en la cuenta conectada. Falta confirmar su URL o poder leer la carpeta local.
+- **APK:** no hay evidencia en esta revisión de compilación o instalación exitosa del APK.
+- **Fotos en Android:** falta inspeccionar el código para diferenciar archivos temporales del teléfono de imágenes ya enviadas al servidor.
+- **Cuentas de evaluación:** hay que probar una cuenta en una instalación local. No se publica una contraseña de demostración en el README.
+- **Documentación consolidada en la PC:** no se pudo verificar la carpeta local completa ni reunir sus documentos originales desde esta sesión.
+
+No se marca ningún punto pendiente como cumplido hasta tener una comprobación directa.
