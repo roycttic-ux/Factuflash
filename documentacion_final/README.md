@@ -18,7 +18,7 @@
 - **Web y API:** [roycttic-ux/Factuflash](https://github.com/roycttic-ux/Factuflash).
 - **Android:** [roycttic-ux/FactuFlashMovil](https://github.com/roycttic-ux/FactuFlashMovil).
 - **APK publicado en `main`:** [descarga](https://raw.githubusercontent.com/roycttic-ux/FactuFlashMovil/main/releases/FactuFlash-Movil-debug-es-2026-12-04.apk). Es anterior al cambio de acceso con Turnstile.
-- **APK actualizado:** [artefacto de la ejecución 21](https://github.com/roycttic-ux/FactuFlashMovil/actions/runs/47349464056). Ese artefacto corresponde al cambio integrado en `main` e incluye el APK y los informes de compilación; vence el 3 de enero de 2027.
+- **APK actualizado:** [artefacto de la ejecución 22](https://github.com/roycttic-ux/FactuFlashMovil/actions/runs/47352403559). Ese artefacto corresponde al cambio integrado en `main` e incluye el APK y los informes de compilación; vence el 3 de enero de 2027.
 
 El CI de la rama que luego se integró en `main` compiló la app, pasó pruebas unitarias y lint y comprobó el login y las consultas de la API con una cuenta ficticia y una base SQLite temporal. El APK aún no se instaló ni probó visualmente en un dispositivo.
 
