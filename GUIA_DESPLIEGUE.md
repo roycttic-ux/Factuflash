@@ -1,6 +1,6 @@
 # Guía de despliegue de FactuFlash
 
-Esta guía describe lo configurado en el repositorio y los datos que faltan para publicar. Un flujo de GitHub no demuestra por sí mismo que el sistema esté en producción.
+Esta guía describe lo configurado en el repositorio y los datos que faltan para publicar. Que exista un flujo de GitHub no demuestra que el sistema esté en producción.
 
 ## Servicios de Docker
 
@@ -20,13 +20,13 @@ Para HTTPS, Nginx busca el certificado y la clave en:
 - `/etc/letsencrypt/live/factuflash.com.ar/fullchain.pem`
 - `/etc/letsencrypt/live/factuflash.com.ar/privkey.pem`
 
-Docker monta `/etc/letsencrypt` desde el servidor, en modo de solo lectura. Antes de iniciar el sistema, el servidor debe tener certificados vigentes para ese dominio. Los certificados no se guardan en GitHub ni se incluyen en los paquetes.
+Docker monta `/etc/letsencrypt` desde el servidor, en modo de solo lectura. Antes de iniciar Compose, el servidor debe tener certificados vigentes para ese dominio. Los certificados no se guardan en GitHub ni se incluyen en los paquetes.
 
 ## Variables privadas del servidor
 
 Docker Compose necesita un archivo `.env` en `/home/ubuntu/sistemafacturacion/`. Debe incluir, entre otras variables, `MYSQL_ROOT_PASSWORD`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` y `APP_KEY`.
 
-No guardes contraseñas, claves ni certificados en el repositorio. La publicación conserva el archivo `.env` existente en el servidor y excluye los archivos privados del paquete.
+No guardes contraseñas, claves ni certificados en el repositorio. El script `deploy_vps.ps1` excluye archivos privados del paquete y conserva el `.env` que ya esté en el servidor.
 
 ## Publicar desde Windows
 
@@ -34,29 +34,13 @@ El script `deploy_vps.ps1` prepara un paquete, comprueba que no incluya archivos
 
 El script se conecta como `ubuntu` y utiliza la carpeta `/home/ubuntu/sistemafacturacion/`. Ejecuta la publicación en segundo plano; revisa el registro remoto hasta encontrar `DEPLOY_OK`. No se confirmó una publicación correcta desde esta sesión.
 
-## Publicar desde GitHub Actions
+## Publicación automática de GitHub Actions
 
-El flujo `.github/workflows/deploy.yml` usa el mismo paquete, carpeta del servidor y script de publicación que el procedimiento desde Windows. Para habilitarlo, agrega estos secretos en **Settings → Secrets and variables → Actions**:
+El flujo actual de `.github/workflows/deploy.yml` es distinto del script de Windows: copia el repositorio a `/var/www/factuflash` y después instala dependencias, ejecuta migraciones y compila la interfaz. Usa los secretos `VPS_HOST` y `VPS_PASSWORD`. No llama a `deploy_release.sh` ni publica con Docker Compose.
 
-- `VPS_HOST`: nombre o dirección del servidor.
-- `VPS_SSH_KEY`: contenido de la clave privada autorizada para entrar como `ubuntu`.
-- `VPS_SSH_FINGERPRINT`: huella SHA-256 de la clave pública SSH del servidor.
-- `VPS_SSH_PASSPHRASE`: solo si la clave privada está protegida con contraseña.
+Las ejecuciones revisadas fallaron durante la transferencia SCP porque GitHub Actions no recibió una clave SSH ni una contraseña. El paso de instalación no llegó a ejecutarse. Por lo tanto, este flujo no confirma una publicación y todavía no está unificado con el procedimiento de Docker usado por el script local.
 
-El flujo revisa que estén definidos el servidor, la clave y la huella antes de transferir archivos. La huella se usa para comprobar la identidad del servidor. La clave privada y su contraseña no deben agregarse al repositorio.
-
-Las ejecuciones anteriores usaban una configuración distinta, con la contraseña `VPS_PASSWORD` y la carpeta `/var/www/factuflash`. Fallaron antes de instalar dependencias porque GitHub no recibió una credencial SSH válida. El flujo actual queda preparado para usar la misma publicación por Docker que el script de Windows; falta agregar los secretos y validar una ejecución.
-
-## Condiciones previas del servidor
-
-El script remoto actual está preparado para actualizar una instalación Docker existente. Antes de ejecutarlo, el servidor debe tener:
-
-- Docker Compose funcionando con los contenedores de FactuFlash ya creados.
-- El archivo `.env` con los valores privados de Laravel y MySQL.
-- Certificados TLS vigentes en `/etc/letsencrypt/live/factuflash.com.ar/`.
-- Acceso SSH para el usuario `ubuntu`.
-
-La ruta y el acceso SSH se pueden probar sin publicar claves en GitHub. Si el servidor todavía no tiene la primera instalación de Docker, hace falta preparar esa instalación antes de activar este flujo de actualizaciones.
+Cambiar ese flujo para que ejecute el despliegue Docker tendría efectos en el servidor cada vez que se publique código: construiría imágenes y ejecutaría migraciones. Antes de activarlo hay que confirmar los datos de conexión y que el servidor ya tenga la instalación, variables y certificados necesarios.
 
 ## Datos que hay que respaldar
 
@@ -68,4 +52,4 @@ El repositorio no contiene una copia de los datos del servidor. Para recuperar e
 
 ## Comprobación de la publicación
 
-El script remoto compila las imágenes, valida Nginx, ejecuta las migraciones y comprueba respuestas de la API y de la web. La publicación se considera terminada solo si el registro muestra `DEPLOY_OK`. Un envío exitoso del paquete no alcanza para confirmar que la web quedó disponible.
+El script remoto compila las imágenes, valida Nginx, ejecuta las migraciones y comprueba respuestas de la API y la web. Solo se considera terminada una publicación cuando el registro muestra `DEPLOY_OK`. Un envío exitoso de archivos no alcanza para confirmar que la aplicación quedó disponible.
