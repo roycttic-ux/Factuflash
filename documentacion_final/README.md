@@ -6,6 +6,7 @@ Carpeta de documentación del repositorio web. La app Android se entrega en otro
 
 - [Arquitectura del sistema web](./01_Arquitectura_Web.md): tecnologías verificadas, flujo entre navegador/API/base, almacenamiento de imágenes e infraestructura Docker.
 - [Guía para la exposición](./02_Guia_de_Exposicion.md): repaso de los diagramas, recorrido funcional y preguntas frecuentes.
+- [Estado de verificación](./03_Estado_de_Verificacion.md): evidencia del repo web, estado del despliegue y puntos que faltan comprobar.
 
 ## Diagramas editables
 
