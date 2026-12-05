@@ -55,7 +55,9 @@ Registrar fecha, modalidad y código anónimo de participante. Pedir autorizaci�
 
 ## Encuesta breve sugerida
 
-Esta propuesta es un instrumento pendiente. No contiene resultados ni un tamaño de muestra definido.
+Esta propuesta es un instrumento pendiente. No contiene resultados ni un tamaño de muestra definido. Para crear el Google Form en tu cuenta, está el [generador de Apps Script](Crear_Formulario_Relevamiento.gs). Abrí `script.new`, pegá el contenido del archivo, ejecutá una sola vez `crearEncuestaFactuFlash` y aceptá los permisos de Google. El registro de ejecución muestra el enlace para responder y el enlace privado para editar. Cada ejecución crea un formulario nuevo, así que no vuelvas a correrla si ya tenés el enlace. El script desactiva la recolección de correos. Antes de compartirlo, revisá las opciones de acceso que permita tu cuenta de Google.
+
+Cuando recibas respuestas reales, exportá un resumen o una planilla sin nombres ni datos identificatorios y pasámela para ordenarla. El número informado debe ser el número efectivo de respuestas válidas; la encuesta no tiene una cantidad mínima institucional confirmada.
 
 - ¿Qué tipo de actividad comercial realizás? (respuesta abierta, sin nombre del negocio)
 - ¿Cómo registrás ventas y comprobantes hoy? (respuesta abierta)
