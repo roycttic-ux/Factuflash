@@ -1,6 +1,6 @@
 # Matriz de entregables — FactuFlash
 
-**Base de cotejo:** consigna Da Vinci «Entregables.pdf», versión 2025.05, y lista de relevamiento «DV-SF-20262c-RELEVAMIENTO GRUPOS SF 2026-02 - Lista de entregables.pdf» (ambas copias en `00_CONSIGNAS`), junto con el código web/API y Android locales. **Revisión:** 4 de diciembre de 2026. «Disponible» significa que existe un artefacto identificable; no equivale a prueba completa ni aprobación del tutor.
+**Base de cotejo:** consigna Da Vinci «Entregables.pdf», versión 2025.05, y lista de relevamiento «DV-SF-20262c-RELEVAMIENTO GRUPOS SF 2026-02 - Lista de entregables.pdf» (ambas copias en `00_CONSIGNAS`), junto con el código web/API y Android locales. **Revisión:** 5 de diciembre de 2026. «Disponible» significa que existe un artefacto identificable; no equivale a prueba completa ni aprobación del tutor.
 
 ## Planificación
 
