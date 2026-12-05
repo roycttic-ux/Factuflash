@@ -1,7 +1,7 @@
 # Informe de relevamiento de usuarios — FactuFlash
 
-**Estado:** preliminar; distingue un resumen existente de la evidencia primaria que falta.  
-**Revisión documental:** 4 de diciembre de 2026.  
+**Estado:** exploratorio; se verificaron cinco respuestas históricas de encuesta. La entrevista sigue respaldada por un resumen secundario y el formulario original no fue localizado.  
+**Revisión documental:** 5 de diciembre de 2026.  
 **Alcance:** aplicación web de gestión y facturación, con cliente Android de consulta.
 
 ## Para qué se hizo
@@ -13,16 +13,28 @@ El relevamiento busca entender cómo se registran las ventas y la facturación e
 | Material | Qué se encontró | Calidad / limitación |
 |---|---|---|
 | Resumen de entrevista en un trabajo anterior | Describe a una persona vinculada a un comercio minorista de productos musicales en Buenos Aires. El resumen dice que usaba la plataforma de facturación de AFIP y hojas de cálculo; estima más de una hora diaria entre facturar y ordenar comprobantes; menciona interés en relacionar facturación e inventario y sugiere avisos de vencimientos. | Evidencia secundaria: el resumen existe, pero no están disponibles aquí el formulario, las preguntas, una transcripción, una grabación ni la fecha. Los detalles deben confirmarse con el original o con la persona entrevistada. No se presentan como citas literales. |
-| Encuesta | Un borrador de trabajo menciona cinco respuestas. No se localizaron el formulario, las respuestas individuales ni una tabla de resultados en el repositorio actual. | No verificable. No se incorporan esas cinco respuestas a porcentajes, gráficos ni conclusiones. |
+| Encuesta histórica | Se verificó en Drive una hoja de respuestas con cinco registros fechados el 2 de octubre de 2025. El formulario original no apareció en la búsqueda. | Evidencia primaria de respuestas; muestra pequeña y no probabilística. Solo se publican conteos agrupados, sin datos identificatorios. |
 | Código del sistema | La web y la API gestionan productos, clientes y facturas; Android permite consultas. | Evidencia del alcance implementado, no prueba de que esas funciones satisfagan a usuarios. |
 
 El resumen de entrevista aparece en el archivo [Relevamiento de usuario, empatía y persona](Relevamiento_Usuario_Empatia_y_Persona.md). Ese archivo desarrolla un perfil anónimo y deja en claro qué datos no se conocen. Este informe no agrega respuestas nuevas.
 
-## Síntesis exploratoria
+## Resultados de la encuesta existente
 
-Según el resumen secundario disponible, la persona entrevistada combinaba facturación con hojas de cálculo para organizar ventas y dedicaba un tiempo considerable a ordenar esa información. El vínculo entre productos, ventas e inventario aparece como una oportunidad que habría que comprobar. Los avisos de vencimientos fueron una sugerencia, no una función validada ni implementada.
+La hoja de respuestas contiene cinco registros fechados el 2 de octubre de 2025. Es una muestra pequeña y no probabilística; describe únicamente a quienes respondieron y no permite generalizar al conjunto de comercios. El informe publica solo conteos agrupados.
 
-Como hipótesis de diseño, tiene sentido mostrar primero el recorrido web de productos, clientes y facturas, y presentar Android como una herramienta de consulta. La implementación actual no permite afirmar que la app móvil emita facturas o que los recordatorios sugeridos estén disponibles.
+| Tema | Resultado |
+|---|---|
+| Uso de un sistema de facturación | 1 de 5 indicó que sí; 4 de 5, que no. |
+| Control de stock | 2 de 5 indicaron que sí; 3 de 5, que no. |
+| Actualización automática del precio según el dólar | 2 de 5 respondieron que sí; 3 de 5, que no. |
+| Disposición a pagar | Las respuestas tienen formatos distintos o ambiguos; no se calcula promedio ni rango. |
+| Tipo de actividad | Las respuestas abiertas son heterogéneas; no permiten una clasificación representativa. |
+
+Hay una inconsistencia en el instrumento: una persona indicó que usa un sistema, pero las cinco respuestas a cómo lo adquirieron dicen «No tengo». No se resuelve suponiendo cuál respuesta es correcta.
+
+El relevamiento anterior describe a una persona vinculada a un comercio minorista de productos musicales que combinaba facturación y hojas de cálculo. Ese material sigue siendo un resumen secundario y no se mezcla con los conteos de la encuesta.
+
+Como hipótesis de diseño, tiene sentido mostrar primero el recorrido web de productos, clientes y facturas, y presentar Android como una herramienta de consulta. La encuesta no valida por sí sola que esas funciones satisfagan a usuarios. La implementación actual tampoco permite afirmar que Android emita facturas o que existan los recordatorios sugeridos.
 
 ## Mapa de empatía y persona
 
@@ -30,14 +42,14 @@ El mapa de empatía y la persona anónima se mantienen en [Relevamiento_Usuario_
 
 ## Qué falta para completar el relevamiento
 
-1. **Recuperar la fuente primaria:** el trabajo original que contiene el resumen, su fecha y, si existen, las preguntas, notas o respuestas. Verificar que la entrevista ocurrió y corregir el resumen con esa fuente.
-2. **Resolver la encuesta:** encontrar el formulario y los registros que originaron la mención de cinco respuestas. Confirmar el número real, el período y la pregunta asociada a cada resultado. Si no existen, quitar esa mención o realizar una encuesta nueva y reportar solo las respuestas efectivamente recibidas.
-3. **Documentar el método:** indicar período, modalidad, criterios de selección, perfil general de participantes, cantidad efectiva y forma de resguardar el anonimato. No incluir nombres, correos ni información del negocio que permita identificar a una persona.
-4. **Presentar resultados verificables:** separar entrevista y encuesta; incluir conteos o citas solo cuando la fuente primaria los respalde; distinguir respuestas de interpretación.
-5. **Vincular hallazgos y alcance:** para cada necesidad, indicar si está implementada en web, en Android, propuesta o pendiente de validar. No convertir sugerencias en funciones existentes.
-6. **Cerrar la revisión:** revisar el documento y la persona con el tutor y registrar los cambios solicitados.
+1. **Recuperar la fuente primaria de la entrevista:** localizar el trabajo original, la fecha y, si existen, preguntas, notas o respuestas; confirmar con esa fuente los detalles del resumen.
+2. **Recuperar el formulario original:** la hoja de respuestas se verificó en Drive, pero no se localizó el Google Form asociado ni la consigna compartida con participantes.
+3. **Aclarar método y consentimiento:** confirmar cómo se difundió la encuesta, el criterio de selección y si hubo autorización para el uso académico. La hoja fuente incluye datos identificatorios; mantenerla privada y no publicar la exportación original.
+4. **Conservar resultados fieles:** reportar los cinco casos como conteos descriptivos; no promediar montos escritos en formatos diferentes ni resolver respuestas contradictorias por inferencia.
+5. **Vincular hallazgos y alcance:** para cada necesidad, indicar si está implementada en web, Android, propuesta o pendiente de validar.
+6. **Cerrar la revisión:** revisar el documento con el tutor y registrar las correcciones solicitadas.
 
-Hasta completar estos puntos, el relevamiento debe entregarse como exploratorio y preliminar, sin porcentajes ni afirmaciones generalizables.
+Hasta completar estos puntos, el relevamiento debe presentarse como exploratorio, sin afirmaciones generalizables.
 
 ## Instrumento para una nueva entrevista
 
@@ -53,19 +65,10 @@ Estas son preguntas sugeridas para una entrevista breve. Son una guía sin respu
 
 Registrar fecha, modalidad y código anónimo de participante. Pedir autorización para tomar notas y usar un resumen sin datos personales. Evitar recopilar nombre, correo, ingresos o datos fiscales que no sean necesarios para el estudio.
 
-## Encuesta breve sugerida
+## Encuesta aplicada y opciones para una nueva ronda
 
-Esta propuesta es un instrumento pendiente. No contiene resultados ni un tamaño de muestra definido. Para crear el Google Form en tu cuenta, está el [generador de Apps Script](Crear_Formulario_Relevamiento.gs). Abrí `script.new`, pegá el contenido del archivo, ejecutá una sola vez `crearEncuestaFactuFlash` y aceptá los permisos de Google. El registro de ejecución muestra el enlace para responder y el enlace privado para editar. Cada ejecución crea un formulario nuevo, así que no vuelvas a correrla si ya tenés el enlace. El script desactiva la recolección de correos. Antes de compartirlo, revisá las opciones de acceso que permita tu cuenta de Google.
+La encuesta existente ya tiene respuestas comprobables. No hace falta crear otra para afirmar que hubo un relevamiento; primero conviene recuperar el formulario original y confirmar el método y el consentimiento. La hoja fuente contiene datos identificatorios, se mantiene privada y no se enlaza desde este informe.
 
-Cuando recibas respuestas reales, exportá un resumen o una planilla sin nombres ni datos identificatorios y pasámela para ordenarla. El número informado debe ser el número efectivo de respuestas válidas; la encuesta no tiene una cantidad mínima institucional confirmada.
+El formulario preguntó sobre disposición a pagar por un sistema de facturación y stock, uso actual de sistemas, actividad comercial, control de stock, actualización de precios vinculada al dólar y forma de adquisición del sistema. Las preguntas abiertas sobre precios y actividad produjeron respuestas difíciles de comparar. Además, hay una contradicción entre el uso declarado de un sistema y la forma de adquisición.
 
-- ¿Qué tipo de actividad comercial realizás? (respuesta abierta, sin nombre del negocio)
-- ¿Cómo registrás ventas y comprobantes hoy? (respuesta abierta)
-- ¿Qué herramientas usás para productos y stock? (selección múltiple y “otra”)
-- ¿Cuánto tiempo aproximado dedicás por día a facturación y orden de comprobantes? (intervalos, incluida la opción “no aplica”)
-- ¿Qué tan importante es para vos consultar productos, clientes y facturas desde el teléfono? (escala de 1 a 5)
-- ¿Qué tarea te gustaría resolver primero? (respuesta abierta)
-- ¿Te serviría recibir avisos de vencimientos? (sí / no / no sabe; comentario opcional)
-- ¿Autorizás que las respuestas se usen de forma anónima en un trabajo académico? (sí / no)
-
-Para que los resultados sean interpretables, definir antes la fecha de cierre, evitar respuestas duplicadas y guardar una copia del formulario y una exportación sin identificadores personales. Publicar solo el número real de respuestas y los conteos comprobables. No afirmar representatividad estadística a partir de una muestra pequeña o de conveniencia.
+Para una futura ronda, solo si el tutor la solicita, se puede usar el [generador anónimo opcional](Crear_Formulario_Relevamiento.gs). No ejecutarlo para duplicar la encuesta ya respondida. Una nueva versión debería evitar datos identificatorios, aclarar consentimiento, definir moneda y período en preguntas de precio y separar el uso actual de la forma de adquisición. Sus respuestas deben identificarse aparte de estos cinco registros históricos.
