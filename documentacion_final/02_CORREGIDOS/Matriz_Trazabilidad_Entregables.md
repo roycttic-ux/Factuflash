@@ -9,7 +9,8 @@
 | Cronograma/Gantt | `03_DIAGRAMAS/Cronograma_Historico_Estimado_Junio_Diciembre_2026.drawio` | **Parcial:** reconstrucción estimada; cotejar fechas con commits/bitácora. |
 | Propuesta/planificación | `02_CORREGIDOS/FactuFlash_Propuesta_Corregida.docx` | **Parcial:** revisar con tutor y datos de portada. |
 | FODA | `02_CORREGIDOS/Analisis_FODA_FactuFlash.md` | **Disponible como preliminar:** las oportunidades y amenazas son hipótesis de análisis. |
-| Mapa de empatía | [`Informe_de_Relevamiento_FactuFlash.md`](Informe_de_Relevamiento_FactuFlash.md) y `Relevamiento_Usuario_Empatia_y_Persona.md` | **Parcial y exploratorio:** hay un resumen secundario de una entrevista; faltan fuente primaria, método y resultados de encuesta verificables. |
+| Mapa de empatía | [`Informe_de_Relevamiento_FactuFlash.md`](Informe_de_Relevamiento_FactuFlash.md) y `Relevamiento_Usuario_Empatia_y_Persona.md` | **Parcial y exploratorio:** hay un resumen secundario de entrevista; falta su fuente primaria. |
+| Encuesta histórica | Hoja de respuestas privada en el Drive del autor; resumen agregado en [el informe](Informe_de_Relevamiento_FactuFlash.md). | **Verificada:** cinco respuestas del 2/10/2025; muestra pequeña. El formulario original no se localizó. No se publican datos identificatorios. |
 | Buyer persona | `Relevamiento_Usuario_Empatia_y_Persona.md`; ver límites en [`Informe_de_Relevamiento_FactuFlash.md`](Informe_de_Relevamiento_FactuFlash.md). | **Parcial:** perfil anónimo basado en un resumen de entrevista; no representa el mercado y debe confirmarse con la fuente primaria. |
 | Benchmarking | `04_PDF_FINAL_BORRADOR/comparacion.tex` | **Parcial:** fuentes enlazadas, falta verificar vigencia y documentar método. |
 | SCAMPER | `02_CORREGIDOS/SCAMPER_y_Alcance_Real.md` y originales | **Disponible revisado:** diferenciar ideas de funciones implementadas. |
@@ -85,7 +86,8 @@ La lista institucional agrupa los puntos en diez categorías. Esta tabla los con
 | 1. Planificación — propuesta / planificación | `02_CORREGIDOS/FactuFlash_Propuesta_Corregida.docx`; cronograma editable | Parcial; revisión del tutor y fechas reales por cotejar. |
 | 1. Planificación — Gantt | `03_DIAGRAMAS/Cronograma_Historico_Estimado_Junio_Diciembre_2026.drawio` | Estimado; no prueba el historial real de trabajo. |
 | 1. Planificación — FODA | `02_CORREGIDOS/Analisis_FODA_FactuFlash.md` | Preliminar; oportunidades y amenazas son hipótesis. |
-| 1. Planificación — mapa de empatía | `02_CORREGIDOS/Relevamiento_Usuario_Empatia_y_Persona.md` | Exploratorio; no hay evidencia de una entrevista adicional. |
+| 1. Planificación — mapa de empatía | `02_CORREGIDOS/Relevamiento_Usuario_Empatia_y_Persona.md` | Exploratorio; basado en un resumen secundario de entrevista. |
+| 1. Planificación — relevamiento de encuesta | `02_CORREGIDOS/Informe_de_Relevamiento_FactuFlash.md`; hoja de respuestas privada en Drive | Cinco respuestas del 2/10/2025 verificadas. Muestra no representativa; no se incluyen datos identificatorios. |
 | 1. Planificación — buyer persona | `02_CORREGIDOS/Relevamiento_Usuario_Empatia_y_Persona.md` | Parcial; persona anónima derivada de un resumen no confirmado con la fuente. |
 | 1. Planificación — benchmarking / competencia | `04_PDF_FINAL_BORRADOR/comparacion.tex` | Exploratorio; sin prueba independiente ni comparación de precios. |
 | 1. Planificación — SCAMPER | `02_CORREGIDOS/SCAMPER_y_Alcance_Real.md` | Disponible; las propuestas están diferenciadas de las funciones actuales. |
