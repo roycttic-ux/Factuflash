@@ -22,7 +22,7 @@
 - [Estado técnico Android](Android_Estado_Verificado.md).
 - [Guion de videos demo y comercial](Guion_Videos_Demo_y_Comercial.md); es un guion, no una grabación.
 - [Guía de despliegue](../GUIA_DESPLIEGUE.md).
-- [Cuentas de prueba locales](05_Cuentas_Prueba_Locales.md).
+- [Cuentas de prueba locales](05_Cuentas_Prueba_Locales.md).\n- [Generador del formulario anónimo de Google](02_CORREGIDOS/Crear_Formulario_Relevamiento.gs); crea el formulario en la cuenta del autor cuando se ejecuta.
 
 Las consignas y documentos originales recibidos de la institución se conservan en la carpeta local del proyecto, pero no forman parte de este repositorio público. No se publican aquí por tratarse de material institucional.
 
