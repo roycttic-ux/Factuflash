@@ -24,7 +24,7 @@ const simultaneousRegisters = ref<number | null>(null)
 const needsPersonalizedPlan = computed(() => Number(monthlyInvoices.value) > 1000 || Number(simultaneousRegisters.value) > 3)
 const contactUrl = computed(() => 'https://wa.me/5492954326436?text=' + encodeURIComponent(`Hola, quiero una solución personalizada de FactuFlash. Emito aproximadamente ${monthlyInvoices.value ?? 'sin definir'} facturas por mes y tengo ${simultaneousRegisters.value ?? 'sin definir'} cajas simultáneas.`))
 
-const turnstileKey = import.meta.env.DEV ? '1x00000000000000000000AA' : '0x4AAAAAADAO6Zi2lqnvj_gb'
+const turnstileKey = import.meta.env.DEV ? '1x00000000000000000000AA' : '0x4AAAAAAGoNv7IZPIzVoHB4'
 const homeUrl = import.meta.env.DEV ? '/landing/' : 'https://factuflash.com.ar'
 
 onMounted(() => {

@@ -13,7 +13,7 @@ const error = ref('')
 const loading = ref(false)
 const captchaToken = ref('')
 
-const turnstileKey = import.meta.env.DEV ? '1x00000000000000000000AA' : '0x4AAAAAADAO6Zi2lqnvj_gb'
+const turnstileKey = import.meta.env.DEV ? '1x00000000000000000000AA' : '0x4AAAAAAGoNv7IZPIzVoHB4'
 const homeUrl = import.meta.env.DEV ? '/landing/' : 'https://factuflash.com.ar'
 
 onMounted(() => {
