@@ -27,14 +27,14 @@ Copy-Item .env.example .env
 php artisan key:generate
 ```
 
-El archivo `.env.example` viene configurado con SQLite. Si vas a usar MySQL, cambia `DB_CONNECTION`, `DB_HOST`, `DB_DATABASE`, `DB_USERNAME` y `DB_PASSWORD` en `.env` antes de migrar.
+El archivo `.env.example` viene configurado con SQLite. Si vas a usar MySQL, cambia `DB_CONNECTION`, `DB_HOST`, `DB_DATABASE`, `DB_USERNAME` y `DB_PASSWORD` en `.env` antes de migrar. Para crear cuentas ficticias locales, agrega `FACTUFLASH_DEMO_PASSWORD` con una clave elegida por vos; no subas `.env` a Git.
 
 ```powershell
 php artisan migrate --seed
 php artisan serve
 ```
 
-Laravel queda disponible en `http://localhost:8000`. El seeder crea una cuenta de demostración local con rol de dueño. La configuración de desarrollo usa claves de prueba de Turnstile para permitir el acceso en `localhost`. La cuenta y las claves son solo para desarrollo; no uses esa configuración en producción.
+Laravel queda disponible en `http://localhost:8000`. En `APP_ENV=local`, el seeder prepara perfiles de titular, administrador, cajero y usuario general; en `testing` usa la clave de desarrollo `password`. Fuera de esos entornos no crea cuentas. La configuración de desarrollo usa claves de prueba de Turnstile para permitir el acceso en `localhost`. Consultá la [guía de cuentas locales](documentacion_final/05_Cuentas_Prueba_Locales.md); no uses esas cuentas ni claves en producción.
 
 ### 2. Web
 
@@ -56,7 +56,7 @@ npm run build
 
 ## Validación automática
 
-La [ejecución 3 de GitHub Actions](https://github.com/roycttic-ux/Factuflash/actions/runs/47355698323) pasó las 108 pruebas de la API (430 aserciones), compiló la interfaz web y ejecutó las migraciones y el seeder local.
+La [ejecución 9 de GitHub Actions](https://github.com/roycttic-ux/Factuflash/actions/runs/47390652872) pasó las 109 pruebas de la API (432 aserciones), compiló la interfaz web y verificó el seeder local para los cuatro perfiles de prueba. La clave del seeder se entrega solo en el entorno de CI; no se publica ni crea cuentas en el sitio productivo.
 
 La [ejecución 24 del repositorio Android](https://github.com/roycttic-ux/FactuFlashMovil/actions/runs/47356934406) compiló la aplicación móvil, probó el contrato de la API con una base ficticia y ejecutó un recorrido instrumentado en emulador. La app Android está en otro repositorio y no comparte el historial Git de este proyecto.
 

@@ -14,6 +14,8 @@
 
 La composición actual declara MySQL 8.0, PHP-FPM 8.2 para Laravel, Nginx y una interfaz Vue compilada. Revisar los README y la configuración del repositorio porque el entorno público puede diferir.
 
+Para preparar usuarios ficticios en desarrollo, seguí [`05_Cuentas_Prueba_Locales.md`](../05_Cuentas_Prueba_Locales.md). El seeder se limita a `local` y `testing`; no lo ejecutes contra una instalación productiva.
+
 ### Android
 
 - Android Studio o JDK 21 con Android SDK 36.1.
@@ -37,7 +39,7 @@ docker compose ps
 6. Abrí la raíz del dominio para la landing y `/app/` para la aplicación. Las rutas exactas dependen del dominio configurado.
 7. Probá acceso con una cuenta de evaluación y datos no reales. No uses producción para una prueba que crea o modifica datos.
 
-El repositorio contiene un `GUIA_DESPLIEGUE.md` con pasos de VPS. El último flujo de GitHub Actions falló en la copia SCP: el registro indica que no recibió una clave SSH ni una contraseña, por lo que no llegó a instalar o compilar en el servidor. Para reintentarlo, revisar `VPS_HOST` y `VPS_PASSWORD` en los secretos de Actions. El despliegue aún no está verificado como exitoso; no uses scripts de producción sin revisar sus efectos y contar con un respaldo.
+El repositorio contiene un `GUIA_DESPLIEGUE.md` con pasos de VPS. El último flujo de GitHub Actions falló en la copia SCP: el registro indica que no recibió una clave SSH ni una contraseña, por lo que no llegó a instalar o compilar en el servidor. El flujo se actualizó para aceptar contraseña (`VPS_PASSWORD`) o clave privada (`VPS_SSH_KEY`), con `VPS_HOST` obligatorio y `VPS_SSH_PASSPHRASE` opcional. Configurar esos datos en Settings → Secrets and variables → Actions; después, reintentar y comprobar el sitio antes de presentarlo como desplegado. El despliegue aún no está verificado como exitoso; no uses scripts de producción sin revisar sus efectos y contar con un respaldo.
 
 ## 3. Instalar FactuFlash Móvil
 

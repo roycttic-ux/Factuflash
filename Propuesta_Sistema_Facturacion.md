@@ -1,7 +1,6 @@
 # Informe técnico de FactuFlash
 
 **Responsable:** Ulises Roig  
-**Correo institucional:** ulises.roig@davinci.edu.ar  
 **Carrera:** Analista de Sistemas  
 **Revisión del código:** 4 de diciembre de 2026  
 **Alcance:** repositorio web/API y repositorio Android, evaluados por separado.

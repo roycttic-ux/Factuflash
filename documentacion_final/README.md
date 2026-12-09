@@ -13,22 +13,26 @@ El APK se obtiene desde la ejecución 24 de GitHub Actions (artefacto 1585265810
 
 ## Documento único
 
-- [FactuFlash_Proyecto_Final.pdf](FactuFlash_Proyecto_Final.pdf) — borrador integral de 16 páginas, con consigna, entregables, diagramas y estado de verificación. Los puntos pendientes y las pruebas no ejecutadas aparecen identificados.
+- [FactuFlash_Proyecto_Final.pdf](FactuFlash_Proyecto_Final.pdf) — borrador generado con fuentes Markdown de portada, propuesta, arquitectura, guía de exposición, cronograma y estados de verificación. No contiene las imágenes Lucid actuales; falta regenerarlo e inspeccionar la versión nueva antes de entregarlo.
 
 ## Documentos del final
 
-- [Paquete final unificado](00_Paquete_Final_Unificado.md)
-- [Índice de diagramas Lucid y su estado](Indice_Lucid_y_estado.md)
-- [Guía de estudio y defensa](Guia_Estudio_y_Defensa_FactuFlash.md)
+- [Guía del paquete final](00_Paquete_Final_Unificado.md) — orden de lectura y estado general; la matriz y el plan llevan el detalle vigente.
+- [Índice de diagramas Lucid y su estado](03_DIAGRAMAS/README_Lucid.md)
+- [Guía de estudio y exposición](02_Guia_de_Exposicion.md) — sistema web y móvil, diagramas, guardado de imágenes e infraestructura.
 - [Matriz de trazabilidad de entregables](02_CORREGIDOS/Matriz_Trazabilidad_Entregables.md)
+- [Cuentas de prueba locales](05_Cuentas_Prueba_Locales.md) — solo para bases aisladas de desarrollo.
 - [Checklist Word anterior (2025.05)](02_CORREGIDOS/Checklist_Entregables_DaVinci.docx). Para el cotejo vigente, usar la matriz actualizada con la lista 2026-02.
 - La copia de la consigna Da Vinci 2025.05 se conserva localmente y se excluye del repositorio público.
 - La lista de relevamiento institucional 2026-02 también se conserva localmente y no se publica.
 - [Plan de cierre](02_CORREGIDOS/Plan_de_Cierre_Ordenado.md)
+- [Guion de los videos demo y comercial](Guion_Videos_Demo_y_Comercial.md) — texto de apoyo; los videos siguen pendientes.
+- [Informe de relevamiento de usuarios](02_CORREGIDOS/Informe_de_Relevamiento_FactuFlash.md) — integra cinco respuestas históricas verificadas y deja claras sus limitaciones.
+- [Generador opcional para una nueva ronda](02_CORREGIDOS/Crear_Formulario_Relevamiento.gs) — no ejecutarlo para duplicar la encuesta histórica ya respondida.
 - [Análisis FODA](02_CORREGIDOS/Analisis_FODA_FactuFlash.md)
 - [Manual de instalación](02_CORREGIDOS/Manual_de_Instalacion_FactuFlash.md)
 - [Estado de la documentación y diagramas](03_DIAGRAMAS/Estado_Documentacion_Diagramas.md)
-- [Fuentes LaTeX y borradores previos](04_PDF_FINAL_BORRADOR/), compilados y revisados visualmente; conserva pendientes de prueba y aprobación.
+- [Fuente LaTeX y borradores anteriores](04_PDF_FINAL_BORRADOR/). `main.tex` compila en el editor de Codex, pero no es la fuente del PDF publicado ni lo actualiza.
 
 ## Criterio de revisión
 
@@ -36,7 +40,7 @@ No se considera completo un requisito solo porque exista un título o un diagram
 
 ## Verificación del 4 de diciembre de 2026
 
-El frontend web compiló con `npm run build`. La suite local de Laravel terminó con 109 pruebas aprobadas y 432 aserciones usando PHP 8.2 y SQLite en memoria; GitHub Actions conserva el resultado de su propia ejecución 3 (108 pruebas, 430 aserciones). En Android finalizaron `assembleDebug`, `testDebugUnitTest` y `lintDebug`; el APK publicado coincide con el archivo local. La portada y la pantalla pública de acceso respondieron HTTP 200. El acceso todavía muestra «EMAIL» en inglés, aunque el código fuente está en español; no se probaron credenciales ni operaciones. El último despliegue falló en SCP porque no recibió clave SSH ni contraseña, así que no copió los archivos ni ejecutó la instalación remota. Revisar los secretos `VPS_HOST` y `VPS_PASSWORD` de GitHub Actions. La prueba móvil, las cuentas de evaluación y la validación real ante ARCA siguen pendientes.
+El frontend web compiló con `npm run build`. GitHub Actions ejecución 9 aprobó 109 pruebas de API (432 aserciones), compilación web y comprobación del seeder para cuatro perfiles de prueba en CI. En Android finalizaron `assembleDebug`, `testDebugUnitTest` y `lintDebug`; el APK publicado coincide con el archivo local. La portada y la pantalla pública de acceso respondieron HTTP 200. El acceso todavía muestra «EMAIL» en inglés, aunque el código fuente está en español; no se probaron credenciales ni operaciones. El último despliegue falló en SCP porque no recibió clave SSH ni contraseña, así que no copió los archivos ni ejecutó la instalación remota. El flujo ya admite `VPS_PASSWORD` o `VPS_SSH_KEY`, junto con `VPS_HOST`; revisar la [guía de despliegue](../GUIA_DESPLIEGUE.md) y repetir la ejecución tras configurarlos. La prueba automatizada de pantallas en emulador ya pasó con una API local y datos ficticios. Siguen pendientes la instalación en un teléfono físico, las operaciones de aceptación en la demo pública, la validación real ante ARCA y la prueba de las cuentas locales en la base del usuario antes de compartir cualquier acceso.
 
 
 

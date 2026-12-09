@@ -6,15 +6,17 @@
 
 ## 1. Casos de uso
 
-La web incluye acceso, panel, productos y stock, clientes, facturas, exportaciones, cajas y configuración según rol. Android permite consultar panel, productos, clientes y facturas. La app móvil no emite ni modifica facturas. ARCA/WSFE, Mercado Pago y el servicio de inflación se muestran como integraciones; la emisión fiscal productiva requiere validación externa.
+La web incluye acceso, panel, productos y stock, clientes, facturas, exportaciones, cajas, configuración y administración de usuarios según rol. El ajuste de precios por índice de inflación consulta ArgentinaDatos y requiere revisión y confirmación de la persona. Android permite consultar panel, productos, clientes y facturas. La app móvil no emite ni modifica facturas. ARCA/WSFE, Mercado Pago y el servicio de inflación se muestran como integraciones; la emisión fiscal productiva requiere validación externa.
 
-Archivo principal propuesto: `01_Casos_de_Uso_Desde_Cero.drawio`.
+Diagrama de casos de uso en Lucid: [abrir modelo editable](https://lucid.app/lucidchart/8685ba31-2985-4b88-a1c6-2944802aba16/edit?referringApp=chatgpt). Incluye usuario del comercio, administrador, usuario móvil, Mercado Pago y ARCA/WSFE. Android inicia sesión y consulta; no crea ni modifica facturas. El archivo `.drawio` local es una versión de trabajo aparte.
 
 ## 2. Modelo entidad-relación
 
-El modelo conceptual representa usuario, cliente/destinatario, producto, factura y detalle. Los archivos verificados se cotejaron con las migraciones y modelos encontrados, pero siguen siendo una vista resumida: no incluyen todas las tablas auxiliares ni equivalen al esquema completo. No presentarlo como DER físico integral.
+El ER actual de Lucid se presenta en dos vistas para mantenerlo legible. La [vista de facturación](https://lucid.app/lucidchart/c6c3d0ab-9474-4246-b540-90dbf4d6fac5/edit?referringApp=chatgpt) muestra usuarios y roles, productos, destinatarios, facturas, renglones, pagos de factura y terminales. La [vista de configuración y envíos](https://lucid.app/lucidchart/a201228c-ff6d-46c7-a182-af5c6f005b00/edit?referringApp=chatgpt) muestra usuarios, configuración del comercio, suscripciones, pagos de suscripción, envíos fiscales y facturas.
 
-Archivo principal propuesto: `02_Entidad_Relacion_Desde_Cero_Verificado.drawio`.
+Los nombres de tablas y campos se conservan tal como aparecen en las migraciones; las descripciones están en español. El titular y el cajero se representan como filas de `users` con roles, y `invoices.recipient_id` es opcional. Estas dos vistas cubren tablas de negocio relevantes, no todas las tablas del framework.
+
+Archivo local de referencia: `02_Entidad_Relacion_Desde_Cero_Verificado.drawio`; es una vista parcial y puede diferir de los dos archivos Lucid.
 
 ## 3. Modelo de clases
 
