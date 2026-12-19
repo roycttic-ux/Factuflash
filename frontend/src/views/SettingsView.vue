@@ -65,6 +65,7 @@ const logo = reactive({
 const arca = reactive({
   cuit: '',
   connected: false,
+  certificateUploaded: false,
   csr: '',
   loading: false,
   file: null as File | null,
@@ -126,6 +127,7 @@ onMounted(async () => {
     })
     arca.cuit = s.arca_cuit ?? ''
     arca.connected = !!s.arca_connected
+    arca.certificateUploaded = !!s.arca_certificate_uploaded
     if (s?.company_logo) {
       let path = s.company_logo
       // Limpiar la ruta para que no se duplique /storage o /api/storage
@@ -246,25 +248,32 @@ function handleFile(e: Event) {
 
 async function verifyArca() {
   arca.loading = true
-  try { const res = await arcaApi.status(); arca.connected = res.data.connected; showToast('Vinculación y punto de venta verificados con ARCA.', 'success') }
+  try { const res = await arcaApi.status(); arca.connected = res.data.connected; arca.certificateUploaded = true; showToast('Vinculación y punto de venta verificados con ARCA.', 'success') }
   catch (e: any) { arca.connected = false; showToast(e.response?.data?.error ?? 'No se pudo verificar ARCA.', 'error') }
   finally { arca.loading = false }
 }
 
-async function uploadCert() {
+async function uploadCert(verifyConnection = true) {
   if (!arca.file && !arca.certText) return
   arca.loading = true
   const fd = new FormData()
   if (arca.file) fd.append('cert', arca.file)
   if (arca.certText) fd.append('cert_text', arca.certText)
+  fd.append('verify_connection', verifyConnection ? '1' : '0')
   try {
-    await arcaApi.uploadCert(fd)
-    arca.connected = true
+    const res = await arcaApi.uploadCert(fd)
+    arca.connected = !!res.data.connected
+    arca.certificateUploaded = true
     arca.file = null
     arca.certText = ''
-    showToast('¡Certificado vinculado!', 'success')
+    showToast(verifyConnection
+      ? '¡Certificado vinculado y verificado con ARCA!'
+      : 'Certificado guardado; falta verificar la conexión con ARCA.', 'success')
   } catch (e: any) {
-    showToast(e.response?.data?.error ?? 'Error al subir certificado', 'error')
+    const message = e.response?.data?.error ?? 'Error al subir certificado'
+    showToast(verifyConnection && /could not connect to host/i.test(message)
+      ? 'El servidor no alcanza ARCA. El certificado no se guardó; podés guardarlo sin verificación.'
+      : message, 'error')
   } finally {
     arca.loading = false
   }
@@ -276,6 +285,7 @@ async function resetArca() {
   try {
     await arcaApi.reset()
     arca.connected = false
+    arca.certificateUploaded = false
     arca.csr = ''
     showToast('Configuración restablecida', 'success')
   } catch {
@@ -477,6 +487,7 @@ const window = (globalThis as any).window
             <small>Certificados para facturación electrónica</small>
           </div>
           <span v-if="arca.connected" class="status-pill ok">Activo</span>
+          <span v-else-if="arca.certificateUploaded" class="status-pill pending">Verificación pendiente</span>
           <span v-else class="status-pill off">Sin vincular</span>
           <svg class="acc-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
@@ -497,6 +508,21 @@ const window = (globalThis as any).window
 
             <!-- Sin conectar -->
             <div v-else>
+              <div v-if="arca.certificateUploaded" class="arca-pending-note">
+                El certificado y su clave quedaron guardados. La conexión con ARCA todavía no fue verificada; la emisión de facturas seguirá pendiente hasta que el servidor pueda conectarse.
+              </div>
+              <section class="arca-certificate-help" aria-labelledby="arca-certificate-help-title">
+                <p id="arca-certificate-help-title" class="label-bold mb-2">¿De dónde saco el certificado .crt?</p>
+                <p class="text-xs text-muted mb-2">ARCA lo emite a partir del pedido CSR. Seguí estos pasos:</p>
+                <ol>
+                  <li>Generá el CSR desde este formulario con el CUIT del titular y descargá el archivo.</li>
+                  <li>Entrá a ARCA con Clave Fiscal y abrí <strong>Administración de Certificados Digitales</strong>. Si no aparece, habilitá el servicio desde <strong>Administrador de Relaciones de Clave Fiscal</strong>.</li>
+                  <li>Creá un certificado nuevo, cargá el archivo <code>.csr</code> y descargá el certificado que emite ARCA: ese archivo es el <code>.crt</code>.</li>
+                  <li>En Administrador de Relaciones, autorizá el servicio <strong>Web Service de Factura Electrónica (WSFEv1)</strong> para el certificado y usá un punto de venta habilitado para Web Services.</li>
+                </ol>
+                <p class="text-xs text-muted mb-2"><strong>Importante:</strong> el .crt debe corresponder al CSR generado acá. La clave privada queda guardada en FactuFlash; no la compartas ni la subas a ARCA. No mezcles certificados de producción y homologación.</p>
+                <a href="https://www.arca.gob.ar/ws/programadores/certificados-digitales.asp" target="_blank" rel="noopener noreferrer">Ver la guía oficial de certificados de ARCA ↗</a>
+              </section>
               <div class="step-row">
                 <div class="step-bubble">1</div>
                 <div class="flex-1">
@@ -525,8 +551,9 @@ const window = (globalThis as any).window
                   <textarea v-model="arca.certText" class="form-input text-xs mb-3" rows="4" placeholder="-----BEGIN CERTIFICATE-----&#10;...&#10;-----END CERTIFICATE-----"></textarea>
                   <div class="flex gap-2">
                     <input type="file" @change="handleFile" accept=".crt,.pem" class="form-input text-xs" />
-                    <button type="button" class="btn btn-sm btn-primary" :disabled="(!arca.file && !arca.certText) || arca.loading" @click="uploadCert">Vincular</button>
+                    <button type="button" class="btn btn-sm btn-primary" :disabled="(!arca.file && !arca.certText) || arca.loading" @click="uploadCert(true)">Vincular y verificar</button>
                   </div>
+                  <button type="button" class="btn btn-sm btn-ghost mt-2" :disabled="(!arca.file && !arca.certText) || arca.loading" @click="uploadCert(false)">Guardar certificado sin verificar conexión</button>
                 </div>
               </div>
             </div>
@@ -806,6 +833,12 @@ const window = (globalThis as any).window
 /* Steps AFIP */
 .step-row { display: flex; gap: 1rem; }
 .step-bubble { width: 26px; height: 26px; border-radius: 50%; background: var(--primary); color: #fff; font-size: 0.75rem; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.arca-certificate-help { background: rgba(99,102,241,.07); border: 1px solid rgba(99,102,241,.18); border-radius: 12px; padding: 1rem 1.1rem; margin-bottom: 1.25rem; }
+.arca-pending-note { background: rgba(245,158,11,.10); border: 1px solid rgba(245,158,11,.30); border-radius: 10px; color: var(--text-primary); font-size: .8rem; line-height: 1.5; padding: .8rem 1rem; margin-bottom: 1rem; }
+.status-pill.pending { background: rgba(245,158,11,.14); color: #f59e0b; }
+.arca-certificate-help ol { display: grid; gap: .45rem; margin: 0 0 .75rem; padding-left: 1.25rem; color: var(--text-muted); font-size: .78rem; line-height: 1.5; }
+.arca-certificate-help strong { color: var(--text-primary); }
+.arca-certificate-help a { color: var(--primary); font-size: .78rem; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
 .csr-box { background: #0d1117; border: 1px solid var(--border); border-radius: 10px; padding: 1rem; margin-top: 1rem; }
 .csr-pre { font-family: monospace; font-size: 10px; color: #58a6ff; white-space: pre-wrap; word-break: break-all; max-height: 100px; overflow-y: auto; margin: 0; }
 

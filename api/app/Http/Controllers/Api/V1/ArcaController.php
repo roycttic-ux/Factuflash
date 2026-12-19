@@ -108,10 +108,12 @@ class ArcaController extends Controller
 
     public function uploadCert(Request $request): JsonResponse
     {
-        $request->validate([
+        $validated = $request->validate([
             'cert' => 'nullable|file|max:64',
             'cert_text' => 'nullable|string|max:65536',
+            'verify_connection' => 'sometimes|boolean',
         ]);
+        $verifyConnection = (bool) ($validated['verify_connection'] ?? true);
 
         $certContent = '';
 
@@ -159,17 +161,26 @@ class ArcaController extends Controller
         $settings = UserSetting::firstOrCreate(['user_id' => $userId]);
         try {
             $service = app()->makeWith(\App\Services\AfipService::class, ['cuit' => $settings->arca_cuit, 'cert_path' => $path, 'key_path' => $settings->arca_key_path]);
-            $service->validateConnection((int) ($settings->arca_pto_vta ?? 1));
+            if ($verifyConnection) {
+                $service->validateConnection((int) ($settings->arca_pto_vta ?? 1));
+            }
         } catch (\Throwable $e) {
             Storage::disk('local')->delete($path);
             return response()->json(['error' => $e->getMessage()], 422);
         }
         $settings->update([
             'arca_cert_path' => $path,
-            'arca_connected' => 1
+            'arca_connected' => $verifyConnection,
         ]);
 
-        return response()->json(['message' => 'Certificado vinculado con éxito.']);
+        return response()->json([
+            'message' => $verifyConnection
+                ? 'Certificado vinculado y conexión verificada con ARCA.'
+                : 'Certificado guardado. La conexión con ARCA queda pendiente de verificación.',
+            'connected' => $verifyConnection,
+            'certificate_saved' => true,
+            'verification_pending' => !$verifyConnection,
+        ]);
     }
 
     public function status(Request $request): JsonResponse

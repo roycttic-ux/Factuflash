@@ -125,7 +125,24 @@ class AfipService
     public function validateConnection(int $pointOfSale): array
     {
         if ($pointOfSale < 1 || $pointOfSale > 99999) throw new Exception('ARCA: el punto de venta debe estar entre 1 y 99999.');
-        $response = $this->createClient('wsfe')->FEParamGetPtosVenta(['Auth' => $this->getAuth()]);
+        $wsaaHost = $this->production ? 'wsaa.afip.gov.ar' : 'wsaahomo.afip.gov.ar';
+        $wsfeHost = $this->production ? 'servicios1.afip.gov.ar' : 'wswhomo.afip.gov.ar';
+        try {
+            $auth = $this->getAuth();
+        } catch (\Throwable $e) {
+            if (preg_match('/could not connect to host|could not resolve host|failed to connect|connection timed out/i', $e->getMessage())) {
+                throw new Exception("ARCA: el servidor no pudo conectarse a WSAA ({$wsaaHost}). Revisá DNS y la salida HTTPS por el puerto 443 del VPS.", 0, $e);
+            }
+            throw $e;
+        }
+        try {
+            $response = $this->createClient('wsfe')->FEParamGetPtosVenta(['Auth' => $auth]);
+        } catch (\Throwable $e) {
+            if (preg_match('/could not connect to host|could not resolve host|failed to connect|connection timed out/i', $e->getMessage())) {
+                throw new Exception("ARCA: el servidor no pudo conectarse a WSFEv1 ({$wsfeHost}). Revisá DNS y la salida HTTPS por el puerto 443 del VPS.", 0, $e);
+            }
+            throw $e;
+        }
         $result = $response->FEParamGetPtosVentaResult ?? null;
         $this->assertResponse($result, 'consulta de puntos de venta');
         $points = $result->ResultGet->PtoVenta ?? [];

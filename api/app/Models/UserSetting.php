@@ -16,7 +16,13 @@ class UserSetting extends Model
 
     // These values remain available to server-side integrations, never to JSON responses.
     protected $hidden = ['mp_access_token', 'pos_clover_access_token', 'arca_cert_path', 'arca_key_path'];
-    protected $appends = ['mp_configured', 'pos_clover_configured'];
+    protected $appends = ['mp_configured', 'pos_clover_configured', 'arca_certificate_uploaded'];
+
+    public function getArcaCertificateUploadedAttribute(): bool
+    {
+        return filled($this->arca_cert_path)
+            && \Illuminate\Support\Facades\Storage::disk('local')->exists($this->arca_cert_path);
+    }
 
     public function getMpConfiguredAttribute(): bool
     {
