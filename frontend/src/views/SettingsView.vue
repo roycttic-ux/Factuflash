@@ -253,27 +253,22 @@ async function verifyArca() {
   finally { arca.loading = false }
 }
 
-async function uploadCert(verifyConnection = true) {
+async function uploadCert() {
   if (!arca.file && !arca.certText) return
   arca.loading = true
   const fd = new FormData()
   if (arca.file) fd.append('cert', arca.file)
   if (arca.certText) fd.append('cert_text', arca.certText)
-  fd.append('verify_connection', verifyConnection ? '1' : '0')
   try {
     const res = await arcaApi.uploadCert(fd)
     arca.connected = !!res.data.connected
     arca.certificateUploaded = true
     arca.file = null
     arca.certText = ''
-    showToast(verifyConnection
-      ? '¡Certificado vinculado y verificado con ARCA!'
-      : 'Certificado guardado; falta verificar la conexión con ARCA.', 'success')
+    showToast('¡Certificado vinculado y verificado con ARCA!', 'success')
   } catch (e: any) {
     const message = e.response?.data?.error ?? 'Error al subir certificado'
-    showToast(verifyConnection && /could not connect to host/i.test(message)
-      ? 'El servidor no alcanza ARCA. El certificado no se guardó; podés guardarlo sin verificación.'
-      : message, 'error')
+    showToast(message, 'error')
   } finally {
     arca.loading = false
   }
@@ -551,9 +546,8 @@ const window = (globalThis as any).window
                   <textarea v-model="arca.certText" class="form-input text-xs mb-3" rows="4" placeholder="-----BEGIN CERTIFICATE-----&#10;...&#10;-----END CERTIFICATE-----"></textarea>
                   <div class="flex gap-2">
                     <input type="file" @change="handleFile" accept=".crt,.pem" class="form-input text-xs" />
-                    <button type="button" class="btn btn-sm btn-primary" :disabled="(!arca.file && !arca.certText) || arca.loading" @click="uploadCert(true)">Vincular y verificar</button>
+                    <button type="button" class="btn btn-sm btn-primary" :disabled="(!arca.file && !arca.certText) || arca.loading" @click="uploadCert">Vincular y verificar con ARCA</button>
                   </div>
-                  <button type="button" class="btn btn-sm btn-ghost mt-2" :disabled="(!arca.file && !arca.certText) || arca.loading" @click="uploadCert(false)">Guardar certificado sin verificar conexión</button>
                 </div>
               </div>
             </div>

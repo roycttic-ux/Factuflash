@@ -4,16 +4,17 @@ namespace Tests\Feature;
 
 use App\Models\User;
 use App\Models\UserSetting;
+use App\Services\AfipService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
-class ArcaManualSaveTest extends TestCase
+class ArcaCertificateVerificationTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_certificate_can_be_saved_without_a_remote_arca_request(): void
+    public function test_certificate_upload_must_verify_the_arca_connection(): void
     {
         Storage::fake('local');
         config(['afip.production' => true]);
@@ -27,7 +28,7 @@ class ArcaManualSaveTest extends TestCase
         $privateKey = openssl_pkey_new($options);
         $this->assertNotFalse($privateKey, 'OpenSSL must create a test private key.');
         $csr = openssl_csr_new([
-            'commonName' => 'FactuFlash manual-save test',
+            'commonName' => 'FactuFlash certificate verification test',
             'organizationName' => 'AFIP',
         ], $privateKey, $options);
         $this->assertNotFalse($csr, 'OpenSSL must create a test CSR.');
@@ -45,18 +46,27 @@ class ArcaManualSaveTest extends TestCase
             'arca_connected' => false,
         ]);
 
+        $service = \Mockery::mock(AfipService::class);
+        $service->shouldReceive('validateConnection')->once()->with(1)->andReturn([
+            'connected' => true,
+            'point_of_sale' => 1,
+            'environment' => 'production',
+        ]);
+        $this->app->bind(AfipService::class, fn () => $service);
+
         $response = $this->actingAs($user)->postJson('/api/v1/arca/cert', [
             'cert' => UploadedFile::fake()->createWithContent('factuflash.crt', $certificatePem),
+            // A legacy client cannot bypass the mandatory server-side ARCA check.
             'verify_connection' => '0',
         ]);
 
         $response->assertOk()
-            ->assertJsonPath('connected', false)
+            ->assertJsonPath('connected', true)
             ->assertJsonPath('certificate_saved', true)
-            ->assertJsonPath('verification_pending', true);
+            ->assertJsonPath('verification_pending', false);
 
         $settings = UserSetting::findOrFail($user->id);
-        $this->assertFalse($settings->arca_connected);
+        $this->assertTrue($settings->arca_connected);
         $this->assertTrue($settings->arca_certificate_uploaded);
         $this->assertTrue(Storage::disk('local')->exists($settings->arca_cert_path));
         $this->assertTrue(Storage::disk('local')->exists($settings->arca_key_path));

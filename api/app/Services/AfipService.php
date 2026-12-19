@@ -49,11 +49,17 @@ class AfipService
         $url = $service === 'wsaa'
             ? ($this->production ? 'https://wsaa.afip.gov.ar/ws/services/LoginCms' : 'https://wsaahomo.afip.gov.ar/ws/services/LoginCms')
             : ($this->production ? 'https://servicios1.afip.gov.ar/wsfev1/service.asmx' : 'https://wswhomo.afip.gov.ar/wsfev1/service.asmx');
+        $sslOptions = ['verify_peer' => true, 'verify_peer_name' => true, 'allow_self_signed' => false];
+        if ($service === 'wsfe' && $this->production) {
+            // El WSFE de producción de ARCA aún negocia DHE de 1024 bits.
+            // Limitar SECLEVEL=1 a esta conexión y mantener validación de certificado/hostname.
+            $sslOptions['ciphers'] = 'DEFAULT@SECLEVEL=1';
+        }
         return new SoapClient($wsdl, [
             'cache_wsdl' => WSDL_CACHE_NONE, 'trace' => false, 'exceptions' => true,
             'connection_timeout' => (int) config('afip.timeout', 30), 'location' => $url,
             'stream_context' => stream_context_create([
-                'ssl' => ['verify_peer' => true, 'verify_peer_name' => true, 'allow_self_signed' => false],
+                'ssl' => $sslOptions,
                 'http' => ['timeout' => (int) config('afip.timeout', 30)],
             ]),
         ]);
