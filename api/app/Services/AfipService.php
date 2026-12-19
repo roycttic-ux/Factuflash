@@ -157,7 +157,8 @@ class AfipService
             if ((int) ($point->Nro ?? 0) !== $pointOfSale) continue;
             $removed = preg_replace('/[^0-9]/', '', (string) ($point->FchBaja ?? ''));
             if (strtoupper((string) ($point->Bloqueado ?? '')) === 'S' || ($removed && trim($removed, '0'))) throw new Exception('ARCA: el punto de venta está bloqueado o dado de baja.');
-            if (strtoupper((string) ($point->EmisionTipo ?? '')) !== 'CAE') throw new Exception('ARCA: seleccioná un punto de venta Web Services habilitado para CAE.');
+            $emissionType = strtoupper(trim((string) ($point->EmisionTipo ?? '')));
+            if (!str_starts_with($emissionType, 'CAE')) throw new Exception('ARCA: seleccioná un punto de venta Web Services habilitado para CAE.');
             return ['connected' => true, 'point_of_sale' => $pointOfSale, 'environment' => $this->production ? 'production' : 'homologation'];
         }
         throw new Exception('ARCA: no se encontró ese punto de venta. Habilitalo para Web Services y autorizá wsfe en Administrador de Relaciones.');

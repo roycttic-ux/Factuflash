@@ -53,7 +53,7 @@ class AfipServiceSafetyTest extends TestCase
     {
         [$service, $soap] = $this->service();
         $soap->shouldReceive('FEParamGetPtosVenta')->once()->andReturn((object) ['FEParamGetPtosVentaResult' => (object) [
-            'ResultGet' => (object) ['PtoVenta' => (object) ['Nro' => 3, 'EmisionTipo' => 'CAE', 'Bloqueado' => 'N', 'FchBaja' => 'NULL']],
+            'ResultGet' => (object) ['PtoVenta' => (object) ['Nro' => 3, 'EmisionTipo' => 'CAE - Monotributo', 'Bloqueado' => 'N', 'FchBaja' => 'NULL']],
         ]]);
         $this->assertTrue($service->validateConnection(3)['connected']);
     }
