@@ -3,8 +3,12 @@ import { ref, onMounted, onUnmounted, computed, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { invoicesApi, customersApi, productsApi, settingsApi, arcaApi } from '@/api/services'
 import { ANONYMOUS_CONSUMER_FINAL_LIMIT } from '@/utils/validators'
+import { useAuthStore } from '@/stores/auth'
 
 const router = useRouter()
+const auth = useAuthStore()
+// El cajero no administra la cuenta: no se le ofrece ir a Configuración.
+const isCashierUser = computed(() => auth.user?.role === 'cashier' || !!auth.user?.owner_id)
 const loading = ref(false)
 const customers = ref<any[]>([])
 const products = ref<any[]>([])
@@ -668,7 +672,8 @@ function copyToClipboard(text: string, label: string) {
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
             <div>
               <strong>ARCA no vinculado</strong>
-              <p style="margin:0.25rem 0 0;font-size:0.75rem;opacity:0.85;">No podés emitir facturas hasta vincular tu cuenta con ARCA. Andá a <router-link to="/configuracion" style="color:inherit;text-decoration:underline;font-weight:700;">Configuración → AFIP / ARCA</router-link>.</p>
+              <p v-if="isCashierUser" style="margin:0.25rem 0 0;font-size:0.75rem;opacity:0.85;">Todavía no se pueden emitir facturas. Pedile al titular de la cuenta que vincule ARCA desde su usuario.</p>
+              <p v-else style="margin:0.25rem 0 0;font-size:0.75rem;opacity:0.85;">No podés emitir facturas hasta vincular tu cuenta con ARCA. Andá a <router-link to="/configuracion" style="color:inherit;text-decoration:underline;font-weight:700;">Configuración → AFIP / ARCA</router-link>.</p>
             </div>
           </div>
 
@@ -686,7 +691,7 @@ function copyToClipboard(text: string, label: string) {
 
           <button type="submit" class="btn btn-primary w-full" :disabled="loading || loadingTributeTypes || !arcaConnected || success" style="justify-content:center;margin-top:1rem;">
             <span v-if="loading" class="spinner"></span>
-            <span v-else-if="isRetryable">🔄 Reintentar Emisión Segura</span>
+            <span v-else-if="isRetryable">Reintentar emisión segura</span>
             <span v-else>Emitir Factura</span>
           </button>
         </div>

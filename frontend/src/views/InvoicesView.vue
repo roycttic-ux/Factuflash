@@ -2,8 +2,11 @@
 import { ref, onMounted, computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { invoicesApi } from '@/api/services'
+import { useAuthStore } from '@/stores/auth'
 
 const router = useRouter()
+const auth = useAuthStore()
+const isCashier = computed(() => auth.user?.role === 'cashier' || !!auth.user?.owner_id)
 const invoices = ref<any[]>([])
 const loading = ref(true)
 const search = ref('')
@@ -126,17 +129,17 @@ function statusLabel(s: string) {
   <div>
     <div class="page-header">
       <div>
-        <h1 class="page-title">Facturas</h1>
-        <p class="page-subtitle">Gestioná tus facturas electrónicas</p>
+        <h1 class="page-title">{{ isCashier ? 'Caja' : 'Facturas' }}</h1>
+        <p class="page-subtitle">{{ isCashier ? 'Registrá cobros y consultá las operaciones de tu caja' : 'Gestioná tus facturas electrónicas' }}</p>
       </div>
       <div class="flex gap-2">
-        <button class="btn btn-ghost" @click="showExport = true" id="btn-export-facturas">
+        <button v-if="!isCashier" class="btn btn-ghost" @click="showExport = true" id="btn-export-facturas">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           Exportar
         </button>
         <button class="btn btn-primary" @click="router.push('/facturas/nueva')">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-          Nueva Factura
+          {{ isCashier ? 'Cobrar venta' : 'Nueva Factura' }}
         </button>
       </div>
     </div>
@@ -186,7 +189,7 @@ function statusLabel(s: string) {
                   <button class="btn btn-ghost btn-sm btn-icon" @click="router.push(`/facturas/${inv.id}`)" title="Ver detalle">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
                   </button>
-                  <button class="btn btn-danger btn-sm btn-icon" @click="confirmDelete = inv" title="Eliminar">
+                  <button v-if="!isCashier" class="btn btn-danger btn-sm btn-icon" @click="confirmDelete = inv" title="Eliminar">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
                   </button>
                 </div>

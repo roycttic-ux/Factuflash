@@ -14,6 +14,13 @@ const error = ref('')
 const fiscal = computed(() => invoice.value?.fiscal_snapshot?.fiscal || {})
 const historicalTributes = computed<any[]>(() => fiscal.value.tributos || [])
 const tributeTotal = computed(() => Number(fiscal.value.tributos_total ?? invoice.value?.fiscal_snapshot?.tributos_total ?? invoice.value?.total_tributos ?? 0))
+const isTypeC = computed(() => [11, 13].includes(Number(invoice.value?.cbte_tipo ?? 11)))
+const activityStart = computed(() => {
+  const raw = invoice.value?.fiscal_snapshot?.issuer_activity_start ?? invoice.value?.user?.settings?.activity_start_date
+  if (!raw) return ''
+  const [y, m, d] = String(raw).slice(0, 10).split('-')
+  return d && m && y ? `${d}/${m}/${y}` : ''
+})
 const iibbLabels: Record<string, string> = { local: 'Contribuyente local', convenio_multilateral: 'Convenio Multilateral', exento: 'Exento', no_inscripto: 'No inscripto', otros: 'Otros' }
 const auditLabels: Record<string, string> = { added: 'Tributos agregados', modified: 'Tributos modificados', reversed: 'Tributos revertidos por nota de crédito' }
 
@@ -198,6 +205,7 @@ function getAfipQrUrl(inv: any) {
               <div v-if="invoice.fiscal_snapshot?.issuer_business_activity">Actividad: {{ invoice.fiscal_snapshot.issuer_business_activity }}</div>
               <div v-if="invoice.fiscal_snapshot?.issuer_iibb_number">Ingresos Brutos: {{ invoice.fiscal_snapshot.issuer_iibb_number }}</div>
               <div v-if="invoice.fiscal_snapshot?.issuer_iibb_condition">Condición IIBB: {{ iibbLabels[invoice.fiscal_snapshot.issuer_iibb_condition] || invoice.fiscal_snapshot.issuer_iibb_condition }}</div>
+              <div v-if="activityStart">Inicio de actividades: {{ activityStart }}</div>
             </div>
           </div>
         </div>
@@ -313,14 +321,15 @@ function getAfipQrUrl(inv: any) {
         <div class="footer-right">
           <div class="totals-area">
             <div class="totals-row">
-              <span>Importe Neto:</span>
+              <span>{{ isTypeC ? 'Subtotal:' : 'Importe Neto:' }}</span>
               <span>{{ formatARS(fiscal.net ?? Number(invoice.total_local) - tributeTotal) }}</span>
             </div>
-            <div class="totals-row">
+            <div v-if="!isTypeC || tributeTotal > 0" class="totals-row">
               <span>Importe Otros Tributos:</span>
               <span>{{ formatARS(tributeTotal) }}</span>
             </div>
-            <div class="totals-row"><span>IVA total:</span><span>{{ formatARS(Number(fiscal.vat ?? 0)) }}</span></div>
+            <!-- Factura C (monotributo/exento) no discrimina IVA: no se muestra la línea. -->
+            <div v-if="!isTypeC" class="totals-row"><span>IVA total:</span><span>{{ formatARS(Number(fiscal.vat ?? 0)) }}</span></div>
             <template v-if="invoice.fiscal_snapshot?.fiscal && invoice.cbte_tipo !== 11">
               <div v-for="rate in fiscal.rates || []" :key="rate.Id" class="totals-row"><span>IVA {{ ({ 3: 0, 4: 10.5, 5: 21, 6: 27, 8: 5, 9: 2.5 } as Record<number, number>)[rate.Id] }}% (incluido):</span><span>{{ formatARS(rate.Importe) }}</span></div>
               <div class="totals-row"><span>Exento:</span><span>{{ formatARS(fiscal.exempt ?? 0) }}</span></div>

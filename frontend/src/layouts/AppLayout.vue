@@ -37,6 +37,13 @@ function closeSidebarOnMobile() {
 }
 
 const navItems = computed(() => {
+  if (auth.user?.role === 'cashier') {
+    return [
+      { to: '/facturas', label: 'Caja', icon: 'credit-card' },
+      { to: '/soporte', label: 'Soporte', icon: 'help-circle' },
+    ]
+  }
+
   const items = [
     { to: '/dashboard',     label: 'Panel',     icon: 'grid' },
     { to: '/facturas',      label: 'Facturas',      icon: 'file-text' },

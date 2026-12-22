@@ -145,7 +145,7 @@ class AfipServiceSafetyTest extends TestCase
         $this->catalog($soap);
         $soap->shouldReceive('FECompUltimoAutorizado')->once()->andReturn((object) ['FECompUltimoAutorizadoResult' => (object) ['CbteNro' => 4]]);
         $soap->shouldReceive('FECAESolicitar')->once()->withArgs(function (array $request) {
-            $detail = $request['FeDetReq']['FECAEDetRequest'];
+            $detail = $request['FeCAEReq']['FeDetReq']['FECAEDetRequest'];
             $this->assertSame(124.5, $detail['ImpTotal']);
             $this->assertSame(100.0, $detail['ImpNeto']);
             $this->assertSame(21.0, $detail['ImpIVA']);
@@ -174,7 +174,7 @@ class AfipServiceSafetyTest extends TestCase
         $soap->shouldReceive('FEParamGetTiposTributos')->never();
         $soap->shouldReceive('FECompUltimoAutorizado')->once()->andReturn((object) ['FECompUltimoAutorizadoResult' => (object) ['CbteNro' => 4]]);
         $soap->shouldReceive('FECAESolicitar')->once()->withArgs(function (array $request) {
-            $detail = $request['FeDetReq']['FECAEDetRequest'];
+            $detail = $request['FeCAEReq']['FeDetReq']['FECAEDetRequest'];
             $this->assertSame(0.0, $detail['ImpTrib']);
             $this->assertArrayNotHasKey('Tributos', $detail);
             return true;
@@ -246,8 +246,8 @@ class AfipServiceSafetyTest extends TestCase
         $this->catalog($soap);
         $soap->shouldReceive('FECompUltimoAutorizado')->once()->andReturn((object) ['FECompUltimoAutorizadoResult' => (object) ['CbteNro' => 4]]);
         $soap->shouldReceive('FECAESolicitar')->once()->withArgs(function (array $request) {
-            $this->assertSame(8, $request['FeCabReq']['CbteTipo']);
-            $detail = $request['FeDetReq']['FECAEDetRequest'];
+            $this->assertSame(8, $request['FeCAEReq']['FeCabReq']['CbteTipo']);
+            $detail = $request['FeCAEReq']['FeDetReq']['FECAEDetRequest'];
             $this->assertSame(['Tipo' => 6, 'PtoVta' => 1, 'Nro' => 9], $detail['CbtesAsoc']['CbteAsoc']);
             $this->assertSame(3.5, $detail['ImpTrib']);
             $this->assertSame([2.5, 1.0], array_column($detail['Tributos']['Tributo'], 'Importe'));

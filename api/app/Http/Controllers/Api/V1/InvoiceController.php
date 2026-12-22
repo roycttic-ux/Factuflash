@@ -281,6 +281,7 @@ class InvoiceController extends Controller
         $invoice = Invoice::with(['recipient', 'items.product', 'user.settings', 'cashier', 'payments', 'tributeAudits.user:id,name'])
             ->where('id', $id)
             ->where('user_id', $ownerId)
+            ->when($request->user()->role === 'cashier', fn ($query) => $query->where('cashier_id', $request->user()->id))
             ->first();
 
         if (!$invoice) {
@@ -443,6 +444,7 @@ class InvoiceController extends Controller
         $ownerId = $request->user()->system_owner_id;
         $invoice = Invoice::with(['recipient', 'items.product', 'user.settings'])
             ->where('user_id', $ownerId)
+            ->when($request->user()->role === 'cashier', fn ($query) => $query->where('cashier_id', $request->user()->id))
             ->findOrFail($id);
 
         $settings = \App\Models\UserSetting::where('user_id', $ownerId)->first();

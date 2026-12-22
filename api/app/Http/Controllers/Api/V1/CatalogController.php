@@ -24,6 +24,11 @@ class CatalogController extends Controller
             return response()->json(['error' => 'Vendedor no encontrado'], 404);
         }
 
+        // El comercio puede apagar su catálogo: se responde igual que si no existiera.
+        if ($user->settings->catalog_enabled === false) {
+            return response()->json(['error' => 'Catálogo no disponible'], 404);
+        }
+
         $showStock = (bool) $user->settings->catalog_show_stock;
         $showPrice = (bool) $user->settings->catalog_show_price;
         $products = Product::where('user_id', $user->id)

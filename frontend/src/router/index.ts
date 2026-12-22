@@ -21,6 +21,11 @@ const router = createRouter({
       component: () => import('@/views/RegisterView.vue'),
     },
     {
+      path: '/terminos',
+      name: 'terminos',
+      component: () => import('@/views/TermsView.vue'),
+    },
+    {
       path: '/login',
       name: 'login',
       component: () => import('@/views/LoginView.vue'),
@@ -70,10 +75,18 @@ router.beforeEach(async (to) => {
   if (to.meta.requiresAuth && auth.isAuthenticated && auth.user) {
     const isExpired = auth.user.has_access === false
     const isFreePage = ['suscripcion', 'subscription-success', 'soporte'].includes(String(to.name))
-    
+    const isCashier = auth.user.role === 'cashier' || !!auth.user.owner_id
+
+    // El cajero trabaja en la caja y consulta únicamente sus propias operaciones.
+    const cashierAllowedPages = ['facturas', 'nueva-factura', 'factura-detalle', 'soporte']
+    if (isCashier && !cashierAllowedPages.includes(String(to.name))) {
+      return { name: 'facturas' }
+    }
+
     // Solo bloqueamos al dueño del sistema, pero nunca al admin maestro
     if (isExpired && !isFreePage) {
-      return { name: 'suscripcion', query: { expired: '1' } }
+      // Si venció la cuenta del titular, el cajero no puede pagar: lo llevamos a Soporte.
+      return isCashier ? { name: 'soporte' } : { name: 'suscripcion', query: { expired: '1' } }
     }
 
     // Onboarding: si el usuario no completó el setup inicial, lo redirigimos

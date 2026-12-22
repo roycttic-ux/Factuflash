@@ -18,6 +18,7 @@ const form = ref({
 })
 const error = ref('')
 const loading = ref(false)
+const termsAccepted = ref(false)
 const captchaToken = ref('')
 const monthlyInvoices = ref<number | null>(null)
 const simultaneousRegisters = ref<number | null>(null)
@@ -44,6 +45,10 @@ onMounted(() => {
 })
 
 async function handleRegister() {
+  if (!termsAccepted.value) {
+    error.value = 'Para crear la cuenta, aceptá los Términos y condiciones y el Código de ética.'
+    return
+  }
   if (!Number.isInteger(monthlyInvoices.value) || Number(monthlyInvoices.value) < 0 || !Number.isInteger(simultaneousRegisters.value) || Number(simultaneousRegisters.value) < 1) {
     error.value = 'Indicá las facturas mensuales y al menos una caja, con números enteros.'
     return
@@ -64,7 +69,8 @@ async function handleRegister() {
       ...form.value,
       expected_monthly_invoices: String(monthlyInvoices.value),
       simultaneous_registers: String(simultaneousRegisters.value),
-      captcha_token: captchaToken.value
+      captcha_token: captchaToken.value,
+      terms_accepted: '1'
     })
     localStorage.setItem('token', res.data.token)
     auth.token = res.data.token
@@ -143,6 +149,11 @@ async function handleRegister() {
             <div class="cf-turnstile" :data-sitekey="turnstileKey" data-callback="onTurnstileCallback"></div>
           </div>
 
+          <label class="terms-check">
+            <input v-model="termsAccepted" type="checkbox" required />
+            <span>Acepto los <router-link to="/terminos">Términos y condiciones y el Código de ética de FactuFlash</router-link>.</span>
+          </label>
+
           <Transition name="fade">
             <div v-if="error" class="login-error">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -196,4 +207,7 @@ async function handleRegister() {
 .login-form { display: flex; flex-direction: column; gap: 1.1rem; }
 .login-error { display: flex; align-items: center; gap: 0.5rem; background: rgba(248,113,113,0.1); border: 1px solid rgba(248,113,113,0.2); color: var(--danger); border-radius: 12px; padding: 0.75rem 1rem; font-size: 0.85rem; }
 .captcha-container { display: flex; justify-content: center; margin: 0.5rem 0; }
+.terms-check { display: flex; align-items: flex-start; gap: 0.65rem; color: var(--text-muted); font-size: 0.82rem; line-height: 1.45; }
+.terms-check input { flex: 0 0 auto; width: 17px; height: 17px; margin-top: 1px; accent-color: var(--primary); }
+.terms-check a { color: var(--primary); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
 </style>

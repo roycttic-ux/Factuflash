@@ -1,57 +1,72 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { nextTick, onMounted, ref, watch } from 'vue'
+import { useRoute } from 'vue-router'
+
+const route = useRoute()
+const arcaTutorialUrl = `${import.meta.env.BASE_URL}videos/factuflash-vinculacion-arca-v3.mp4`
+const posnetTutorialUrl = `${import.meta.env.BASE_URL}videos/factuflash-vincular-posnet.mp4`
+const arcaVideoOpen = ref(false)
+const posnetVideoOpen = ref(false)
+
+async function focusArcaTutorial() {
+  const target = route.hash === '#guia-arca-video' ? arcaVideoOpen : route.hash === '#guia-posnet-video' ? posnetVideoOpen : null
+  if (!target) return
+  target.value = true
+  await nextTick()
+  document.getElementById(route.hash.slice(1))?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+}
+
+onMounted(focusArcaTutorial)
+watch(() => route.hash, focusArcaTutorial)
 
 const steps = ref([
   {
-    title: 'Paso 0: Clave Fiscal Nivel 3',
-    description: 'Es el requisito básico. Lo obtenés bajando la app "Mi AFIP" en tu celular y usando la opción "Reconocimiento Facial". No necesitás ir a una oficina.',
+    title: 'Paso 0: Acceso a ARCA',
+    description: 'Ingresá con la Clave Fiscal del titular. El servicio Facturación Electrónica indica un nivel de seguridad mínimo 3.',
     icon: 'shield-check',
     details: [
-      'Descargá la App "Mi AFIP".',
-      'Entrá a "Solicitar o recuperar Clave Fiscal".',
-      'Escaneá tu DNI y hacé la prueba de vida (mover la cara frente a la cámara).',
-      'Al terminar, ya tenés Nivel 3 automáticamente.'
+      'Verificá que estés actuando por el CUIT correcto.',
+      'Si el titular es otra persona o empresa, confirmá que la representación esté habilitada en ARCA.'
     ]
   },
   {
     title: 'Paso 1: Generar Pedido (CSR)',
-    description: 'Es un archivo que le dice a AFIP quién sos. Se genera junto con una Clave Privada (.key) que debés guardar bajo llave.',
+    description: 'Es el pedido de certificado que FactuFlash genera para vincular la cuenta con ARCA.',
     icon: 'file-code',
     details: [
-      'Si no sabés cómo generarlo, contactame por WhatsApp y yo te paso los archivos listos.',
-      'La Clave Privada (.key) nunca se comparte con nadie fuera del sistema.'
+      'En Configuración → AFIP / ARCA, ingresá el CUIT del titular y generá el pedido.',
+      'Descargá el archivo .csr y conservá este mismo pedido: el certificado posterior debe corresponder a él.',
+      'No compartas la clave privada; queda guardada en FactuFlash.'
     ]
   },
   {
     title: 'Paso 2: Obtener Certificado (.crt)',
-    description: 'Con el archivo CSR, entrás a la web de AFIP para que ellos te den el Certificado Digital oficial.',
+    description: 'ARCA emite el certificado digital a partir del CSR que generaste en FactuFlash.',
     icon: 'certificate',
     details: [
-      'Entrá a AFIP con tu CUIT y Clave.',
-      'Buscá el servicio "Administrador de Certificados Digitales".',
-      'Hacé clic en "Agregar Alias", poné un nombre (ej: FactuFlash) y subí tu archivo .csr.',
-      'Descargá el archivo .crt que te da la página.'
+      'Abrí "Administración de Certificados Digitales" en ARCA.',
+      'Elegí Agregar certificado o Agregar alias, usá un nombre identificable y subí el archivo .csr.',
+      'Cuando ARCA lo emita, descargá el archivo .crt.'
     ]
   },
   {
-    title: 'Paso 3: Delegación de Servicio',
-    description: 'El último paso legal. Tenés que autorizar al sistema para que facture por vos.',
+    title: 'Paso 3: Autorizar Facturación Electrónica',
+    description: 'En Administrador de Relaciones autorizás el servicio web de facturación para el contribuyente correcto.',
     icon: 'user-check',
     details: [
-      'En AFIP, entrá a "Administrador de Relaciones".',
-      'Nueva Relación -> Buscar -> AFIP -> Servicios Interactivos.',
-      'Buscá "Facturación Electrónica" y asocialo al Alias que creaste en el paso anterior.'
+      'Creá una nueva relación y seleccioná el representado correcto.',
+      'Buscá ARCA → WebServices → Facturación Electrónica (WSFEv1).',
+      'Elegí el computador fiscal de FactuFlash, revisá la relación y confirmá.'
     ]
   },
   {
-    title: 'Paso 4: Carga y Activación',
-    description: 'Con el archivo .crt en mano, ya podés activar la facturación en el sistema.',
+    title: 'Paso 4: Cargar y verificar',
+    description: 'Cargá en FactuFlash el CRT emitido por ARCA y verificá la conexión con el punto de venta de Web Services.',
     icon: 'upload-cloud',
     details: [
-      'Andá a la sección de "Configuración" en el menú lateral izquierdo.',
-      'Buscá el panel que dice "AFIP / ARCA".',
-      'Pegá el contenido del certificado (.crt) o subí el archivo que descargaste.',
-      'Hacé clic en "Vincular" y ¡listo! El sistema ya está habilitado para facturar.'
+      'En Configuración → AFIP / ARCA, pegá el contenido del .crt o subí el archivo.',
+      'Ingresá el punto de venta habilitado para Web Services; no uses uno de facturación manual.',
+      'Elegí "Verificar conexión y punto de venta". El estado Activo aparece cuando la verificación termina correctamente.'
     ]
   },
   {
@@ -102,7 +117,51 @@ const faqs = ref([
       </div>
     </header>
 
-    <div class="support-grid">
+    <section id="guia-arca-video" class="support-card video-guide" :class="{ open: arcaVideoOpen }" tabindex="-1">
+      <button type="button" class="video-guide-toggle" :aria-expanded="arcaVideoOpen" aria-controls="arca-video-body" @click="arcaVideoOpen = !arcaVideoOpen">
+        <span class="video-guide-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>
+        </span>
+        <span class="video-guide-copy">
+          <strong>¿Necesitás ayuda para vincular ARCA?</strong>
+          <small>Mirá el video paso a paso (3 minutos)</small>
+        </span>
+        <svg class="video-guide-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div v-if="arcaVideoOpen" id="arca-video-body" class="video-guide-body">
+        <p class="video-guide-intro">Te mostramos todo el recorrido: generar el pedido de certificado, descargar el certificado de ARCA, autorizar Facturación Electrónica y verificar el punto de venta.</p>
+        <div class="video-guide-player">
+          <video :src="arcaTutorialUrl" controls autoplay preload="metadata" playsinline aria-label="Tutorial en video para vincular FactuFlash con ARCA">
+            Tu navegador no puede reproducir este video. Probá con un navegador actualizado.
+          </video>
+        </div>
+        <p class="video-guide-note">El punto de venta que se ve en el tutorial es un ejemplo. Ingresá el que corresponda a tu CUIT y esté habilitado para Web Services.</p>
+      </div>
+    </section>
+
+    <section id="guia-posnet-video" class="support-card video-guide" :class="{ open: posnetVideoOpen }" tabindex="-1">
+      <button type="button" class="video-guide-toggle" :aria-expanded="posnetVideoOpen" aria-controls="posnet-video-body" @click="posnetVideoOpen = !posnetVideoOpen">
+        <span class="video-guide-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>
+        </span>
+        <span class="video-guide-copy">
+          <strong>¿Necesitás ayuda para conectar tu posnet?</strong>
+          <small>Mirá el video paso a paso (2 minutos)</small>
+        </span>
+        <svg class="video-guide-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div v-if="posnetVideoOpen" id="posnet-video-body" class="video-guide-body">
+        <p class="video-guide-intro">Te mostramos cómo conectar tu cuenta de Mercado Pago, buscar tu posnet Point, activar el modo integrado y dejarlo vinculado.</p>
+        <div class="video-guide-player">
+          <video :src="posnetTutorialUrl" controls autoplay preload="metadata" playsinline aria-label="Tutorial en video para conectar el posnet Mercado Pago Point">
+            Tu navegador no puede reproducir este video. Probá con un navegador actualizado.
+          </video>
+        </div>
+        <p class="video-guide-note">El nombre de cuenta y el ID del posnet que se ven en el video son de ejemplo. Lo hace el titular de la cuenta desde Configuración → Posnet Mercado Pago.</p>
+      </div>
+    </section>
+
+    <div class="support-grid" style="margin-top:1rem;">
       <!-- AFIP Connection Section -->
       <section class="support-card afip-detailed">
         <div class="card-header">
@@ -265,6 +324,86 @@ const faqs = ref([
   padding: 2rem;
   height: fit-content;
 }
+
+.video-guide {
+  scroll-margin-top: 1.5rem;
+  margin-bottom: 1rem;
+  padding: 0;
+  overflow: hidden;
+  border-color: rgba(124, 58, 237, 0.28);
+  background: linear-gradient(135deg, var(--bg-surface), rgba(124, 58, 237, 0.045));
+}
+
+.video-guide-toggle {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  padding: 1.25rem 1.5rem;
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.video-guide-toggle:hover { background: rgba(124, 58, 237, 0.06); }
+.video-guide-toggle:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
+
+.video-guide-icon {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  color: #fff;
+  background: linear-gradient(135deg, #7c3aed, #22c3e6);
+  box-shadow: 0 8px 20px rgba(124, 58, 237, 0.3);
+}
+
+.video-guide-copy { flex: 1; display: flex; flex-direction: column; gap: 0.2rem; }
+.video-guide-copy strong { color: var(--text-primary); font-size: 1.15rem; font-weight: 800; }
+.video-guide-copy small { color: var(--text-muted); font-size: 0.9rem; }
+
+.video-guide-chevron { flex-shrink: 0; color: var(--primary); transition: transform 0.25s ease; }
+.video-guide.open .video-guide-chevron { transform: rotate(180deg); }
+
+.video-guide-body { padding: 0 1.5rem 1.5rem; }
+
+.video-guide-intro,
+.video-guide-note {
+  color: var(--text-muted);
+  line-height: 1.55;
+  margin: 0 0 1rem;
+}
+
+.video-guide-note { margin: 1rem 0 0; }
+
+.video-guide-player {
+  display: flex;
+  justify-content: center;
+  padding: 0.75rem;
+  background: #101226;
+  border: 1px solid rgba(124, 58, 237, 0.18);
+  border-radius: var(--radius-md);
+}
+
+.video-guide-player video {
+  display: block;
+  width: 100%;
+  max-width: 560px;
+  max-height: 76vh;
+  height: auto;
+  border-radius: calc(var(--radius-md) - 4px);
+  background: #05060b;
+}
+
+.video-guide-note {
+  margin-top: 0.85rem;
+  font-size: 0.82rem;
+}
  
 .card-header {
   display: flex;
@@ -401,5 +540,9 @@ const faqs = ref([
 @media (max-width: 768px) {
   .support-header { padding: 2rem; flex-direction: column; text-align: center; gap: 1.5rem; }
   .header-content h1 { font-size: 1.8rem; }
+  .video-guide-toggle { padding: 1rem; gap: 0.75rem; }
+  .video-guide-body { padding: 0 1rem 1rem; }
+  .video-guide-copy strong { font-size: 1.02rem; }
+  .video-guide-player { padding: 0.35rem; }
 }
 </style>

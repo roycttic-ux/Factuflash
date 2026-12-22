@@ -22,7 +22,9 @@ const form = reactive({
   catalog_show_price: true,
   catalog_grid_columns: 1,
   catalog_video_url: '',
+  catalog_enabled: true,
 })
+const togglingCatalog = ref(false)
 
 const selectedTheme = ref('black')
 const selectedFont = ref('Outfit')
@@ -51,6 +53,7 @@ onMounted(async () => {
         catalog_show_price: s.catalog_show_price !== undefined ? !!s.catalog_show_price : true,
         catalog_grid_columns: s.catalog_grid_columns ?? 1,
         catalog_video_url: s.catalog_video_url ?? '',
+        catalog_enabled: s.catalog_enabled !== false,
       })
     }
   } finally {
@@ -73,6 +76,20 @@ async function save() {
     showToast(e?.response?.data?.message ?? 'Error al guardar', 'error')
   } finally {
     saving.value = false
+  }
+}
+
+async function setCatalogEnabled(enabled: boolean) {
+  if (!enabled && !confirm('¿Apagar el catálogo? Quien entre a tu link va a ver "Catálogo no disponible". Tus productos y tu configuración no se borran.')) return
+  togglingCatalog.value = true
+  try {
+    await settingsApi.update({ catalog_enabled: enabled })
+    form.catalog_enabled = enabled
+    showToast(enabled ? 'Catálogo encendido: ya se puede ver con tu link' : 'Catálogo apagado: nadie puede verlo', 'success')
+  } catch (e: any) {
+    showToast(e?.response?.data?.message ?? 'No se pudo cambiar el estado del catálogo', 'error')
+  } finally {
+    togglingCatalog.value = false
   }
 }
 
@@ -122,7 +139,22 @@ const window = (globalThis as any).window
       <span class="spinner" style="width:32px;height:32px;color:var(--primary);"></span>
     </div>
 
-    <div v-else class="catalog-grid">
+    <div v-else class="catalog-status card" :class="form.catalog_enabled ? 'is-on' : 'is-off'">
+      <div class="catalog-status-text">
+        <span class="catalog-status-badge">{{ form.catalog_enabled ? 'Encendido' : 'Apagado' }}</span>
+        <h2 class="section-title">{{ form.catalog_enabled ? 'Tu catálogo está visible' : 'Tu catálogo está apagado' }}</h2>
+        <p>{{ form.catalog_enabled
+          ? 'Cualquier persona con tu link puede ver tus productos. Si no querés tener catálogo, apagalo.'
+          : 'Nadie puede verlo: quien entre a tu link ve "Catálogo no disponible". Tus productos y esta configuración quedan guardados por si lo volvés a encender.' }}</p>
+      </div>
+      <label class="toggle-control catalog-status-toggle" :class="{ busy: togglingCatalog }">
+        <input type="checkbox" :checked="form.catalog_enabled" :disabled="togglingCatalog" @change="setCatalogEnabled(($event.target as HTMLInputElement).checked); ($event.target as HTMLInputElement).checked = form.catalog_enabled" />
+        <div class="toggle-switch"></div>
+        <span class="toggle-label">{{ form.catalog_enabled ? 'Catálogo encendido' : 'Catálogo apagado' }}</span>
+      </label>
+    </div>
+
+    <div v-if="!loading" class="catalog-grid" :class="{ 'catalog-off': !form.catalog_enabled }">
       <!-- Left: General & Personalization -->
       <div class="flex flex-col gap-6">
         <!-- Link & Slug -->
@@ -385,6 +417,20 @@ const window = (globalThis as any).window
 .theme-preview.purple { background: #7c3aed; }
 
 /* Toggle */
+.catalog-status { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 1.25rem 1.5rem; margin-bottom: 1.5rem; border-left: 5px solid #10b981; }
+.catalog-status.is-off { border-left-color: #f59e0b; background: rgba(245, 158, 11, 0.06); }
+.catalog-status-text { flex: 1; min-width: 0; }
+.catalog-status-text p { color: var(--text-muted); font-size: 0.9rem; line-height: 1.5; margin-top: 0.25rem; }
+.catalog-status-badge { display: inline-block; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; padding: 0.15rem 0.6rem; border-radius: 999px; margin-bottom: 0.4rem; background: rgba(16, 185, 129, 0.15); color: #059669; }
+.is-off .catalog-status-badge { background: rgba(245, 158, 11, 0.18); color: #b45309; }
+.catalog-status-toggle { flex-shrink: 0; }
+.catalog-status-toggle.busy { opacity: 0.6; pointer-events: none; }
+.catalog-status.is-on .toggle-control input:checked + .toggle-switch { background: #10b981; }
+.catalog-off { opacity: 0.55; }
+@media (max-width: 640px) {
+  .catalog-status { flex-direction: column; align-items: flex-start; }
+}
+
 .toggle-control { display: flex; align-items: center; gap: 0.75rem; cursor: pointer; user-select: none; }
 .toggle-control input { display: none; }
 .toggle-switch {

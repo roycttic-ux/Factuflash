@@ -108,7 +108,7 @@ async function handleLogin() {
           </button>
         </form>
 
-        <p class="login-footer">¿No tenés cuenta? <router-link to="/register" class="font-bold color-primary decoration-none">Comenzar 15 días gratis</router-link></p>
+        <p class="login-footer">¿No tenés cuenta? <router-link :to="{ path: '/register', query: { plan: 'trial' } }" class="font-bold color-primary decoration-none">Comenzar 7 días gratis</router-link></p>
         <p class="login-footer" style="margin-top: 1rem; opacity: 0.6;">Sistema de facturación electrónica &middot; Argentina</p>
       </div>
     </main>

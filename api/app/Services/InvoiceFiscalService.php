@@ -185,6 +185,7 @@ class InvoiceFiscalService
             'issuer_business_activity' => $settings->business_activity,
             'issuer_iibb_number' => $settings->iibb_number,
             'issuer_iibb_condition' => $settings->iibb_condition,
+            'issuer_activity_start' => $settings->activity_start_date?->format('Y-m-d'),
             'issuer_default_iibb_alicuota' => $settings->default_iibb_alicuota,
         ];
     }

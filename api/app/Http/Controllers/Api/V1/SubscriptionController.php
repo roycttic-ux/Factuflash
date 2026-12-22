@@ -33,12 +33,28 @@ class SubscriptionController extends Controller
     public function createCheckout(Request $request): JsonResponse
     {
         $validated = $request->validate(['plan' => 'required|in:monthly,annual']);
-        abort_if($request->user()->owner_id, 403, 'Solo el titular puede contratar una suscripción.');
+        if ($request->user()->owner_id) {
+            return response()->json(['error' => 'Solo el titular de la cuenta puede contratar o renovar la suscripción. Pedile que ingrese con su usuario.'], 403);
+        }
+        // Un período ya abonado no se puede volver a pagar: se renueva cuando termina.
+        $paidUntil = $request->user()->paid_until;
+        if ($paidUntil?->isFuture()) {
+            return response()->json([
+                'error' => 'Ya tenés tu plan pago hasta el ' . $paidUntil->format('d/m/Y') . '. Vas a poder volver a contratar cuando termine ese período.',
+                'paid_until' => $paidUntil->toIso8601String(),
+            ], 409);
+        }
         $token = config('services.mercadopago.token');
         if (!$token) return response()->json(['error' => 'El cobro de FactuFlash no está configurado. Contactá a soporte.'], 503);
 
-        $lock = Cache::lock('subscription-checkout:' . $request->user()->id, 60);
-        if (!$lock->get()) return response()->json(['error' => 'Ya hay un pago en preparación. Intentá nuevamente en unos segundos.'], 409);
+        try {
+            $lock = Cache::lock('subscription-checkout:' . $request->user()->id, 60);
+            $acquired = $lock->get();
+        } catch (\Throwable $e) {
+            Log::warning('Subscription checkout lock unavailable', ['exception' => get_class($e)]);
+            return response()->json(['error' => 'No se pudo preparar el pago en este momento. Intentá nuevamente en unos minutos.'], 503);
+        }
+        if (!$acquired) return response()->json(['error' => 'Ya hay un pago en preparación. Intentá nuevamente en unos segundos.'], 409);
         try {
             $user = $request->user();
             $planId = $validated['plan'];

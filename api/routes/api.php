@@ -25,33 +25,33 @@ Route::prefix('v1')->group(function () {
 
         Route::get('/products/tags', [ProductController::class, 'getTags']);
         Route::get('/products', [ProductController::class, 'index']);
-        Route::post('/products/inflation', [ProductController::class, 'applyInflation']);
-        Route::post('/products', [ProductController::class, 'store']);
+        Route::post('/products/inflation', [ProductController::class, 'applyInflation'])->middleware('owner.or.admin');
+        Route::post('/products', [ProductController::class, 'store'])->middleware('owner.or.admin');
         Route::get('/products/low-stock', [ProductController::class, 'lowStock']);
         Route::get('/products/{id}', [ProductController::class, 'show']);
-        Route::put('/products/{id}', [ProductController::class, 'update']);
-        Route::post('/products/{id}', [ProductController::class, 'update']); // Support multipart updates
-        Route::delete('/products/{id}', [ProductController::class, 'destroy']);
+        Route::put('/products/{id}', [ProductController::class, 'update'])->middleware('owner.or.admin');
+        Route::post('/products/{id}', [ProductController::class, 'update'])->middleware('owner.or.admin'); // Support multipart updates
+        Route::delete('/products/{id}', [ProductController::class, 'destroy'])->middleware('owner.or.admin');
 
         // Customers/Recipients
         Route::get('/customers', [RecipientController::class, 'index']);
-        Route::post('/customers', [RecipientController::class, 'store']);
+        Route::post('/customers', [RecipientController::class, 'store'])->middleware('owner.or.admin');
         Route::get('/customers/{id}', [RecipientController::class, 'show']);
-        Route::put('/customers/{id}', [RecipientController::class, 'update']);
-        Route::delete('/customers/{id}', [RecipientController::class, 'destroy']);
+        Route::put('/customers/{id}', [RecipientController::class, 'update'])->middleware('owner.or.admin');
+        Route::delete('/customers/{id}', [RecipientController::class, 'destroy'])->middleware('owner.or.admin');
         Route::get('/padron/{cuit}', [\App\Http\Controllers\Api\V1\PadronController::class, 'lookup']);
 
         // Invoices
         Route::get('/invoices', [InvoiceController::class, 'index']);
         Route::post('/invoices', [InvoiceController::class, 'store']);
         Route::get('/invoices/{id}', [InvoiceController::class, 'show']);
-        Route::delete('/invoices/{id}', [InvoiceController::class, 'destroy']);
+        Route::delete('/invoices/{id}', [InvoiceController::class, 'destroy'])->middleware('owner.or.admin');
         Route::get('/invoices/{id}/pdf', [InvoiceController::class, 'downloadPdf']);
-        Route::get('/invoices/export/excel', [InvoiceController::class, 'exportExcel']);
-        Route::get('/invoices/export/zip', [InvoiceController::class, 'exportZip']);
+        Route::get('/invoices/export/excel', [InvoiceController::class, 'exportExcel'])->middleware('owner.or.admin');
+        Route::get('/invoices/export/zip', [InvoiceController::class, 'exportZip'])->middleware('owner.or.admin');
 
         // Dashboard
-        Route::get('/dashboard/stats', [DashboardController::class, 'stats']);
+        Route::get('/dashboard/stats', [DashboardController::class, 'stats'])->middleware('owner.or.admin');
 
         // Employees / Cashiers
         Route::get('/cashiers', [\App\Http\Controllers\Api\V1\CashierController::class, 'index']);
@@ -60,23 +60,27 @@ Route::prefix('v1')->group(function () {
 
         // Settings
         Route::get('/settings', [SettingsController::class, 'show']);
-        Route::put('/settings', [SettingsController::class, 'update']);
-        Route::post('/settings/logo', [SettingsController::class, 'uploadLogo']);
-        Route::post('/settings/onboarding-complete', [SettingsController::class, 'completeOnboarding']);
+        Route::put('/settings', [SettingsController::class, 'update'])->middleware('owner.or.admin');
+        Route::post('/settings/logo', [SettingsController::class, 'uploadLogo'])->middleware('owner.or.admin');
+        Route::post('/settings/onboarding-complete', [SettingsController::class, 'completeOnboarding'])->middleware('owner.or.admin');
 
         Route::get('/arca/status', [ArcaController::class, 'status']);
         Route::get('/arca/tribute-types', [ArcaController::class, 'tributeTypes']);
         // ARCA
-        Route::post('/arca/csr', [ArcaController::class, 'generateCsr']);
-        Route::post('/arca/cert', [ArcaController::class, 'uploadCert']);
-        Route::post('/arca/reset', [ArcaController::class, 'reset']);
+        Route::post('/arca/csr', [ArcaController::class, 'generateCsr'])->middleware('owner.or.admin');
+        Route::post('/arca/cert', [ArcaController::class, 'uploadCert'])->middleware('owner.or.admin');
+        Route::post('/arca/reset', [ArcaController::class, 'reset'])->middleware('owner.or.admin');
 
         // POS Devices
         Route::get('/pos-devices', [\App\Http\Controllers\Api\V1\PosController::class, 'index']);
-        Route::post('/pos-devices', [\App\Http\Controllers\Api\V1\PosController::class, 'store']);
+        Route::post('/pos-devices', [\App\Http\Controllers\Api\V1\PosController::class, 'store'])->middleware('owner.or.admin');
         Route::post('/pos-devices/confirm', [\App\Http\Controllers\Api\V1\PosController::class, 'confirmPayment']);
         Route::get('/pos-devices/status/{externalId}', [\App\Http\Controllers\Api\V1\PosController::class, 'checkStatus']);
-        Route::delete('/pos-devices/{id}', [\App\Http\Controllers\Api\V1\PosController::class, 'destroy']);
+        Route::delete('/pos-devices/{id}', [\App\Http\Controllers\Api\V1\PosController::class, 'destroy'])->middleware('owner.or.admin');
+        // Asistente de vinculación de Mercado Pago Point (solo titular)
+        Route::post('/mp/point/check', [\App\Http\Controllers\Api\V1\MercadoPagoPointSetupController::class, 'check'])->middleware(['owner.or.admin', 'throttle:20,1']);
+        Route::get('/mp/point/terminals', [\App\Http\Controllers\Api\V1\MercadoPagoPointSetupController::class, 'terminals'])->middleware(['owner.or.admin', 'throttle:20,1']);
+        Route::post('/mp/point/terminals/activate', [\App\Http\Controllers\Api\V1\MercadoPagoPointSetupController::class, 'activate'])->middleware(['owner.or.admin', 'throttle:20,1']);
 
         // POS Bridge Webhook (llamado por factuflash_agent.exe con Bearer token)
         Route::post('/pos/webhook', [\App\Http\Controllers\Api\V1\PosWebhookController::class, 'handle']);
@@ -85,13 +89,13 @@ Route::prefix('v1')->group(function () {
         Route::post('/mp/preference', [\App\Http\Controllers\Api\V1\MercadoPagoController::class, 'createPreference']);
         Route::post('/mp/point-intent', [\App\Http\Controllers\Api\V1\MercadoPagoController::class, 'createPointPaymentIntent']);
         Route::get('/mp/invoices/{id}/status', [\App\Http\Controllers\Api\V1\MercadoPagoController::class, 'paymentStatus'])->middleware('throttle:30,1');
-        Route::post('/mp/subscription-preference', [\App\Http\Controllers\Api\V1\MercadoPagoController::class, 'createSubscriptionPreference']);
+        Route::post('/mp/subscription-preference', [\App\Http\Controllers\Api\V1\MercadoPagoController::class, 'createSubscriptionPreference'])->middleware('owner.or.admin');
 
         // Suscripciones
         Route::get('/subscription/plans', [\App\Http\Controllers\Api\V1\SubscriptionController::class, 'plans']);
-        Route::post('/subscription/checkout', [\App\Http\Controllers\Api\V1\SubscriptionController::class, 'createCheckout']);
+        Route::post('/subscription/checkout', [\App\Http\Controllers\Api\V1\SubscriptionController::class, 'createCheckout'])->middleware('owner.or.admin');
         Route::get('/subscription/status', [\App\Http\Controllers\Api\V1\SubscriptionController::class, 'status']);
-        Route::post('/subscription/cancel', [\App\Http\Controllers\Api\V1\SubscriptionController::class, 'cancel']);
+        Route::post('/subscription/cancel', [\App\Http\Controllers\Api\V1\SubscriptionController::class, 'cancel'])->middleware('owner.or.admin');
 
         // Admin
         Route::get('/admin/users', [\App\Http\Controllers\Api\V1\AdminController::class, 'users']);

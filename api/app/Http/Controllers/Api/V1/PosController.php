@@ -62,7 +62,9 @@ class PosController extends Controller
             ? PosDevice::where('user_id', $owner)->where('external_id', $validated['external_id'])
                 ->where('is_active', true)->firstOrFail()
             : null;
-        $invoice = \App\Models\Invoice::where('user_id', $owner)->findOrFail($validated['invoice_id']);
+        $invoice = \App\Models\Invoice::where('user_id', $owner)
+            ->when($request->user()->role === 'cashier', fn ($query) => $query->where('cashier_id', $request->user()->id))
+            ->findOrFail($validated['invoice_id']);
         if ($invoice->point_request_key || $invoice->point_order_id) {
             return response()->json(['error' => 'Este cobro debe verificarse con Mercado Pago.'], 422);
         }
@@ -88,7 +90,9 @@ class PosController extends Controller
             ->where('external_id', $externalId)->firstOrFail();
         $validated = $request->validate(['invoice_id' => 'required|integer']);
         $invoice = \App\Models\Invoice::where('user_id', $device->user_id)
-            ->where('pos_device_id', $device->id)->findOrFail($validated['invoice_id']);
+            ->where('pos_device_id', $device->id)
+            ->when($request->user()->role === 'cashier', fn ($query) => $query->where('cashier_id', $request->user()->id))
+            ->findOrFail($validated['invoice_id']);
         return response()->json(['status' => $invoice->status === 'paid' ? 'approved' : $invoice->status, 'invoice_id' => $invoice->id]);
     }
     public function downloadAgent(Request $request, string $platform): JsonResponse

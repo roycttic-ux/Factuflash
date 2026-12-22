@@ -1,6 +1,6 @@
 ﻿<script setup lang="ts">
-import { ref, onMounted, reactive } from 'vue'
-import { settingsApi, arcaApi, posDevicesApi } from '@/api/services'
+import { ref, onMounted, reactive, computed } from 'vue'
+import { settingsApi, arcaApi, posDevicesApi, mpPointApi } from '@/api/services'
 import { useAuthStore } from '@/stores/auth'
 import { useRoute } from 'vue-router'
 
@@ -10,6 +10,17 @@ const loading = ref(true)
 const saving = ref(false)
 const toast = ref<{ msg: string; type: string } | null>(null)
 const openSection = ref<string | null>('empresa')
+const catalogEnabled = ref(true)
+const todayISO = new Date().toISOString().slice(0, 10)
+// Datos que exige ARCA en los comprobantes (RG 1415, Anexo II) y que FactuFlash no puede inventar.
+const missingFiscalData = computed(() => {
+  const missing: string[] = []
+  const address = form.company_address.trim()
+  if (!address || !/\d/.test(address) || address.length < 8) missing.push('Dirección fiscal completa (calle, número y localidad)')
+  if (!form.iibb_number.trim() && !['exento', 'no_inscripto'].includes(form.iibb_condition)) missing.push('Número de Ingresos Brutos (o elegí "No inscripto" / "Exento" si corresponde)')
+  if (!form.activity_start_date) missing.push('Fecha de inicio de actividades')
+  return missing
+})
 const fiscalJurisdictions = [
   'Buenos Aires', 'Catamarca', 'Chaco', 'Chubut', 'Ciudad Autónoma de Buenos Aires',
   'Córdoba', 'Corrientes', 'Entre Ríos', 'Formosa', 'Jujuy', 'La Pampa', 'La Rioja',
@@ -35,6 +46,7 @@ const form = reactive({
   fiscal_jurisdiction: '',
   business_activity: '',
   iibb_number: '',
+  activity_start_date: '',
   iibb_condition: '',
   default_iibb_alicuota: '' as string | number,
   dollar_rate_mode: 'manual',
@@ -72,6 +84,114 @@ const arca = reactive({
   certText: '',
 })
 
+const mp = reactive({
+  token: '',
+  configured: false,
+  account: '',
+  checking: false,
+  error: '',
+  searching: false,
+  searched: false,
+  terminals: [] as { id: string; integrated: boolean; added: boolean; justActivated?: boolean }[],
+  busyId: '',
+  name: 'Caja 1',
+
+})
+
+function apiError(e: any, fallback: string) {
+  return e?.response?.data?.error || Object.values(e?.response?.data?.errors || {}).flat().join(' ') || fallback
+}
+
+async function checkMp() {
+  mp.checking = true
+  mp.error = ''
+  mp.account = ''
+  try {
+    const { data } = await mpPointApi.check()
+    mp.account = data.account
+  } catch (e) {
+    mp.error = apiError(e, 'No pudimos comprobar la conexión con Mercado Pago.')
+  } finally {
+    mp.checking = false
+  }
+}
+
+async function saveMpToken() {
+  const token = mp.token.trim()
+  if (!token) return
+  mp.checking = true
+  mp.error = ''
+  try {
+    await settingsApi.update({ mp_access_token: token, pos_provider: 'mercadopago' })
+    mp.token = ''
+    mp.configured = true
+    mp.terminals = []
+    mp.searched = false
+  } catch (e) {
+    mp.error = apiError(e, 'No se pudo guardar el Access Token.')
+    mp.checking = false
+    return
+  }
+  await checkMp()
+}
+
+async function removeMpToken() {
+  if (!confirm('¿Desconectar la cuenta de Mercado Pago? Los posnets dejan de recibir cobros hasta que la vuelvas a conectar.')) return
+  mp.checking = true
+  try {
+    await settingsApi.update({ clear_mp_access_token: true, pos_provider: 'none' })
+    Object.assign(mp, { configured: false, account: '', error: '', terminals: [], searched: false })
+    showToast('Cuenta de Mercado Pago desconectada', 'success')
+  } catch (e) {
+    showToast(apiError(e, 'No se pudo desconectar la cuenta.'), 'error')
+  } finally {
+    mp.checking = false
+  }
+}
+
+async function searchTerminals() {
+  mp.searching = true
+  mp.error = ''
+  try {
+    const { data } = await mpPointApi.terminals()
+    mp.terminals = data.terminals
+    mp.searched = true
+  } catch (e) {
+    mp.error = apiError(e, 'No pudimos buscar tus posnets en Mercado Pago.')
+  } finally {
+    mp.searching = false
+  }
+}
+
+async function activateTerminal(t: { id: string; integrated: boolean; justActivated?: boolean }) {
+  mp.busyId = t.id
+  try {
+    await mpPointApi.activate(t.id)
+    t.integrated = true
+    t.justActivated = true
+  } catch (e) {
+    showToast(apiError(e, 'No se pudo activar el modo integrado.'), 'error')
+  } finally {
+    mp.busyId = ''
+  }
+}
+
+async function addTerminal(t: { id: string; added: boolean }) {
+  const name = mp.name.trim()
+  if (!name) { showToast('Poné un nombre para el posnet (por ejemplo: Caja 1).', 'error'); return }
+  mp.busyId = t.id
+  try {
+    await posDevicesApi.create({ name, type: 'mercadopago_point', external_id: t.id })
+    t.added = true
+    await fetchPosDevices()
+    showToast(`Posnet "${name}" listo para cobrar`, 'success')
+  } catch (e) {
+    showToast(apiError(e, 'No se pudo agregar el posnet.'), 'error')
+  } finally {
+    mp.busyId = ''
+  }
+}
+
 const pos = reactive({
   devices: [] as any[],
   loading: false,
@@ -105,6 +225,7 @@ onMounted(async () => {
       fiscal_jurisdiction: jurisdiction,
       business_activity: s.business_activity ?? '',
       iibb_number: s.iibb_number ?? '',
+      activity_start_date: s.activity_start_date ? String(s.activity_start_date).slice(0, 10) : '',
       iibb_condition: s.iibb_condition ?? '',
       default_iibb_alicuota: s.default_iibb_alicuota ?? '',
       dollar_rate_mode:   s.dollar_rate_mode   ?? 'manual',
@@ -128,6 +249,8 @@ onMounted(async () => {
     arca.cuit = s.arca_cuit ?? ''
     arca.connected = !!s.arca_connected
     arca.certificateUploaded = !!s.arca_certificate_uploaded
+    mp.configured = !!s.mp_configured
+    catalogEnabled.value = s.catalog_enabled !== false
     if (s?.company_logo) {
       let path = s.company_logo
       // Limpiar la ruta para que no se duplique /storage o /api/storage
@@ -138,6 +261,7 @@ onMounted(async () => {
   } finally {
     loading.value = false
   }
+  if (mp.configured && auth.user?.role !== 'cashier') checkMp()
 })
 
 async function fetchPosDevices() {
@@ -383,14 +507,28 @@ const window = (globalThis as any).window
                 <input v-model="form.company_phone" class="form-input" placeholder="+54 11 1234-5678" />
               </div>
             </div>
-            <div class="form-group" style="max-width:280px;">
-              <label class="form-label">Condición IVA</label>
-              <select v-model="form.tax_condition" class="form-select">
-                <option>Responsable Inscripto</option>
-                <option>Monotributista</option>
-                <option>Exento</option>
-                <option>Consumidor Final</option>
-              </select>
+            <div class="grid-2">
+              <div class="form-group">
+                <label class="form-label">Condición IVA</label>
+                <select v-model="form.tax_condition" class="form-select">
+                  <option>Responsable Inscripto</option>
+                  <option>Monotributista</option>
+                  <option>Exento</option>
+                  <option>Consumidor Final</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="activity-start">Inicio de actividades</label>
+                <input id="activity-start" v-model="form.activity_start_date" type="date" :max="todayISO" class="form-input" />
+                <small class="text-muted" style="font-size:0.75rem;">Figura en tu constancia de inscripción de ARCA. Sale impresa en tus facturas.</small>
+              </div>
+            </div>
+            <div v-if="missingFiscalData.length" class="fiscal-missing" role="status">
+              <strong>A tus facturas les faltan datos que pide ARCA:</strong>
+              <ul>
+                <li v-for="item in missingFiscalData" :key="item">{{ item }}</li>
+              </ul>
+              <span>Completalos acá y tocá "Guardar Configuración". Si tenés dudas, consultá a tu contador.</span>
             </div>
             <div class="divider"></div>
             <p class="label-bold mb-3">Configuración fiscal provincial</p>
@@ -409,7 +547,7 @@ const window = (globalThis as any).window
                 <input id="business-activity" v-model="form.business_activity" class="form-input" maxlength="150" placeholder="Ej.: Venta minorista de indumentaria" />
               </div>
               <div class="form-group">
-                <label class="form-label" for="iibb-number">Inscripción en Ingresos Brutos (opcional)</label>
+                <label class="form-label" for="iibb-number">Número de Ingresos Brutos</label>
                 <input id="iibb-number" v-model="form.iibb_number" class="form-input" maxlength="50" />
               </div>
               <div class="form-group">
@@ -465,7 +603,7 @@ const window = (globalThis as any).window
           </span>
           <div class="acc-meta">
             <strong>Catálogo Web</strong>
-            <small>Personalización avanzada y ventas online</small>
+            <small>{{ catalogEnabled ? 'Personalización avanzada y ventas online' : 'Apagado: nadie puede verlo' }}</small>
           </div>
           <RouterLink to="/configuracion/catalogo" class="btn btn-xs btn-primary">Configurar Catálogo</RouterLink>
         </div>
@@ -489,7 +627,10 @@ const window = (globalThis as any).window
         <div class="acc-body">
           <div class="acc-inner">
             <!-- Conectado -->
-            <button type="button" class="btn btn-sm btn-ghost" :disabled="arca.loading" @click="verifyArca">Verificar conexión y punto de venta</button>
+            <div class="flex gap-2" style="flex-wrap:wrap; margin-bottom:.75rem;">
+              <button type="button" class="btn btn-sm btn-ghost" :disabled="arca.loading" @click="verifyArca">Verificar conexión y punto de venta</button>
+              <RouterLink to="/soporte#guia-arca-video" class="btn btn-sm btn-primary" aria-label="Ver el tutorial en video para vincular FactuFlash con ARCA">Ver guía en video</RouterLink>
+            </div>
             <div v-if="arca.connected" class="connected-box">
               <div class="check-circle">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
@@ -564,115 +705,120 @@ const window = (globalThis as any).window
         </div>
       </div>
 
-      <!-- ── POS DEVICES ── -->
+      <!-- ── POSNET MERCADO PAGO ── -->
       <div class="acc-item" :class="{ open: openSection === 'pos' }">
         <button type="button" class="acc-head" @click="toggleSection('pos')">
-          <span class="acc-icon" style="background:rgba(16,185,129,.12);color:#10b981;">
+          <span class="acc-icon" style="background:rgba(0,158,227,.12);color:#009ee3;">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
           </span>
           <div class="acc-meta">
-            <strong>Terminales de Pago (POS)</strong>
-            <small>Gestioná tus Postnets integrados</small>
+            <strong>Posnet Mercado Pago</strong>
+            <small>{{ pos.devices.length ? `${pos.devices.length} posnet${pos.devices.length > 1 ? 's' : ''} vinculado${pos.devices.length > 1 ? 's' : ''}` : 'Conectá tu Point para cobrar con tarjeta' }}</small>
           </div>
           <svg class="acc-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
         <div class="acc-body">
           <div class="acc-inner">
-            <div class="pos-list mb-4">
-              <div v-for="d in pos.devices" :key="d.id" class="pos-device-item">
-                <div class="flex-1">
-                  <strong>{{ d.name }}</strong>
-                  <div class="flex items-center gap-2">
-                    <span class="text-[10px] uppercase font-bold text-muted">{{ d.type === 'mercadopago_point' ? 'MP Point' : 'Tradicional' }}</span>
-                    <span class="text-[10px] text-faint">S/N: {{ d.external_id }}</span>
-                  </div>
+            <p class="mp-intro">Vinculá tu posnet <strong>Mercado Pago Point</strong> en dos pasos. Lo que cobres entra directo a tu cuenta de Mercado Pago. <router-link :to="{ name: 'soporte', hash: '#guia-posnet-video' }" class="mp-video-link">Ver el video paso a paso</router-link></p>
+
+            <!-- Paso 1 -->
+            <div class="mp-step" :class="{ done: mp.configured && mp.account }">
+              <div class="mp-step-head">
+                <span class="mp-step-num">1</span>
+                <div>
+                  <strong>Conectá tu cuenta de Mercado Pago</strong>
+                  <small>FactuFlash necesita el "Access Token" de tu cuenta para mandarle cobros a tu posnet.</small>
                 </div>
-                <button type="button" class="btn btn-xs btn-ghost" @click="deletePosDevice(d.id)" style="color:#f87171;">Eliminar</button>
               </div>
-              <p v-if="!pos.devices.length" class="text-xs text-muted text-center py-2">No hay terminales configuradas</p>
+
+              <div v-if="mp.configured" class="mp-status" :class="mp.account ? 'ok' : (mp.error ? 'bad' : '')">
+                <span v-if="mp.checking">Comprobando la conexión…</span>
+                <span v-else-if="mp.account">Conectado con la cuenta <strong>{{ mp.account }}</strong></span>
+                <span v-else-if="mp.error">{{ mp.error }}</span>
+                <span v-else>Access Token guardado.</span>
+                <span class="mp-status-actions">
+                  <button type="button" class="btn btn-xs btn-ghost" :disabled="mp.checking" @click="checkMp">Probar conexión</button>
+                  <button type="button" class="btn btn-xs btn-ghost" style="color:#f87171;" :disabled="mp.checking" @click="removeMpToken">Desconectar</button>
+                </span>
+              </div>
+
+              <details class="mp-help" :open="!mp.configured">
+                <summary>¿Dónde consigo el Access Token?</summary>
+                <ol>
+                  <li>Entrá a <a href="https://www.mercadopago.com.ar/developers/panel/app" target="_blank" rel="noopener">mercadopago.com.ar/developers</a> con la cuenta de Mercado Pago de tu negocio (la misma que usás en el posnet).</li>
+                  <li>Tocá <strong>Crear aplicación</strong>, ponele un nombre (por ejemplo "FactuFlash") y en el tipo de producto elegí <strong>Mercado Pago Point</strong>. Si elegís otro, no va a poder manejar el posnet.</li>
+                  <li>Dentro de la aplicación abrí <strong>Credenciales de producción</strong> y copiá el <strong>Access Token</strong> (empieza con <code>APP_USR-</code>).</li>
+                  <li>Pegalo acá abajo y tocá <strong>Guardar y probar</strong>.</li>
+                </ol>
+                <p class="mp-warning">El Access Token es como la clave de tu cuenta: no lo compartas por mensaje ni por mail. Si alguien lo vio, renovalo desde esa misma pantalla de Mercado Pago.</p>
+              </details>
+
+              <div class="mp-token-row">
+                <input v-model="mp.token" type="password" autocomplete="off" class="form-input" :placeholder="mp.configured ? 'Ya está guardado. Pegá uno nuevo solo si querés cambiarlo' : 'Pegá acá tu Access Token (APP_USR-…)'" @keyup.enter="saveMpToken" />
+                <button type="button" class="btn btn-primary" :disabled="mp.checking || !mp.token.trim()" @click="saveMpToken">{{ mp.checking ? 'Probando…' : 'Guardar y probar' }}</button>
+              </div>
+              <p v-if="mp.error && !mp.configured" class="mp-error" role="alert">{{ mp.error }}</p>
             </div>
 
-            <div class="add-pos-form">
-              <p class="label-bold mb-2">Agregar Terminal</p>
-              <div class="grid-2">
-                <input v-model="pos.newName" class="form-input" placeholder="Nombre (ej: Caja 1)" />
-                <select v-model="pos.newType" class="form-select">
-                  <option value="mercadopago_point">Mercado Pago Point</option>
-                  <option value="traditional_pos">Postnet Tradicional</option>
-                </select>
+            <!-- Paso 2 -->
+            <div class="mp-step" :class="{ disabled: !mp.configured, done: pos.devices.length > 0 }">
+              <div class="mp-step-head">
+                <span class="mp-step-num">2</span>
+                <div>
+                  <strong>Elegí tu posnet</strong>
+                  <small>Prendé el Point e iniciá sesión en él con la misma cuenta de Mercado Pago. Después tocá "Buscar mis posnets".</small>
+                </div>
               </div>
-              <div class="flex gap-2 mt-2">
-                <input v-model="pos.newExternalId" class="form-input" placeholder="N° de Serie / ID" />
-                <button type="button" class="btn btn-primary" :disabled="pos.loading || !pos.newName || !pos.newExternalId" @click="addPosDevice">Agregar</button>
+
+              <div class="mp-search-row">
+                <button type="button" class="btn btn-primary" :disabled="!mp.configured || mp.searching" @click="searchTerminals">{{ mp.searching ? 'Buscando…' : (mp.searched ? 'Buscar de nuevo' : 'Buscar mis posnets') }}</button>
+                <label class="mp-name">
+                  <span>Nombre para el posnet</span>
+                  <input v-model="mp.name" class="form-input" maxlength="60" placeholder="Ej: Caja 1" />
+                </label>
               </div>
-              <p class="text-[10px] text-muted mt-2">Para MP Point: ingresá el ID completo de la terminal obtenido en Mercado Pago (por ejemplo NEWLAND_N950__…). Debe estar en modo PDV; el número de serie solo no alcanza.</p>
+
+              <p v-if="mp.searched && !mp.terminals.length" class="mp-empty">No encontramos posnets en esta cuenta. Revisá que el Point esté prendido y que hayas iniciado sesión en él con la misma cuenta de Mercado Pago.</p>
+
+              <ul v-if="mp.terminals.length" class="mp-terminals">
+                <li v-for="t in mp.terminals" :key="t.id">
+                  <div class="mp-terminal-info">
+                    <strong>{{ t.id }}</strong>
+                    <span class="mp-badge" :class="t.integrated ? 'ok' : 'warn'">{{ t.integrated ? 'Modo integrado' : 'Modo normal' }}</span>
+                    <small v-if="t.justActivated" class="mp-restart">Listo. Apagá y prendé el posnet para que tome el cambio.</small>
+                    <small v-else-if="!t.integrated">Para recibir cobros de FactuFlash tiene que estar en modo integrado.</small>
+                  </div>
+                  <span v-if="t.added" class="mp-added">Ya vinculado</span>
+                  <button v-else-if="!t.integrated" type="button" class="btn btn-sm btn-ghost" :disabled="!!mp.busyId" @click="activateTerminal(t)">{{ mp.busyId === t.id ? 'Activando…' : 'Activar modo integrado' }}</button>
+                  <button v-else type="button" class="btn btn-sm btn-primary" :disabled="!!mp.busyId" @click="addTerminal(t)">{{ mp.busyId === t.id ? 'Agregando…' : 'Agregar' }}</button>
+                </li>
+              </ul>
+
+              <details class="mp-help">
+                <summary>¿No aparece? Cargalo a mano</summary>
+                <p>Si ya tenés el ID completo de la terminal (por ejemplo <code>NEWLAND_N950__…</code>), cargalo acá. Tiene que estar en modo integrado.</p>
+                <div class="grid-2">
+                  <input v-model="pos.newName" class="form-input" placeholder="Nombre (ej: Caja 1)" />
+                  <input v-model="pos.newExternalId" class="form-input" placeholder="ID de la terminal" />
+                </div>
+                <button type="button" class="btn btn-sm btn-ghost mt-2" :disabled="pos.loading || !pos.newName || !pos.newExternalId" @click="addPosDevice">Agregar</button>
+              </details>
             </div>
 
-            <div class="divider"></div>
-
-            <div class="info-pill">
-              <p>Para un posnet tradicional, abrí la factura pendiente y registrá el número de comprobante después de verificar su aprobación. No requiere instalar un agente.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-      <!-- POSNET INTEGRATION SECTION -->
-      <div class="acc-item" :class="{ open: openSection === 'mp' }">
-        <button type="button" class="acc-head" @click="toggleSection('mp')">
-          <span class="acc-icon" style="background:rgba(0,158,227,.12);color:#009ee3;">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
-          </span>
-          <div class="acc-meta">
-            <strong>Integración de Pagos / Posnet</strong>
-            <small>Verificación de Point y registro manual de otros posnet</small>
-          </div>
-          <svg class="acc-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
-        </button>
-        <div class="acc-body">
-          <div class="acc-inner">
-            <div class="info-pill" style="border-left:3px solid #009ee3; border-radius:8px; margin-bottom:1.25rem;">
-              <p class="text-xs" style="color:var(--text-muted);">Configurá la cuenta de Mercado Pago del comercio. Emití la factura y enviá el cobro al Point desde su detalle. El sistema consulta la aprobación antes de marcarla cobrada.</p>
-            </div>
-            <p class="text-xs text-muted mb-4">Para recibir confirmaciones aunque cierres la pantalla, configurá el evento <strong>Order (Mercado Pago)</strong> en Webhooks de tu aplicación de Mercado Pago, con la URL pública HTTPS de este sistema seguida de <code>/api/v1/webhooks/mp</code>.</p>
-            
-            <div class="form-group mb-4">
-              <label class="form-label">Proveedor de Posnet</label>
-              <select v-model="form.pos_provider" class="form-select">
-                <option value="none">Ninguno</option>
-                <option value="mercadopago">Mercado Pago Point (integración automática)</option>
-                <option value="payway">Payway / Prisma (registro manual)</option>
-                <option value="fiserv">Fiserv Posnet / Clover (registro manual)</option>
-                <option value="getnet">Getnet (registro manual)</option>
-                <option value="uala_bis">Ualá Bis (registro manual)</option>
-                <option value="naranja_x">Naranja X (registro manual)</option>
-                <option value="nave">Nave / Galicia (registro manual)</option>
-                <option value="modo">MODO (registro manual)</option>
-                <option value="clover">Clover (registro manual)</option>
-              </select>
-            </div>
-
-            <div v-if="form.pos_provider === 'mercadopago'" class="grid-2">
-              <div class="form-group">
-                <label class="form-label">Access Token (Producción)</label>
-                <input v-model="form.mp_access_token" type="password" autocomplete="off" class="form-input" placeholder="APP_USR-…" />
-              </div>
-              <div class="form-group">
-                <label class="form-label">Public Key</label>
-                <input v-model="form.mp_public_key" class="form-input" placeholder="APP_USR-…" />
+            <!-- Vinculados -->
+            <div class="mp-linked">
+              <p class="label-bold mb-2">Tus posnets vinculados</p>
+              <div class="pos-list">
+                <div v-for="d in pos.devices" :key="d.id" class="pos-device-item">
+                  <div class="flex-1">
+                    <strong>{{ d.name }}</strong>
+                    <div class="text-[11px] text-faint">{{ d.external_id }}</div>
+                  </div>
+                  <button type="button" class="btn btn-xs btn-ghost" @click="deletePosDevice(d.id)" style="color:#f87171;">Quitar</button>
+                </div>
+                <p v-if="!pos.devices.length" class="text-xs text-muted text-center py-2">Todavía no vinculaste ningún posnet.</p>
               </div>
             </div>
-
-            <div v-if="form.pos_provider === 'clover'" class="grid-2">
-              <div class="form-group">
-                <label class="form-label">Merchant ID</label>
-                <input v-model="form.pos_clover_merchant_id" class="form-input" placeholder="Ej: A1B2C3D4E5F6G" />
-              </div>
-              <div class="form-group">
-                <label class="form-label">API Access Token</label>
-                <input v-model="form.pos_clover_access_token" type="password" autocomplete="off" class="form-input" placeholder="Ej: 01a2b3c4-d5e6-..." />
-              </div>
-            </div>
-            <p v-if="['payway','fiserv','getnet','uala_bis','naranja_x','nave','modo','clover'].includes(form.pos_provider)" class="text-xs text-muted mt-3" role="status">Este proveedor queda disponible para registrar comprobantes desde cada factura. La conexión automática se activa cuando confirmemos el proveedor, modelo y credenciales de un comercio.</p>
           </div>
         </div>
       </div>
@@ -1309,5 +1455,51 @@ const window = (globalThis as any).window
   .hiw-arrow { display: none; }
   .download-card { flex-direction: column; gap: 1rem; text-align: center; }
   .download-left { flex-direction: column; }
+}
+
+.mp-video-link { color: #009ee3; font-weight: 700; text-decoration: underline; white-space: nowrap; }
+.fiscal-missing { margin: 0.25rem 0 1rem; padding: 0.85rem 1rem; border-radius: 10px; background: rgba(245, 158, 11, 0.12); border-left: 4px solid #f59e0b; color: #92400e; font-size: 0.85rem; line-height: 1.5; }
+.fiscal-missing ul { margin: 0.35rem 0 0.35rem 1.1rem; list-style: disc; }
+/* Posnet Mercado Pago */
+.mp-intro { color: var(--text-muted); font-size: .9rem; margin-bottom: 1rem; line-height: 1.5; }
+.mp-step { border: 1px solid var(--border); border-radius: 12px; padding: 1rem 1.1rem; margin-bottom: .9rem; background: var(--bg-surface); }
+.mp-step.disabled { opacity: .55; }
+.mp-step.done { border-color: rgba(16,185,129,.45); }
+.mp-step-head { display: flex; gap: .8rem; align-items: flex-start; margin-bottom: .8rem; }
+.mp-step-head strong { display: block; color: var(--text-primary); font-size: .95rem; }
+.mp-step-head small { display: block; color: var(--text-muted); font-size: .8rem; line-height: 1.45; margin-top: .15rem; }
+.mp-step-num { flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: .85rem; color: #fff; background: #009ee3; }
+.mp-step.done .mp-step-num { background: #10b981; }
+.mp-status { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; padding: .6rem .8rem; border-radius: 8px; font-size: .85rem; margin-bottom: .8rem; background: rgba(148,163,184,.1); color: var(--text-primary); }
+.mp-status.ok { background: rgba(16,185,129,.12); }
+.mp-status.bad { background: rgba(248,113,113,.12); color: #f87171; }
+.mp-status-actions { display: flex; gap: .25rem; }
+.mp-help { margin-bottom: .8rem; font-size: .83rem; color: var(--text-muted); }
+.mp-help summary { cursor: pointer; color: #009ee3; font-weight: 600; }
+.mp-help ol { margin: .6rem 0 .4rem 1.1rem; display: grid; gap: .4rem; line-height: 1.5; list-style: decimal; }
+.mp-help p { margin: .5rem 0; line-height: 1.5; }
+.mp-help a { color: #009ee3; text-decoration: underline; }
+.mp-help code, .mp-intro code { font-size: .78rem; background: rgba(148,163,184,.15); padding: 0 .3rem; border-radius: 4px; }
+.mp-warning { background: rgba(245,158,11,.12); color: #d97706; border-radius: 8px; padding: .5rem .7rem; }
+.mp-token-row { display: flex; gap: .5rem; }
+.mp-token-row .form-input { flex: 1; min-width: 0; }
+.mp-error { color: #f87171; font-size: .82rem; margin-top: .5rem; }
+.mp-search-row { display: flex; gap: .75rem; align-items: flex-end; flex-wrap: wrap; margin-bottom: .8rem; }
+.mp-name { display: flex; flex-direction: column; gap: .2rem; font-size: .75rem; color: var(--text-muted); flex: 1; min-width: 160px; }
+.mp-empty { font-size: .83rem; color: var(--text-muted); margin-bottom: .8rem; }
+.mp-terminals { list-style: none; padding: 0; margin: 0 0 .8rem; display: grid; gap: .5rem; }
+.mp-terminals li { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .7rem .8rem; border: 1px solid var(--border); border-radius: 10px; }
+.mp-terminal-info { display: flex; flex-direction: column; gap: .2rem; min-width: 0; }
+.mp-terminal-info strong { font-size: .82rem; color: var(--text-primary); word-break: break-all; }
+.mp-terminal-info small { font-size: .75rem; color: var(--text-muted); }
+.mp-terminal-info .mp-restart { color: #d97706; font-weight: 600; }
+.mp-badge { align-self: flex-start; font-size: .68rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; padding: .1rem .5rem; border-radius: 999px; }
+.mp-badge.ok { background: rgba(16,185,129,.15); color: #10b981; }
+.mp-badge.warn { background: rgba(245,158,11,.15); color: #d97706; }
+.mp-added { font-size: .8rem; font-weight: 700; color: #10b981; white-space: nowrap; }
+.mp-linked { margin-top: 1.2rem; }
+@media (max-width: 640px) {
+  .mp-token-row { flex-direction: column; }
+  .mp-terminals li { flex-direction: column; align-items: stretch; }
 }
 </style>

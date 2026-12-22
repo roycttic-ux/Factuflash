@@ -1,6 +1,6 @@
 # Matriz de entregables — FactuFlash
 
-**Base de cotejo:** consigna Da Vinci «Entregables.pdf», versión 2025.05, y lista de relevamiento «DV-SF-20262c-RELEVAMIENTO GRUPOS SF 2026-02 - Lista de entregables.pdf» (ambas copias en `00_CONSIGNAS`), junto con el código web/API y Android locales. **Revisión:** 5 de diciembre de 2026. «Disponible» significa que existe un artefacto identificable; no equivale a prueba completa ni aprobación del tutor.
+**Base de cotejo:** consigna Da Vinci «Entregables.pdf», versión 2025.05, y lista de relevamiento «DV-SF-20262c-RELEVAMIENTO GRUPOS SF 2026-02 - Lista de entregables.pdf» (ambas copias en `00_CONSIGNAS`), junto con el código web/API y Android locales. **Revisión:** 11 de diciembre de 2026. «Disponible» significa que existe un artefacto identificable; no equivale a prueba completa ni aprobación del tutor.
 
 ## Planificación
 
@@ -15,6 +15,8 @@
 | Benchmarking | `04_PDF_FINAL_BORRADOR/comparacion.tex` | **Parcial:** fuentes enlazadas, falta verificar vigencia y documentar método. |
 | SCAMPER | `02_CORREGIDOS/SCAMPER_y_Alcance_Real.md` y originales | **Disponible revisado:** diferenciar ideas de funciones implementadas. |
 | Factibilidad | `02_CORREGIDOS/Factibilidad_FactuFlash.md` | **Disponible provisional:** sin costos respaldados ni validación comercial suficiente. |
+| Plan de negocios de la aplicación | [`Plan_de_Negocios_FactuFlash.md`](Plan_de_Negocios_FactuFlash.md); [PDF del plan y guía oral](../Plan_de_Negocios_y_Guia_Modelos_Estrategicos.pdf) | **Disponible como propuesta académica:** Canvas y análisis de mercado redactados; la encuesta es exploratoria, faltan costos reales para cerrar el punto de equilibrio y confirmar condiciones del plan con el tutor. |
+| Defensa de Modelos Estratégicos | [`Guia_Oral_Modelos_Estrategicos.md`](Guia_Oral_Modelos_Estrategicos.md) | **Disponible como guía de estudio:** cubre los temas de la consigna y diferencia datos, hipótesis y pendientes; practicar coloquio oral. |
 
 ## Requisitos y análisis
 
@@ -53,10 +55,10 @@
 
 | Entregable | Evidencia | Estado y acción |
 |---|---|---|
-| Repositorio web/API | `https://github.com/roycttic-ux/Factuflash` | **Disponible:** repositorio público. El CI del 4/12/2026 pasó API, compilación web y seeder local simulado. La copia local del usuario requiere sincronizarse y validarse. |
+| Repositorio web/API | `https://github.com/roycttic-ux/Factuflash` | **Disponible y sincronizado:** commit `e6b16da` incluye los cambios integrados. El CI previo pasó API, compilación web y seeder local simulado. |
 | Repositorio Android separado | [https://github.com/roycttic-ux/FactuFlashMovil](https://github.com/roycttic-ux/FactuFlashMovil), rama `main`, con commits recientes ejecución de CI 24 (`47356934406`). | **Disponible:** público; `origin/main` verificado. El APK de evaluación está en `releases/`; la base SQLite y los datos locales siguen excluidos. |
 | APK | [Descarga directa de la versión de depuración](https://github.com/roycttic-ux/FactuFlashMovil/actions/runs/47356934406) | **Disponible para evaluación:** ejecución y copia en `releases/` del repositorio Android; la descarga del artefacto de Actions puede pedir inicio de sesión. Integridad cotejada con el archivo local; falta instalar y probar en un dispositivo. No es una versión firmada para tienda. |
-| Demo web | `https://factuflash.com.ar` y `https://factuflash.com.ar/app/#/login` | **Parcial y desactualizada:** la portada y el acceso respondieron HTTP 200 el 4/12/2026. El acceso público aún muestra la etiqueta «EMAIL» en inglés, mientras que el código local y el publicado en GitHub dicen «Correo electrónico». El último intento registrado falló en SCP antes de copiar los archivos. El flujo ya acepta contraseña o `VPS_SSH_KEY`, con `VPS_HOST` obligatorio y `VPS_SSH_PASSPHRASE` opcional; faltan esos secretos y una nueva ejecución exitosa. No se validaron credenciales ni operaciones. |
+| Demo web | `https://factuflash.com.ar` y `https://factuflash.com.ar/app/#/login` | **Desplegada el 9/12/2026:** el paquete al VPS concluyó con `DEPLOY_OK`; Nginx validó, las migraciones figuran ejecutadas y la portada y la ruta `/app/` respondieron desde Internet. Esto no valida credenciales, operaciones completas, pagos ni emisión fiscal real. |
 | Usuarios de prueba por rol | [`05_Cuentas_Prueba_Locales.md`](../05_Cuentas_Prueba_Locales.md), `api/database/seeders/DatabaseSeeder.php`; Android: `FactuFlashMovil/tools/prepare-backend.php`. | **Parcial:** el seeder web crea y el CI comprobó titular, administrador, cajero y usuario general, limitado a local/testing; todavía no se ejecutó contra la base local del usuario. Android tiene un titular ficticio en SQLite aislada. No hay cuentas verificadas para la demo pública ni para la mesa. |
 | Enlace a documentación | [Carpeta pública de documentación](https://github.com/roycttic-ux/Factuflash/tree/main/documentacion_final) | **Disponible:** la carpeta pública incluye PDF integral, fuentes, manuales, matriz y diagramas. La demo pública todavía requiere actualizarse y validar sus accesos y operaciones. |
 
@@ -75,7 +77,7 @@
 
 ## Documento único
 
-El PDF publicado (`FactuFlash_Proyecto_Final.pdf`) se generó desde varias fuentes Markdown mediante GitHub Actions; no se produce desde `04_PDF_FINAL_BORRADOR/main.tex`, que es una fuente LaTeX alternativa compilable en Codex. El PDF no incluye las imágenes de los diagramas Lucid recién actualizados y necesita regenerarse y revisarse visualmente antes de entregarlo. Sigue como borrador porque faltan pruebas de aceptación, validar la demo y las cuentas de evaluación, completar evidencia institucional y recibir la revisión del tutor. La web y Android están en repositorios distintos; el APK y la documentación están enlazados arriba. No enviar esta copia como versión final.
+El PDF publicado (`FactuFlash_Proyecto_Final.pdf`) se generó desde fuentes Markdown; no se produce desde `04_PDF_FINAL_BORRADOR/main.tex`, que es una fuente LaTeX alternativa. El PDF todavía no incluye las imágenes de los diagramas Lucid actuales ni el nuevo plan de negocios y la guía oral. Debe regenerarse e inspeccionarse visualmente. Sigue como borrador porque faltan pruebas de aceptación con evidencia, validar cuentas de evaluación, completar evidencia institucional y recibir la revisión del tutor.
 
 ## Cotejo adicional con la lista de relevamiento 2026-02
 
@@ -106,9 +108,9 @@ La lista institucional agrupa los puntos en diez categorías. Esta tabla los con
 | 5. Arquitectura — diagrama de componentes | `03_DIAGRAMAS/05_Componentes_Corregido.drawio` | Borrador alineado; revisión del tutor pendiente. |
 | 6. Trazabilidad — documento de trazabilidad | Esta matriz | Disponible como borrador; actualizar con nueva evidencia. |
 | 7. Manuales — usuario e instalación, separados | `02_CORREGIDOS/Manual_de_Usuario_FactuFlash.md`; `Manual_de_Instalacion_FactuFlash.md` | Borradores; ejecutar pasos y agregar capturas si las pide la mesa. |
-| 8. Producto — repositorios de código fuente | [Web/API](https://github.com/roycttic-ux/Factuflash); [Android](https://github.com/roycttic-ux/FactuFlashMovil) | Disponibles en repositorios diferentes. La copia local web conserva cambios sin sincronizar; no se forzó el push. |
+| 8. Producto — repositorios de código fuente | [Web/API](https://github.com/roycttic-ux/Factuflash); [Android](https://github.com/roycttic-ux/FactuFlashMovil) | Disponibles en repositorios diferentes. Web/API sincronizado hasta `e6b16da`; Android conserva su historial separado. |
 | 8. Producto — App Mobile (APK) | [APK Android de depuración](https://github.com/roycttic-ux/FactuFlashMovil/actions/runs/47356934406) | Disponible para evaluación; falta instalación y prueba visual en un teléfono. |
-| 8. Producto — App Web / Escritorio | [Sitio declarado](https://factuflash.com.ar) | Parcial y desactualizada; la portada y el acceso respondieron HTTP 200 en la revisión del 4/12/2026, pero el acceso público mostraba «EMAIL» en inglés. El código fuente está en español. El último intento de despliegue falló en SCP; el flujo admite contraseña o clave SSH y ahora puede iniciarse manualmente, pero faltan los secretos y una nueva ejecución exitosa. |
+| 8. Producto — App Web / Escritorio | [Sitio desplegado](https://factuflash.com.ar) | Despliegue al VPS completado el 9/12/2026 (`DEPLOY_OK`); Nginx y migraciones verificadas y páginas públicas respondieron desde Internet. Aún faltan las pruebas manuales de acceso y operaciones con una cuenta de evaluación. |
 | 8. Producto — usuarios y credenciales por rol | [`05_Cuentas_Prueba_Locales.md`](../05_Cuentas_Prueba_Locales.md); seeder web y backend Android de prueba | Parcial: el seeder prepara cuatro perfiles web locales, aún no ejecutados; Android prepara un titular en SQLite aislada. Ninguna cuenta fue validada en el sitio público ni para la mesa. Las credenciales no se publican. |
 | 8. Producto — link a documentación | [Carpeta pública](https://github.com/roycttic-ux/Factuflash/tree/main/documentacion_final), con PDF, fuentes, manuales, matriz y diagramas. | Disponible; los originales y las consignas institucionales se conservan localmente. |
 | 9. Presentación — video demo / funcionamiento | Sitio y APK indicados arriba | No hay video ni recorrido completo verificado; grabarlo luego de probar ambos productos. |

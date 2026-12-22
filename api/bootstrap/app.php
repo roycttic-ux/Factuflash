@@ -14,6 +14,9 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->trustProxies(at: '*');
         $middleware->redirectGuestsTo(fn () => null);
+        $middleware->alias([
+            'owner.or.admin' => \App\Http\Middleware\EnsureOwnerOrAdmin::class,
+        ]);
         $middleware->appendToGroup('api', \App\Http\Middleware\CheckSubscription::class);
         $middleware->appendToPriorityList(
             \Illuminate\Contracts\Auth\Middleware\AuthenticatesRequests::class,

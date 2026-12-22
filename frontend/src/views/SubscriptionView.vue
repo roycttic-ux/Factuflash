@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 import { subscriptionApi } from '@/api/services'
 import { useAuthStore } from '@/stores/auth'
@@ -15,6 +15,8 @@ const mpNotConfigured = ref(false)
 
 const selectedPlan = ref(route.query.plan === 'annual' || route.query.plan === 'yearly' ? 'annual' : 'monthly')
 const subscriptionStatus = ref<any>(null)
+// Con un período abonado vigente no se ofrece volver a pagar.
+const alreadyPaid = computed(() => !!subscriptionStatus.value?.has_subscription)
 function price(plan: string) {
   const amount = plans.value[plan]?.price
   return typeof amount === 'number' ? amount.toLocaleString('es-AR') : '—'
@@ -36,7 +38,7 @@ async function loadStatus() {
 }
 
 async function cancelSubscription() {
-  if (!confirm('¿Estás seguro de que querés cancelar la renovación automática? No se te cobrará más el próximo mes.')) return
+  if (!confirm('¿Querés cancelar la renovación automática? Conservás el acceso hasta el final del período ya abonado y no se cobrará el período siguiente.')) return
   
   processing.value = true
   try {
@@ -80,12 +82,23 @@ async function checkout() {
       error.value = 'No se pudo generar el enlace de pago. Intentá nuevamente.'
     }
   } catch (err: any) {
-    const msg = err?.response?.data?.error ?? ''
-    if (msg.includes('Mercado Pago no está configurado')) {
+    const status: number | undefined = err?.response?.status
+    const data = err?.response?.data ?? {}
+    // La API responde con `error`; Laravel usa `message` en validaciones, permisos y errores internos.
+    const serverText = typeof data.error === 'string' ? data.error
+      : (typeof data.message === 'string' && data.message !== 'Server Error' ? data.message : '')
+    if (status === 503 && serverText.includes('no está configurado')) {
       mpNotConfigured.value = true
       error.value = ''
+    } else if (status === 409 && data.paid_until) {
+      await loadStatus()
+      error.value = serverText
+    } else if (serverText) {
+      error.value = serverText
+    } else if (status) {
+      error.value = `No se pudo iniciar el pago (error ${status}). Intentá de nuevo en unos minutos y, si sigue pasando, contactá a soporte con este número.`
     } else {
-      error.value = msg || 'No se pudo iniciar el pago. Intentá de nuevo.'
+      error.value = 'No hay conexión con el servidor. Revisá tu internet e intentá de nuevo.'
     }
   } finally {
     processing.value = false
@@ -144,7 +157,7 @@ async function checkout() {
         </button>
       </div>
       <div v-if="subscriptionStatus.can_cancel" class="sub-footer-note">
-        * Al cancelar, dejarás de recibir cargos automáticos pero mantendrás el acceso hasta el final de tu periodo actual.
+        * Al cancelar la renovación, no se debitará el próximo período. El acceso se mantiene hasta el final del período abonado.
       </div>
     </div>
 
@@ -250,7 +263,16 @@ async function checkout() {
       </Transition>
 
       <!-- Checkout Button Section -->
-      <div class="checkout-section glass" v-if="!loading">
+      <div class="checkout-section glass" v-if="!loading && alreadyPaid">
+        <div class="checkout-info">
+          <div class="selected-label">YA TENÉS UN PLAN ACTIVO</div>
+          <div class="selected-value">
+            Pagado hasta el {{ formatDate(subscriptionStatus.current_period_end) }}
+          </div>
+          <p class="paid-note">Vas a poder renovar o cambiar de plan cuando termine ese período.</p>
+        </div>
+      </div>
+      <div class="checkout-section glass" v-if="!loading && !alreadyPaid">
         <div class="checkout-info">
           <div class="selected-label">PLAN SELECCIONADO</div>
           <div class="selected-value">
@@ -376,6 +398,7 @@ async function checkout() {
 .btn-pay-premium:hover:not(:disabled) { background: var(--primary-hover); transform: translateY(-1px); }
 .btn-pay-premium:active { transform: translateY(0); }
 .btn-pay-premium:disabled { opacity: 0.6; cursor: not-allowed; }
+.paid-note { margin: 0.5rem 0 0; color: var(--text-muted); font-size: 0.9rem; }
  
 .loader-white { width: 22px; height: 22px; border: 3px solid rgba(255,255,255,0.25); border-top-color: #fff; border-radius: 50%; animation: spin 0.8s cubic-bezier(0.5, 0.1, 0.5, 0.9) infinite; }
  

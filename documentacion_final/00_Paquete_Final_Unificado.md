@@ -12,6 +12,8 @@
 3. Revisá el [índice de diagramas Lucid](03_DIAGRAMAS/README_Lucid.md) para abrir los modelos editables actuales.
 4. Usá el [plan de cierre](02_CORREGIDOS/Plan_de_Cierre_Ordenado.md) para organizar las pruebas y evidencias pendientes.
 5. Para probar cuentas, seguí la [guía de cuentas locales](05_Cuentas_Prueba_Locales.md). No son accesos para el sitio público.
+6. Para la materia Modelos Estratégicos, consultá el [Plan de Negocios de FactuFlash](02_CORREGIDOS/Plan_de_Negocios_FactuFlash.md) y la [Guía Oral](02_CORREGIDOS/Guia_Oral_Modelos_Estrategicos.md).
+7. También está el [PDF combinado del plan de negocios y la guía oral](Plan_de_Negocios_y_Guia_Modelos_Estrategicos.pdf).
 
 ## Material de esta carpeta
 
@@ -21,6 +23,7 @@
 - [Guía de exposición](02_Guia_de_Exposicion.md).
 - [Estado técnico Android](Android_Estado_Verificado.md).
 - [Guion de videos demo y comercial](Guion_Videos_Demo_y_Comercial.md); es un guion, no una grabación.
+- [Plan de negocios](02_CORREGIDOS/Plan_de_Negocios_FactuFlash.md) y [guía oral de Modelos Estratégicos](02_CORREGIDOS/Guia_Oral_Modelos_Estrategicos.md); los costos del escenario deben reemplazarse por importes reales si se consiguen.
 - [Guía de despliegue](../GUIA_DESPLIEGUE.md).
 - [Cuentas de prueba locales](05_Cuentas_Prueba_Locales.md).
 - [Generador opcional de Google Form para una ronda futura](02_CORREGIDOS/Crear_Formulario_Relevamiento.gs); la encuesta histórica ya tiene cinco respuestas verificadas en el informe.
@@ -43,8 +46,8 @@ La [ejecución 24 de Android](https://github.com/roycttic-ux/FactuFlashMovil/act
 
 El [PDF del proyecto](FactuFlash_Proyecto_Final.pdf) es todavía un borrador y no contiene las imágenes Lucid actuales. Hace falta regenerarlo e inspeccionar cada página antes de entregarlo. La fuente `main.tex` compila, pero no genera ni reemplaza el PDF publicado.
 
-El acceso público respondía HTTP 200 en la revisión del 4 de diciembre de 2026 y todavía mostraba «EMAIL» en inglés, aunque el código fuente está en español. El último despliegue falló antes de copiar archivos por falta de autenticación SSH. El flujo ya admite contraseña o clave privada, pero faltan los secretos del servidor y una nueva ejecución exitosa.
+El despliegue web al VPS se completó el 9 de diciembre de 2026 (`DEPLOY_OK`); Nginx, migraciones y páginas públicas se verificaron. El repositorio web se sincronizó hasta el commit `e6b16da`. Esto no confirma operaciones autenticadas, cobros ni emisión fiscal productiva.
 
-También quedan pruebas de aceptación web y móvil con evidencia, validación en dispositivo físico y del sitio desplegado, revisión del tutor y grabación de los videos. La [matriz](02_CORREGIDOS/Matriz_Trazabilidad_Entregables.md) y el [plan de cierre](02_CORREGIDOS/Plan_de_Cierre_Ordenado.md) mantienen el detalle.
+También quedan pruebas de aceptación web y móvil con evidencia, validación del APK en dispositivo físico, revisión del tutor, cierre de costos reales y grabación de los videos si los exige la mesa. La [matriz](02_CORREGIDOS/Matriz_Trazabilidad_Entregables.md) y el [plan de cierre](02_CORREGIDOS/Plan_de_Cierre_Ordenado.md) mantienen el detalle.
 
 No se presenta como aprobada una función que no se haya probado, ni como terminada una entrega que conserve esos pendientes.

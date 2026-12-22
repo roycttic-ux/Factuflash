@@ -22,6 +22,9 @@ class AuthController extends Controller
             'expected_monthly_invoices' => 'nullable|integer|min:0|max:100000000',
             'simultaneous_registers' => 'nullable|integer|min:1|max:100000',
             'captcha_token' => 'required|string',
+            'terms_accepted' => 'accepted',
+        ], [
+            'terms_accepted.accepted' => 'Para crear la cuenta, aceptá los Términos y condiciones y el Código de ética.',
         ]);
 
         if (($validated['expected_monthly_invoices'] ?? 0) > 1000 || ($validated['simultaneous_registers'] ?? 1) > 3) {
@@ -46,6 +49,8 @@ class AuthController extends Controller
             'simultaneous_registers' => $validated['simultaneous_registers'] ?? null,
             'plan_status' => 'trial',
             'trial_expires_at' => now()->addDays(\App\Services\SubscriptionPlans::TRIAL_DAYS),
+            'terms_accepted_at' => now(),
+            'terms_version' => 'v1.0',
             'api_token' => \Illuminate\Support\Str::random(60),
         ]);
 

@@ -32,6 +32,8 @@ class User extends Authenticatable
         'owner_id',
         'cash_register_name',
         'api_token',
+        'terms_accepted_at',
+        'terms_version',
     ];
 
     protected $hidden = [
@@ -53,6 +55,7 @@ class User extends Authenticatable
             'password' => 'hashed',
             'trial_expires_at' => 'datetime',
             'paid_until' => 'datetime',
+            'terms_accepted_at' => 'datetime',
         ];
     }
 

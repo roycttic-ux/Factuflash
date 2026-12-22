@@ -5,10 +5,10 @@ Este FODA se armó con el software y los documentos locales revisados. Los punto
 | Fortalezas | Debilidades |
 |---|---|
 | El sistema web reúne clientes, productos/stock, facturas, panel y exportaciones en una API compartida. | La aplicación Android actual se limita a consultas; no completa el flujo de emisión desde el teléfono. |
-| Hay una aplicación Android Java y una interfaz web Vue que consumen la misma API Laravel. | No se encontró una prueba reciente de instalación y uso móvil en un dispositivo en esta revisión. |
+| Hay una aplicación Android Java y una interfaz web Vue que consumen la misma API Laravel; los repositorios están separados. | No se confirmó el inicio de sesión móvil con una cuenta real ni una prueba de uso en teléfono físico. |
 | El backend valida y almacena imágenes y logos con persistencia Docker definida. | No hay evidencia de emisión de comprobantes autorizada en ARCA productivo. |
 | La entrevista guardada en el trabajo original informa interés del comerciante en ahorrar tiempo y relacionar ventas con inventario. | La investigación de usuarios es reducida: el trabajo describe una entrevista y otro borrador menciona cinco respuestas de encuesta. No alcanza para generalizar. |
-| Se compilaron localmente el frontend y un APK de depuración. | La portada web respondió HTTP 200, pero no se probaron el acceso autenticado ni las operaciones; el APK es de depuración; CI aprobó una prueba de interfaz en emulador con API local, y falta instalarlo en teléfono y validarlo contra servidor real. |
+| El sitio web se desplegó al VPS el 9/12/2026; Nginx y migraciones pasaron las verificaciones del despliegue y las páginas públicas respondieron desde Internet. | La validación pública comprobó páginas y una ruta de API protegida, pero no operaciones autenticadas; el APK es de depuración y requiere prueba física y de aceptación. |
 
 | Oportunidades (hipótesis) | Amenazas/riesgos externos (a validar) |
 |---|---|

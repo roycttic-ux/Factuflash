@@ -48,7 +48,7 @@ class PosDeviceTest extends TestCase
 
     public function test_register_device(): void
     {
-        $this->actingAs(User::factory()->create())->postJson('/api/v1/pos-devices', [
+        $this->actingAs(User::factory()->create(['role' => 'owner']))->postJson('/api/v1/pos-devices', [
             'name' => 'Caja', 'type' => 'traditional_pos', 'external_id' => 'ABC',
         ])->assertCreated();
     }
@@ -159,6 +159,29 @@ class PosDeviceTest extends TestCase
         $this->assertSame('mp:PAY123', $invoice->fresh()->payment_transaction_id);
     }
 
+    public function test_point_order_with_accredited_detail_pays_invoice(): void
+    {
+        // Respuesta real de Mercado Pago para una orden Point pagada: status_detail "accredited".
+        $user = User::factory()->create();
+        UserSetting::create(['user_id' => $user->id, 'mp_access_token' => 'merchant-token']);
+        $invoice = $this->invoice($user, ['point_order_id' => 'ORD123']);
+        Http::fake(['api.mercadopago.com/v1/orders/ORD123' => Http::response($this->order($invoice, ['status_detail' => 'accredited', 'currency' => 'ARS']))]);
+        $this->postJson('/api/v1/webhooks/mp', ['type' => 'order', 'data' => ['id' => 'ORD123'], 'status' => 'processed'])->assertOk();
+        $this->assertSame('paid', $invoice->fresh()->status);
+        $this->assertSame(1, $invoice->payments()->count());
+    }
+
+    public function test_point_order_in_other_currency_does_not_pay_invoice(): void
+    {
+        $user = User::factory()->create();
+        UserSetting::create(['user_id' => $user->id, 'mp_access_token' => 'merchant-token']);
+        $invoice = $this->invoice($user, ['point_order_id' => 'ORD123']);
+        Http::fake(['api.mercadopago.com/v1/orders/ORD123' => Http::response($this->order($invoice, ['status_detail' => 'accredited', 'currency' => 'USD']))]);
+        $this->postJson('/api/v1/webhooks/mp', ['type' => 'order', 'data' => ['id' => 'ORD123'], 'status' => 'processed']);
+        $this->assertSame('pending', $invoice->fresh()->status);
+        $this->assertSame(0, $invoice->payments()->count());
+    }
+
     public function test_provider_pending_wrong_reference_currency_and_wrong_amount_do_not_pay_invoice(): void
     {
         $user = User::factory()->create();
@@ -189,5 +212,59 @@ class PosDeviceTest extends TestCase
         Http::fake(['api.mercadopago.com/*' => Http::response([], 503)]);
         $this->actingAs($user)->getJson('/api/v1/mp/invoices/' . $invoice->id . '/status')->assertStatus(502);
         $this->assertSame('pending', $invoice->fresh()->status);
+    }
+
+    public function test_point_setup_checks_merchant_token(): void
+    {
+        $user = User::factory()->create(['role' => 'owner']);
+        UserSetting::create(['user_id' => $user->id, 'mp_access_token' => 'merchant-token']);
+        Http::fake(['api.mercadopago.com/users/me' => Http::response(['id' => 123, 'nickname' => 'MUSICAMARTIN'])]);
+        $this->actingAs($user)->postJson('/api/v1/mp/point/check')->assertOk()->assertJsonPath('account', 'MUSICAMARTIN');
+        Http::assertSent(fn ($request) => $request->hasHeader('Authorization', 'Bearer merchant-token'));
+    }
+
+    public function test_point_setup_reports_invalid_or_missing_token(): void
+    {
+        $user = User::factory()->create(['role' => 'owner']);
+        $this->actingAs($user)->postJson('/api/v1/mp/point/check')->assertUnprocessable();
+        UserSetting::create(['user_id' => $user->id, 'mp_access_token' => 'bad-token']);
+        Http::fake(['api.mercadopago.com/*' => Http::response(['message' => 'invalid'], 401)]);
+        $this->postJson('/api/v1/mp/point/check')->assertUnprocessable()->assertJsonFragment(['error' => 'Mercado Pago rechazó el Access Token. Revisá que lo hayas copiado completo y que sea de una aplicación de tipo "Point".']);
+    }
+
+    public function test_point_setup_lists_terminals_and_marks_added_ones(): void
+    {
+        $user = User::factory()->create(['role' => 'owner']);
+        UserSetting::create(['user_id' => $user->id, 'mp_access_token' => 'merchant-token']);
+        PosDevice::create(['user_id' => $user->id, 'name' => 'Caja', 'type' => 'mercadopago_point', 'external_id' => 'NEWLAND_N950__A1']);
+        Http::fake(['api.mercadopago.com/terminals/v1/list*' => Http::response(['data' => ['terminals' => [
+            ['id' => 'NEWLAND_N950__A1', 'operating_mode' => 'PDV'],
+            ['id' => 'NEWLAND_N950__B2', 'operating_mode' => 'STANDALONE'],
+        ]]])]);
+        $this->actingAs($user)->getJson('/api/v1/mp/point/terminals')->assertOk()
+            ->assertJsonPath('terminals.0.integrated', true)->assertJsonPath('terminals.0.added', true)
+            ->assertJsonPath('terminals.1.integrated', false)->assertJsonPath('terminals.1.added', false);
+    }
+
+    public function test_point_setup_activates_pdv_mode(): void
+    {
+        $user = User::factory()->create(['role' => 'owner']);
+        UserSetting::create(['user_id' => $user->id, 'mp_access_token' => 'merchant-token']);
+        Http::fake(['api.mercadopago.com/terminals/v1/setup' => Http::response(['terminals' => [['id' => 'NEWLAND_N950__B2', 'operating_mode' => 'PDV']]])]);
+        $this->actingAs($user)->postJson('/api/v1/mp/point/terminals/activate', ['terminal_id' => 'NEWLAND_N950__B2'])->assertOk();
+        Http::assertSent(fn ($request) => $request->method() === 'PATCH'
+            && $request['terminals'] === [['id' => 'NEWLAND_N950__B2', 'operating_mode' => 'PDV']]);
+        $this->postJson('/api/v1/mp/point/terminals/activate', ['terminal_id' => '../otra cosa'])->assertUnprocessable();
+    }
+
+    public function test_cashier_cannot_use_point_setup(): void
+    {
+        $owner = User::factory()->create(['role' => 'owner']);
+        $cashier = User::factory()->create(['role' => 'cashier', 'owner_id' => $owner->id]);
+        UserSetting::create(['user_id' => $owner->id, 'mp_access_token' => 'merchant-token']);
+        Http::fake();
+        $this->actingAs($cashier)->getJson('/api/v1/mp/point/terminals')->assertForbidden();
+        $this->postJson('/api/v1/mp/point/terminals/activate', ['terminal_id' => 'NEWLAND_N950__B2'])->assertForbidden();
+        Http::assertNothingSent();
     }
 }

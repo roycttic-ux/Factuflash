@@ -385,7 +385,13 @@ class AfipService
         ] + $fiscalDetail;
         if ($creditNote) $detail['CbtesAsoc'] = ['CbteAsoc' => ['Tipo' => $data['orig_cbte_tipo'], 'PtoVta' => $data['orig_pto_vta'], 'Nro' => $data['orig_cbte_nro']]];
         try {
-            $response = $client->FECAESolicitar(['Auth' => $auth, 'FeCabReq' => ['CantReg' => 1, 'PtoVta' => $point, 'CbteTipo' => $type], 'FeDetReq' => ['FECAEDetRequest' => $detail]]);
+            $response = $client->FECAESolicitar([
+                'Auth' => $auth,
+                'FeCAEReq' => [
+                    'FeCabReq' => ['CantReg' => 1, 'PtoVta' => $point, 'CbteTipo' => $type],
+                    'FeDetReq' => ['FECAEDetRequest' => $detail],
+                ],
+            ]);
         } catch (\Throwable $e) {
             throw \App\Exceptions\ArcaException::transient('ARCA no respondió o se agotó el tiempo de espera: ' . $e->getMessage(), $e, $data['request_key'] ?? null);
         }

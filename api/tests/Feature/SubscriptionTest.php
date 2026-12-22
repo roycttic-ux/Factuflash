@@ -121,6 +121,24 @@ class SubscriptionTest extends TestCase
         Http::assertSent(fn ($request) => $request['auto_recurring']['transaction_amount'] === 240000);
     }
 
+    public function test_user_with_paid_time_cannot_checkout_again(): void
+    {
+        $user = $this->trialUser(['paid_until' => now()->addMonth(), 'plan_status' => 'active']);
+        foreach (['monthly', 'annual'] as $plan) {
+            $this->actingAs($user)->postJson('/api/v1/subscription/checkout', ['plan' => $plan])
+                ->assertStatus(409)->assertJsonPath('paid_until', $user->paid_until->toIso8601String());
+        }
+        $this->actingAs($user)->postJson('/api/v1/mp/subscription-preference', ['plan' => 'yearly'])->assertStatus(409);
+        $this->assertSame(0, Subscription::count());
+    }
+
+    public function test_user_can_checkout_again_after_paid_time_ends(): void
+    {
+        $user = $this->trialUser(['paid_until' => now()->subMinute(), 'trial_expires_at' => now()->subMonth(), 'plan_status' => 'expired']);
+        Http::fake(['api.mercadopago.com/preapproval' => Http::response(['id' => 'PRE-AGAIN', 'init_point' => 'https://www.mercadopago.com.ar/subscriptions/checkout?preapproval_id=PRE-AGAIN'])]);
+        $this->actingAs($user)->postJson('/api/v1/subscription/checkout', ['plan' => 'monthly'])->assertOk()->assertJsonPath('plan', 'monthly');
+    }
+
     public function test_invalid_plan_returns_validation_error(): void
     {
         $this->actingAs($this->trialUser())->postJson('/api/v1/subscription/checkout', ['plan' => 'free'])->assertUnprocessable();

@@ -14,6 +14,7 @@ El APK se obtiene desde la ejecución 24 de GitHub Actions (artefacto 1585265810
 ## Documento único
 
 - [FactuFlash_Proyecto_Final.pdf](FactuFlash_Proyecto_Final.pdf) — borrador generado con fuentes Markdown de portada, propuesta, arquitectura, guía de exposición, cronograma y estados de verificación. No contiene las imágenes Lucid actuales; falta regenerarlo e inspeccionar la versión nueva antes de entregarlo.
+- [Plan de Negocios y Guía Oral de Modelos Estratégicos](Plan_de_Negocios_y_Guia_Modelos_Estrategicos.pdf) — documento combinado preparado para la materia; el punto de equilibrio contiene escenarios identificados como supuestos hasta reemplazarlos por costos reales.
 
 ## Documentos del final
 
@@ -27,6 +28,8 @@ El APK se obtiene desde la ejecución 24 de GitHub Actions (artefacto 1585265810
 - La lista de relevamiento institucional 2026-02 también se conserva localmente y no se publica.
 - [Plan de cierre](02_CORREGIDOS/Plan_de_Cierre_Ordenado.md)
 - [Guion de los videos demo y comercial](Guion_Videos_Demo_y_Comercial.md) — texto de apoyo; los videos siguen pendientes.
+- [Plan de negocios de FactuFlash](02_CORREGIDOS/Plan_de_Negocios_FactuFlash.md) — Canvas, investigación, entorno, economía y marketing; costos reales por confirmar.
+- [Guía oral de Modelos Estratégicos](02_CORREGIDOS/Guia_Oral_Modelos_Estrategicos.md) — conceptos, preguntas probables y plan de repaso de cuatro días.
 - [Informe de relevamiento de usuarios](02_CORREGIDOS/Informe_de_Relevamiento_FactuFlash.md) — integra cinco respuestas históricas verificadas y deja claras sus limitaciones.
 - [Generador opcional para una nueva ronda](02_CORREGIDOS/Crear_Formulario_Relevamiento.gs) — no ejecutarlo para duplicar la encuesta histórica ya respondida.
 - [Análisis FODA](02_CORREGIDOS/Analisis_FODA_FactuFlash.md)
@@ -38,9 +41,9 @@ El APK se obtiene desde la ejecución 24 de GitHub Actions (artefacto 1585265810
 
 No se considera completo un requisito solo porque exista un título o un diagrama relacionado. La matriz debe contrastarse con cada punto de la consigna y con evidencia del código o de una prueba ejecutada. ARCA, el despliegue web y la instalación móvil siguen sujetos a validación real.
 
-## Verificación del 4 de diciembre de 2026
+## Verificación del 11 de diciembre de 2026
 
-El frontend web compiló con `npm run build`. GitHub Actions ejecución 9 aprobó 109 pruebas de API (432 aserciones), compilación web y comprobación del seeder para cuatro perfiles de prueba en CI. En Android finalizaron `assembleDebug`, `testDebugUnitTest` y `lintDebug`; el APK publicado coincide con el archivo local. La portada y la pantalla pública de acceso respondieron HTTP 200. El acceso todavía muestra «EMAIL» en inglés, aunque el código fuente está en español; no se probaron credenciales ni operaciones. El último despliegue falló en SCP porque no recibió clave SSH ni contraseña, así que no copió los archivos ni ejecutó la instalación remota. El flujo ya admite `VPS_PASSWORD` o `VPS_SSH_KEY`, junto con `VPS_HOST`; revisar la [guía de despliegue](../GUIA_DESPLIEGUE.md) y repetir la ejecución tras configurarlos. La prueba automatizada de pantallas en emulador ya pasó con una API local y datos ficticios. Siguen pendientes la instalación en un teléfono físico, las operaciones de aceptación en la demo pública, la validación real ante ARCA y la prueba de las cuentas locales en la base del usuario antes de compartir cualquier acceso.
+El frontend web compiló. GitHub Actions ejecución 9 aprobó 109 pruebas de API (432 aserciones), compilación web y seeder para cuatro perfiles ficticios en CI. Android completó compilación, pruebas unitarias y revisión estática; la ejecución 24 pasó una prueba de interfaz en emulador contra una API local. El despliegue web al VPS se completó el 9/12/2026 (`DEPLOY_OK`); Nginx y migraciones se verificaron, y las páginas públicas respondieron desde Internet. El repositorio web se sincronizó hasta el commit `e6b16da`. No se probaron credenciales ni operaciones autenticadas. Siguen pendientes la aceptación manual web, la prueba del APK en teléfono y contra un servidor, la validación productiva ante ARCA, las cuentas de evaluación y el PDF integral actualizado con diagramas Lucid.
 
 
 

@@ -92,6 +92,12 @@ export const mpApi = {
   createSubscription: (plan: string) => api.post('/mp/subscription-preference', { plan }),
 }
 
+export const mpPointApi = {
+  check: () => api.post('/mp/point/check'),
+  terminals: () => api.get('/mp/point/terminals'),
+  activate: (terminalId: string) => api.post('/mp/point/terminals/activate', { terminal_id: terminalId }),
+}
+
 export const posDevicesApi = {
   confirm: (data: object) => api.post('/pos-devices/confirm', data),
   list: () => api.get('/pos-devices'),

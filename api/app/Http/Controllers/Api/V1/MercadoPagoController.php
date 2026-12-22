@@ -14,7 +14,9 @@ class MercadoPagoController extends Controller
     public function createPreference(Request $request): JsonResponse
     {
         $data = $request->validate(['invoice_id' => 'required|integer|min:1']);
-        $invoice = Invoice::where('user_id', $request->user()->system_owner_id)->findOrFail($data['invoice_id']);
+        $invoice = Invoice::where('user_id', $request->user()->system_owner_id)
+            ->when($request->user()->role === 'cashier', fn ($query) => $query->where('cashier_id', $request->user()->id))
+            ->findOrFail($data['invoice_id']);
         if ($invoice->status !== 'pending') return response()->json(['error' => 'La factura no está pendiente.'], 422);
         $mpToken = $this->merchantToken($invoice);
         if (!$mpToken) return response()->json(['error' => 'Configurá Mercado Pago para este comercio.'], 422);
@@ -50,7 +52,9 @@ class MercadoPagoController extends Controller
         $owner = $request->user()->system_owner_id;
         $device = \App\Models\PosDevice::where('user_id', $owner)->where('external_id', $data['device_id'])
             ->where('type', 'mercadopago_point')->where('is_active', true)->firstOrFail();
-        $invoice = Invoice::where('user_id', $owner)->findOrFail($data['invoice_id']);
+        $invoice = Invoice::where('user_id', $owner)
+            ->when($request->user()->role === 'cashier', fn ($query) => $query->where('cashier_id', $request->user()->id))
+            ->findOrFail($data['invoice_id']);
         $token = $this->merchantToken($invoice);
         if (!$token) return response()->json(['error' => 'Configurá el access token de Mercado Pago de este comercio.'], 422);
 
@@ -103,7 +107,11 @@ class MercadoPagoController extends Controller
     {
         if (($order['type'] ?? '') !== 'point' || ($order['country_code'] ?? '') !== 'ARG'
             || ($order['external_reference'] ?? '') !== 'invoice_' . $invoice->id
-            || ($order['status'] ?? '') !== 'processed' || ($order['status_detail'] ?? '') !== 'processed'
+            || ($order['status'] ?? '') !== 'processed'
+            // La documentación indica status_detail "processed", pero Mercado Pago devuelve "accredited"
+            // en órdenes Point pagadas (verificado con el posnet virtual el 22/12/2026). Se aceptan ambos.
+            || !in_array($order['status_detail'] ?? '', ['processed', 'accredited'], true)
+            || (isset($order['currency']) && $order['currency'] !== 'ARS')
             || ($order['id'] ?? '') !== $invoice->point_order_id) return false;
         $payments = data_get($order, 'transactions.payments', []);
         if (count($payments) !== 1) return false;
@@ -118,7 +126,9 @@ class MercadoPagoController extends Controller
 
     public function paymentStatus(Request $request, int $id): JsonResponse
     {
-        $invoice = Invoice::where('user_id', $request->user()->system_owner_id)->findOrFail($id);
+        $invoice = Invoice::where('user_id', $request->user()->system_owner_id)
+            ->when($request->user()->role === 'cashier', fn ($query) => $query->where('cashier_id', $request->user()->id))
+            ->findOrFail($id);
         if ($invoice->status === 'pending') {
             $token = $this->merchantToken($invoice);
             if (!$token) return response()->json(['error' => 'Mercado Pago no está configurado para este comercio.'], 422);

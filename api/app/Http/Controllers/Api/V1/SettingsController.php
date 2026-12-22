@@ -67,6 +67,7 @@ class SettingsController extends Controller
             'bank_alias' => 'nullable|string|max:100',
             'bank_holder' => 'nullable|string|max:150',
             'catalog_video_url' => 'nullable|string|max:255',
+            'catalog_enabled' => 'sometimes|boolean',
             // Provider catalog is intentionally broader than automatic integrations.
             // Non-Point providers use the manual receipt workflow until their official API is enabled.
             'pos_provider' => 'nullable|string|in:none,mercadopago,payway,fiserv,getnet,uala_bis,naranja_x,nave,modo,clover',
@@ -76,6 +77,7 @@ class SettingsController extends Controller
             'fiscal_jurisdiction' => 'nullable|string|max:100',
             'business_activity' => 'nullable|string|max:150',
             'iibb_number' => 'nullable|string|max:50',
+            'activity_start_date' => 'nullable|date|before_or_equal:today',
             'iibb_condition' => 'nullable|string|in:local,convenio_multilateral,exento,no_inscripto,otros',
             // Reference supplied by the merchant; never enables automatic perceptions.
             'default_iibb_alicuota' => 'nullable|numeric|min:0|max:100|decimal:0,2',
